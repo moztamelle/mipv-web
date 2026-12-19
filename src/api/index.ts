@@ -1,0 +1,13 @@
+import { request, uploadFile } from './setup';
+
+/** Atalhos para os pedidos à API (todos devolvem ApiResult, nunca lançam). */
+const api = {
+  get: <T>(url: string, params?: Record<string, unknown>) => request<T>('get', url, { params }),
+  post: <T>(url: string, data?: unknown) => request<T>('post', url, { data }),
+  put: <T>(url: string, data?: unknown) => request<T>('put', url, { data }),
+  patch: <T>(url: string, data?: unknown) => request<T>('patch', url, { data }),
+  delete: <T>(url: string, data?: unknown) => request<T>('delete', url, { data }),
+  upload: uploadFile,
+};
+
+export default api;

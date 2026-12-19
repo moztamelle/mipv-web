@@ -1,0 +1,94 @@
+import api from '@/api';
+import { errorMessage } from '@/api/api-response-status';
+import { Alert, Badge } from '@/components/Feedback';
+import Icon from '@/components/Icon';
+import PageHeader from '@/components/PageHeader';
+import PasswordForm from '@/components/PasswordForm';
+import PhotoPicker from '@/components/PhotoPicker';
+import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SERVICO_ESTADO, SEXO_LABEL } from '@/model/user';
+import { formatDay } from '@/utils/format';
+import { useAppInfo } from '@/zustand/app-info';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+
+const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div>
+    <dt>{label}</dt>
+    <dd>{children || <span className="facts__empty">Não especificado</span>}</dd>
+  </div>
+);
+
+/** Dados de quem tem a sessão iniciada e troca da palavra-passe. */
+export default function PerfilView() {
+  const { user, refreshProfile } = useAppInfo();
+  // Cada troca com sucesso recria o formulário, vazio
+  const [changes, setChanges] = useState(0);
+
+  // Os dados guardados na sessão podem estar desactualizados (ex.: acabados de editar)
+  useEffect(() => void refreshProfile(), [refreshProfile]);
+
+  if (!user) return null;
+  return (
+    <>
+      <PageHeader
+        title="O meu perfil"
+        subtitle="As suas informações e a palavra-passe de acesso."
+        actions={<Link to={`/membros/${user.id}/editar`} className="btn btn--ghost"><Icon name="pencil" size={18} /> Editar dados</Link>}
+      />
+      <div className="profile">
+        <section className="card profile__info">
+          <h2>Informações do perfil</h2>
+          <PhotoPicker
+            name={user.nome}
+            photo={user.foto}
+            onUpload={async (file) => {
+              const r = await api.upload('/api/user/foto', 'foto', file);
+              await refreshProfile();
+              return r.ok ? null : errorMessage(r.error);
+            }}
+            onRemove={async () => {
+              const r = await api.delete('/api/user/foto');
+              await refreshProfile();
+              return r.ok ? null : errorMessage(r.error);
+            }}
+          />
+          <h3>Dados da conta</h3>
+          <dl className="facts facts--3">
+            <Fact label="Nome">{user.nome}</Fact>
+            <Fact label="Papel"><Badge tag tone="violet">Administrador</Badge></Fact>
+            <Fact label="Filial">{user.filial}</Fact>
+            <Fact label="Entra com">{user.login}</Fact>
+          </dl>
+          <h3>Informações pessoais</h3>
+          <dl className="facts facts--3">
+            <Fact label="Telemóvel">{user.telemovel}</Fact>
+            <Fact label="Email">{user.email}</Fact>
+            <Fact label="Morada">{user.morada}</Fact>
+            <Fact label="Sexo">{user.sexo && SEXO_LABEL[user.sexo]}</Fact>
+            <Fact label="Data de nascimento">{user.data_nascimento && `${formatDay(user.data_nascimento)} (${user.idade} anos)`}</Fact>
+            <Fact label="Estado civil">{user.estado_civil && ESTADO_CIVIL_LABEL[user.estado_civil]}</Fact>
+            <Fact label="Nível académico">{user.nivel_academico && NIVEL_ACADEMICO_LABEL[user.nivel_academico]}</Fact>
+            <Fact label="Ocupação">{user.ocupacao && OCUPACAO_LABEL[user.ocupacao]}</Fact>
+            <Fact label="Área de actuação">{user.area_atuacao}</Fact>
+            <Fact label="Batismo">{user.data_batismo && formatDay(user.data_batismo)}</Fact>
+          </dl>
+          {user.servicos.length > 0 && (
+            <>
+              <h3>Serviço na casa do Senhor</h3>
+              <ul className="plain">
+                {user.servicos.map((s) => (
+                  <li key={s.id}>{s.departamento} <Badge tone={SERVICO_ESTADO[s.estado].tone}>{SERVICO_ESTADO[s.estado].label}</Badge></li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+        <section className="card section">
+          <h2>Trocar palavra-passe</h2>
+          <Alert kind="success">{changes > 0 && 'Palavra-passe alterada.'}</Alert>
+          <PasswordForm key={changes} onDone={() => setChanges(changes + 1)} />
+        </section>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,37 @@
+import { useAppInfo } from '@/zustand/app-info';
+import { minhaArea } from './area';
+import type { ReactNode } from 'react';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+
+/** Qualquer pessoa com conta entra no site; cada uma vê o que o seu papel permite. */
+export function RequireLogin() {
+  const { isLogged, user } = useAppInfo();
+  const location = useLocation();
+  if (!isLogged) return <Navigate to="/entrar" replace state={{ from: location.pathname + location.search }} />;
+  if (user?.deve_trocar_senha && location.pathname !== '/trocar-palavra-passe') return <Navigate to="/trocar-palavra-passe" replace />;
+  return <Outlet />;
+}
+
+/** Páginas só de administração: um fiel vai para os eventos. */
+export function RequireAdmin() {
+  const user = useAppInfo((s) => s.user);
+  if (user?.papel !== 'ADMIN') return <Navigate to="/eventos" replace />;
+  return <Outlet />;
+}
+
+/** A mesma morada mostra a página de administração ou a dos fiéis. */
+export function PorPapel({ admin, fiel }: { admin: ReactNode; fiel: ReactNode }) {
+  const papel = useAppInfo((s) => s.user?.papel);
+  return <>{papel === 'ADMIN' ? admin : fiel}</>;
+}
+
+/** Login e recuperação: quem já tem sessão sai daqui. */
+export function PublicOnly() {
+  const { isLogged, user } = useAppInfo();
+  const location = useLocation();
+  if (isLogged) {
+    const from = (location.state as { from?: string } | null)?.from ?? minhaArea(user?.papel);
+    return <Navigate to={from} replace />;
+  }
+  return <Outlet />;
+}

@@ -1,0 +1,88 @@
+import '@/site.css';
+import { minhaArea } from '@/routes/area';
+import Icon from '@/components/Icon';
+import { CHURCH_NAME, CHURCH_SHORT, LOGO_URL } from '@/utils/brand';
+import { SITE } from '@/utils/site-content';
+import { useAppInfo } from '@/zustand/app-info';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+
+export const PAGINAS = [
+  { to: '/', label: 'Início' },
+  { to: '/sobre', label: 'Sobre nós' },
+  { to: '/agenda', label: 'Agenda' },
+  { to: '/pregacoes', label: 'Pregações' },
+  { to: '/galeria', label: 'Galeria' },
+  { to: '/contactos', label: 'Contactos' },
+];
+
+/** Cabeçalho e rodapé do site público. */
+export default function SiteLayout() {
+  const { pathname, hash } = useLocation();
+  const { isLogged, user } = useAppInfo();
+  const [menu, setMenu] = useState(false);
+  const [rolou, setRolou] = useState(false);
+  useEffect(() => {
+    setMenu(false);
+    if (!hash) window.scrollTo({ top: 0 });
+  }, [pathname, hash]);
+  useEffect(() => {
+    const f = () => setRolou(window.scrollY > 40);
+    f();
+    window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
+  }, []);
+  const inicio = pathname === '/';
+
+  return (
+    <div className="site">
+      <header className={`site__top ${inicio && !rolou && !menu ? 'is-clear' : ''}`}>
+        <div className="site__wrap site__bar">
+          <Link to="/" className="site__brand" aria-label={`${CHURCH_NAME}, início`}>
+            <span className="site__logo"><img src={LOGO_URL} alt="" /></span>
+            <span><strong>{CHURCH_SHORT}</strong><small>Palavra de Vida</small></span>
+          </Link>
+          <nav className={`site__nav ${menu ? 'is-open' : ''}`} aria-label="Páginas do site">
+            {PAGINAS.map((p) => <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
+          </nav>
+          <div className="site__actions">
+            {isLogged ? <Link to={minhaArea(user?.papel)} className="btn btn--accent">A minha área</Link> : <Link to="/entrar" className="btn btn--accent">Entrar</Link>}
+            <button type="button" className="site__menu" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu(!menu)}>
+              <Icon name={menu ? 'x' : 'menu'} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="site__main"><Outlet /></main>
+
+      <footer className="site__footer">
+        <div className="site__wrap site__footer-grid">
+          <div>
+            <Link to="/" className="site__brand"><span className="site__logo"><img src={LOGO_URL} alt="" /></span><span><strong>{CHURCH_SHORT}</strong><small>Palavra de Vida</small></span></Link>
+            <p className="site__footer-lema">{SITE.lema}</p>
+            <p className="site__redes">{SITE.contactos.redes.map((r) => <a key={r.nome} href={r.url} target="_blank" rel="noreferrer">{r.nome}</a>)}</p>
+          </div>
+          <div>
+            <h3>O site</h3>
+            <ul>{PAGINAS.slice(1).map((p) => <li key={p.to}><Link to={p.to}>{p.label}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h3>Cultos</h3>
+            <ul>{SITE.cultos.map((c) => <li key={c.dia}>{c.dia}, {c.hora}<br /><span>{c.nome}</span>{c.indisponivel && <em className="site__off"> · indisponível no momento</em>}</li>)}</ul>
+          </div>
+          <div>
+            <h3>Contactos</h3>
+            <ul>
+              <li>{SITE.contactos.morada}</li>
+              <li>{SITE.contactos.telefone}</li>
+              <li>{SITE.contactos.email}</li>
+            </ul>
+            {isLogged ? <Link to={minhaArea(user?.papel)} className="btn btn--accent">A minha área</Link> : <Link to="/entrar" className="btn btn--accent">Entrar</Link>}
+          </div>
+        </div>
+        <p className="site__wrap site__copy">© {new Date().getFullYear()} {CHURCH_NAME}. Todos os direitos reservados.</p>
+      </footer>
+    </div>
+  );
+}
