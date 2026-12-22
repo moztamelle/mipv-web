@@ -17,7 +17,7 @@ import * as yup from 'yup';
 const schema = yup.object({
   name: fullName,
   ...nascimentoESexo,
-  data_batismo: yup.string().test('passado', 'A data não pode ser no futuro.', (v) => !v || v <= todayInput()),
+  data_batismo: yup.string().test('passado', 'A data não pode ser no futuro.', (v) => !v || !/^\d{4}-/.test(v) || v <= todayInput()),
   telemovel: optionalPhone,
   email: optionalEmail,
 });

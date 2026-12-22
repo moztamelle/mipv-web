@@ -38,7 +38,7 @@ export const nascimentoESexo = {
   data_nascimento: yup
     .string()
     .required('Indique a data de nascimento.')
-    .test('passado', 'A data não pode ser no futuro.', (v) => !v || v <= todayInput()),
+    .test('passado', 'A data não pode ser no futuro.', (v) => !v || !/^\d{4}-/.test(v) || v <= todayInput()),
   sexo: yup.string().required('Escolha o sexo.'),
 };
 

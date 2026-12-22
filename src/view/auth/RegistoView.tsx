@@ -16,7 +16,7 @@ const schema = yup.object({
   name: fullName,
   email_whatsapp: emailOrPhone,
   ...nascimentoESexo,
-  data_batismo: yup.string().test('passado', 'A data não pode ser no futuro.', (v) => !v || v <= todayInput()),
+  data_batismo: yup.string().test('passado', 'A data não pode ser no futuro.', (v) => !v || !/^\d{4}-/.test(v) || v <= todayInput()),
   password,
   repetir: yup.string().oneOf([yup.ref('password')], 'As palavras-passe não coincidem.').required('Repita a palavra-passe.'),
   consentimento: yup.boolean().oneOf([true], 'É preciso aceitar para criar a conta.'),

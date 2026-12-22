@@ -774,3 +774,10 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .preenchimento__valor { color: var(--tone); }
 .preenchimento__barra { height: 7px; border-radius: 999px; background: var(--tone-soft); overflow: hidden; }
 .preenchimento__barra span { display: block; height: 100%; border-radius: inherit; background: var(--tone-dot); transition: width 0.4s; }
+
+/* Datas em dd/mm/aaaa com botão de calendário (o calendário do navegador fica escondido por baixo) */
+.data-input { position: relative; display: block; }
+.data-input > input[type='text'] { padding-right: 3rem; font-variant-numeric: tabular-nums; }
+.data-input > button { position: absolute; inset: 0 0 0 auto; width: 46px; display: grid; place-items: center; border: 0; border-radius: var(--radius-s); background: none; color: var(--c-muted); cursor: pointer; z-index: 1; }
+.data-input > button:hover { color: var(--c-primary); }
+.data-input__nativo { position: absolute; right: 0; bottom: 0; width: 46px; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }

@@ -266,7 +266,7 @@ const schema = yup.object({
   nome: yup.string().trim().required('Indique o nome do documento.').max(200, 'O nome pode ter no máximo 200 caracteres.'),
   tipo_id: yup.string().required('Escolha o tipo de documento.'),
   descricao: yup.string().trim().required('Indique a descrição.').max(2000, 'A descrição pode ter no máximo 2000 caracteres.'),
-  data_expediente: yup.string().required('Indique a data do expediente.').test('passado', 'A data do expediente não pode ser no futuro.', (v) => !v || v <= todayInput()),
+  data_expediente: yup.string().required('Indique a data do expediente.').test('passado', 'A data do expediente não pode ser no futuro.', (v) => !v || !/^\d{4}-/.test(v) || v <= todayInput()),
   notas: yup.string().max(2000, 'As notas podem ter no máximo 2000 caracteres.'),
 });
 

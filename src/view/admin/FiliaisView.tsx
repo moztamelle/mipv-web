@@ -2,6 +2,7 @@ import api from '@/api';
 import { errorMessage } from '@/api/api-response-status';
 import Button from '@/components/Button';
 import Dialog from '@/components/Dialog';
+import { DataInput, erroData } from '@/components/Field';
 import { Alert, Badge, ErrorState, Loading } from '@/components/Feedback';
 import PageHeader from '@/components/PageHeader';
 import { useAsync } from '@/hooks/use-async';
@@ -97,6 +98,8 @@ function FilialDialog({ filial, onClose, onSaved }: { filial: Filial | null; onC
           <Button variant="ghost" onClick={onClose}>Cancelar</Button>
           <Button
             onClick={async () => {
+              const erro = erroData(form.data_fundacao, false, undefined, todayInput());
+              if (erro) return setError(`Data de fundação: ${erro.charAt(0).toLowerCase()}${erro.slice(1)}`);
               const body = { ...form, data_fundacao: form.data_fundacao || null };
               const r = filial ? await api.put(`/api/filiais/${filial.id}`, body) : await api.post('/api/filiais', body);
               if (r.ok) onSaved();
@@ -110,7 +113,7 @@ function FilialDialog({ filial, onClose, onSaved }: { filial: Filial | null; onC
     >
       <Alert>{error}</Alert>
       <div className="form">
-        <div className="form__row">{field('nome', 'Nome')}{field('data_fundacao', 'Data de fundação (opcional)', { type: 'date', max: todayInput() })}</div>
+        <div className="form__row">{field('nome', 'Nome')}<div className="field"><label htmlFor="f-data_fundacao">Data de fundação (opcional)</label><DataInput id="f-data_fundacao" value={form.data_fundacao} max={todayInput()} onChange={(v) => setForm({ ...form, data_fundacao: v })} /></div></div>
         <div className="form__row">{field('cidade', 'Cidade')}{field('morada', 'Morada')}</div>
         <div className="form__row">{field('responsavel', 'Responsável')}{field('contacto', 'Contacto')}</div>
       </div>
