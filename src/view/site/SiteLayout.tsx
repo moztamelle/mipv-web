@@ -13,6 +13,7 @@ export const PAGINAS = [
   { to: '/sobre', label: 'Sobre nós' },
   { to: '/agenda', label: 'Agenda' },
   { to: '/pregacoes', label: 'Pregações' },
+  { to: '/postagens', label: 'Postagens' },
   { to: '/contactos', label: 'Contactos' },
 ];
 

@@ -12,10 +12,12 @@ interface Props {
   file: File | null;
   onChange: (file: File | null) => void;
   disabled?: boolean;
+  /** Como se chama a imagem nos textos (por omissão, "cartaz"). */
+  nome?: 'cartaz' | 'capa';
 }
 
-/** Escolha do cartaz de um evento ou anúncio, com pré-visualização. O título fica a cargo de quem o usa. */
-export default function CartazPicker({ imagem, file, onChange, disabled }: Props) {
+/** Escolha do cartaz de um evento ou da capa de uma postagem, com pré-visualização. O título fica a cargo de quem o usa. */
+export default function CartazPicker({ imagem, file, onChange, disabled, nome = 'cartaz' }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
   const [preview, setPreview] = useState('');
@@ -39,11 +41,11 @@ export default function CartazPicker({ imagem, file, onChange, disabled }: Props
   return (
     <div className="field">
       <div className="image-upload">
-        {!src && <div className="image-upload__empty">Sem cartaz</div>}
+        {!src && <div className="image-upload__empty">Sem {nome}</div>}
         {src && (
           <img
             src={src}
-            alt="Cartaz"
+            alt={nome === 'capa' ? 'Capa' : 'Cartaz'}
             onError={() => {
               if (!preview) return;
               setError('Não foi possível abrir esta imagem. Escolha outra.');
@@ -64,12 +66,12 @@ export default function CartazPicker({ imagem, file, onChange, disabled }: Props
         />
         {!disabled && (
           <div className="row-actions">
-            <Button variant="light" onClick={() => input.current?.click()}>{src ? 'Trocar cartaz' : 'Escolher cartaz'}</Button>
+            <Button variant="light" onClick={() => input.current?.click()}>{src ? `Trocar ${nome}` : `Escolher ${nome}`}</Button>
             {file && <Button variant="ghost" onClick={() => onChange(null)}>{imagem ? 'Manter o anterior' : 'Retirar'}</Button>}
           </div>
         )}
       </div>
-      {error ? <span className="field__error" role="alert">{error}</span> : <span className="field__hint">JPG ou PNG, até {MAX_MB} MB. É cortado em 16:9.</span>}
+      {error ? <span className="field__error" role="alert">{error}</span> : <span className="field__hint">JPG ou PNG, até {MAX_MB} MB. {nome === 'capa' ? 'É cortada' : 'É cortado'} em 16:9.</span>}
       {toCrop && (
         <CropDialog
           file={toCrop}

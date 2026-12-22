@@ -77,13 +77,12 @@ export default function DepartamentosView() {
   );
 }
 
-/** Só se elimina um departamento sem pessoas, eventos nem anúncios associados. */
+/** Só se elimina um departamento sem pessoas nem eventos associados. */
 function DeleteDialog({ dep, onClose, onDone }: { dep: Departamento; onClose: () => void; onDone: () => void }) {
   const ligacoes = [
     dep.servos ? `${dep.servos} pessoa(s) a servir` : '',
     dep.pedidos ? `${dep.pedidos} pedido(s) de serviço por validar` : '',
     dep.eventos ? `${dep.eventos} evento(s)` : '',
-    dep.anuncios ? `${dep.anuncios} anúncio(s)` : '',
   ].filter(Boolean);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);

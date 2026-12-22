@@ -774,3 +774,18 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .data-input > button { position: absolute; inset: 0 0 0 auto; width: 46px; display: grid; place-items: center; border: 0; border-radius: var(--radius-s); background: none; color: var(--c-muted); cursor: pointer; z-index: 1; }
 .data-input > button:hover { color: var(--c-primary); }
 .data-input__nativo { position: absolute; right: 0; bottom: 0; width: 46px; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+
+/* Postagens (administração) */
+.postagem-linha { display: flex; align-items: center; gap: 0.75rem; }
+.postagem-linha__capa { flex: none; width: 64px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--c-primary-soft); }
+.postagem-linha__capa--vazia { display: grid; place-items: center; color: var(--c-muted); }
+.galeria-editor { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.galeria-editor__item { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 0.9rem; align-items: start; padding: 0.75rem; border: 1px solid var(--c-border); border-radius: var(--radius-s); }
+.galeria-editor__item img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--c-primary-soft); }
+.galeria-editor__accoes { display: flex; flex-direction: column; gap: 0.2rem; }
+.galeria-editor__accoes .btn { padding: 0.35rem; min-height: 0; }
+@media (max-width: 560px) {
+  .galeria-editor__item { grid-template-columns: 88px minmax(0, 1fr); }
+  .galeria-editor__item img { width: 88px; }
+  .galeria-editor__accoes { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
+}

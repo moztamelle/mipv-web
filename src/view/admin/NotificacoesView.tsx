@@ -13,7 +13,7 @@ import { useNavigate } from 'react-router-dom';
 
 const target = (n: Notificacao) => {
   if (n.dados?.evento_id) return `/eventos/${n.dados.evento_id}/inscritos`;
-  if (n.dados?.anuncio_id) return `/anuncios/${n.dados.anuncio_id}`;
+  if (n.dados?.postagem_id) return `/gerir-postagens/${n.dados.postagem_id}`;
   if (n.tipo === 'PEDIDO_SERVICO') return '/servico';
   if (n.tipo === 'PEDIDO_ELIMINACAO') return '/eliminacoes';
   if (n.tipo === 'MENSAGEM') return '/mensagens';
@@ -30,7 +30,7 @@ const LOOK: Record<string, { tone: Tone; icon: IconName }> = {
   EVENTO_PUBLICADO: { tone: 'info', icon: 'calendar' },
   EVENTO_ALTERADO: { tone: 'warning', icon: 'calendar' },
   EVENTO_CANCELADO: { tone: 'danger', icon: 'calendar' },
-  ANUNCIO: { tone: 'violet', icon: 'megaphone' },
+  POSTAGEM: { tone: 'violet', icon: 'image' },
   MEMBRESIA: { tone: 'success', icon: 'check' },
   CONVITE_FAMILIA: { tone: 'violet', icon: 'users' },
 };

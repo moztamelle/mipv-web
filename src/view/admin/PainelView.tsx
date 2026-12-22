@@ -7,7 +7,7 @@ import Icon, { type IconName } from '@/components/Icon';
 import PageHeader from '@/components/PageHeader';
 import Vagas from '@/components/Vagas';
 import { useAsync } from '@/hooks/use-async';
-import type { Anuncio } from '@/model/anuncio';
+import type { Postagem } from '@/model/postagem';
 import type { Registo } from '@/model/auditoria';
 import type { Paginated } from '@/model/church';
 import { MENSAGEM_TIPO, type Mensagem, remetente } from '@/model/mensagem';
@@ -39,7 +39,7 @@ export default function PainelView() {
   const user = useAppInfo((s) => s.user);
   const { data, loading, errorText, reload } = useAsync(() => api.get<Painel>('/api/admin/painel'), []);
   const mensagens = useAsync(() => api.get<Paginated<Mensagem>>('/api/mensagens', { estado: 'NOVA', limit: 7 }), []);
-  const anuncios = useAsync(() => api.get<Paginated<Anuncio>>('/api/anuncios', { limit: 5 }), []);
+  const postagens = useAsync(() => api.get<Paginated<Postagem>>('/api/postagens', { limit: 5 }), []);
   const actividades = useAsync(() => api.get<Paginated<Registo>>('/api/admin/auditoria', { limit: 10 }), []);
   if (loading && !data) return <Loading />;
   if (!data) return <ErrorState message={errorText} onRetry={reload} />;
@@ -79,24 +79,24 @@ export default function PainelView() {
         </section>
         <section className="card">
           <div className="section__header">
-            <h2>Anúncios activos</h2>
-            <Link to="/anuncios">Ver todos</Link>
+            <h2>Últimas postagens</h2>
+            <Link to="/gerir-postagens">Ver todas</Link>
           </div>
-          {anuncios.data ? (
-            anuncios.data.data.length ? (
+          {postagens.data ? (
+            postagens.data.data.length ? (
               <ul className="activity">
-                {anuncios.data.data.map((a) => (
+                {postagens.data.data.map((a) => (
                   <li key={a.id}>
-                    <span className="stat__icon tone--violet"><Icon name="megaphone" /></span>
+                    <span className="stat__icon tone--violet"><Icon name="image" /></span>
                     <div className="activity__text">
-                      <Link to={`/anuncios/${a.id}`} className="strong-link">{a.titulo}</Link>
-                      <div className="muted small">{a.departamento} · até {formatDay(a.mostrar_ate)}</div>
+                      <Link to={`/gerir-postagens/${a.id}`} className="strong-link">{a.titulo}</Link>
+                      <div className="muted small">{formatDay(a.publicado_em)}{a.total_fotos ? ` · ${a.total_fotos} foto(s)` : ''}</div>
                     </div>
                   </li>
                 ))}
               </ul>
-            ) : <Empty title="Não há anúncios publicados." icon="megaphone" />
-          ) : anuncios.error ? <ErrorState message={anuncios.errorText} onRetry={anuncios.reload} /> : <Loading />}
+            ) : <Empty title="Não há postagens publicadas." icon="image" />
+          ) : postagens.error ? <ErrorState message={postagens.errorText} onRetry={postagens.reload} /> : <Loading />}
         </section>
       </div>
       <section className="card">

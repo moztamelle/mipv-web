@@ -1,3 +1,6 @@
+import PostagemFormView from '@/view/admin/PostagemFormView';
+import PostagensView from '@/view/admin/PostagensView';
+import { PostagemSiteView, PostagensSiteView } from '@/view/site/PostagensView';
 import LeitorFlutuante from '@/components/LeitorFlutuante';
 import { setPasswordChangeHandler, setUnauthorizedHandler } from '@/api/setup';
 import AuthLayout from '@/view/auth/AuthLayout';
@@ -7,8 +10,6 @@ import LoginView from '@/view/auth/LoginView';
 import RegistoView from '@/view/auth/RegistoView';
 import NewPasswordView from '@/view/auth/NewPasswordView';
 import AdministradoresView from '@/view/admin/AdministradoresView';
-import AnuncioFormView from '@/view/admin/AnuncioFormView';
-import AnunciosView from '@/view/admin/AnunciosView';
 import AuditoriaView from '@/view/admin/AuditoriaView';
 import ChangePasswordView from '@/view/admin/ChangePasswordView';
 import ConfiguracoesView from '@/view/admin/ConfiguracoesView';
@@ -78,6 +79,8 @@ export default function AppRoutes() {
           <Route path="agenda" element={<AgendaView />} />
           <Route path="agenda/:id" element={<AgendaDetalheView />} />
           <Route path="pregacoes" element={<PregacoesView />} />
+          <Route path="postagens" element={<PostagensSiteView />} />
+          <Route path="postagens/:id" element={<PostagemSiteView />} />
           <Route path="contactos" element={<ContactosView />} />
         </Route>
         <Route element={<PublicOnly />}>
@@ -117,9 +120,9 @@ export default function AppRoutes() {
               <Route path="multimedia/:id" element={<MultimediaFormView />} />
               <Route path="eventos/novo" element={<EventoFormView />} />
               <Route path="eventos/:id/inscritos" element={<InscritosView />} />
-              <Route path="anuncios" element={<AnunciosView />} />
-              <Route path="anuncios/novo" element={<AnuncioFormView />} />
-              <Route path="anuncios/:id" element={<AnuncioFormView />} />
+              <Route path="gerir-postagens" element={<PostagensView />} />
+              <Route path="gerir-postagens/nova" element={<PostagemFormView />} />
+              <Route path="gerir-postagens/:id" element={<PostagemFormView />} />
               <Route path="administradores" element={<AdministradoresView />} />
               <Route path="eliminacoes" element={<PedidosEliminacaoView />} />
               <Route path="membresia" element={<MembresiaView />} />

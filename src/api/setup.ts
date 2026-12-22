@@ -63,8 +63,9 @@ export async function request<T>(
 }
 
 /** Envio de uma imagem (multipart). */
-export async function uploadFile<T>(url: string, field: string, file: File): Promise<ApiResult<T>> {
+export async function uploadFile<T>(url: string, field: string, file: File, extra?: Record<string, string>): Promise<ApiResult<T>> {
   const form = new FormData();
+  Object.entries(extra ?? {}).forEach(([k, v]) => form.append(k, v));
   form.append(field, file);
   try {
     const response = await apiClient.post<T>(url, form, { headers: { 'Content-Type': 'multipart/form-data' } });

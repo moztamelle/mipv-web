@@ -166,7 +166,7 @@ function DeleteDialog({ filial, destinos, onClose, onDone }: { filial: Filial; d
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const nomeDestino = (pessoas > 0 ? destinos.find((f) => String(f.id) === destino) : sede)?.nome ?? 'Sede';
-  const ligados = [filial.eventos ? `${filial.eventos} evento(s)` : '', filial.anuncios ? `${filial.anuncios} anúncio(s)` : '', filial.conteudos ? `${filial.conteudos} conteúdo(s) de multimédia` : ''].filter(Boolean).join(', ');
+  const ligados = [filial.eventos ? `${filial.eventos} evento(s)` : '', filial.conteudos ? `${filial.conteudos} conteúdo(s) de multimédia` : ''].filter(Boolean).join(', ');
 
   return (
     <Dialog

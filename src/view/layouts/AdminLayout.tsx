@@ -30,7 +30,7 @@ const GROUPS: Group[] = [
     title: 'Conteúdo',
     links: [
       { to: '/eventos', label: 'Eventos', icon: 'calendar' },
-      { to: '/anuncios', label: 'Anúncios', icon: 'megaphone' },
+      { to: '/gerir-postagens', label: 'Postagens', icon: 'image' },
       { to: '/multimedia', label: 'Multimédia', icon: 'play' },
     ],
   },

@@ -22,10 +22,11 @@ export const SITE = {
 
   /** Imagem do topo de cada página (TEMPORÁRIO: fotografias do Início, trocar depois). posicao = parte da foto que fica visível. */
   topos: {
-    sobre: { imagem: '/images/home/web/1.jpg', posicao: '62% 12%' },
+    sobre: { imagem: '/images/home/web/1.png', posicao: '62% 12%' },
     agenda: { imagem: '/images/home/web/2.jpg', posicao: 'center 35%' },
-    pregacoes: { imagem: '/images/home/web/3.jpg', posicao: '72% 15%' },
+    pregacoes: { imagem: '/images/home/web/3.png', posicao: '72% 15%' },
     contactos: { imagem: '/images/home/web/2.jpg', posicao: 'center 60%' },
+    postagens: { imagem: '/images/home/web/1.png', posicao: 'center 30%' },
   },
 
   boasVindas: {
