@@ -1,4 +1,5 @@
 import { useAppInfo } from '@/zustand/app-info';
+import { useAuthFlow } from '@/zustand/auth-flow';
 import { minhaArea } from './area';
 import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
@@ -35,9 +36,11 @@ export function PorPapel({ admin, fiel }: { admin: ReactNode; fiel: ReactNode })
 /** Login e recuperação: quem já tem sessão sai daqui. */
 export function PublicOnly() {
   const { isLogged, user } = useAppInfo();
+  const destino = useAuthFlow((s) => s.destino);
   const location = useLocation();
   if (isLogged) {
-    const from = (location.state as { from?: string } | null)?.from ?? minhaArea(user?.papel);
+    // Conta acabada de criar: vai ao perfil, para ver o que falta preencher
+    const from = destino || ((location.state as { from?: string } | null)?.from ?? minhaArea(user?.papel));
     return <Navigate to={from} replace />;
   }
   return <Outlet />;

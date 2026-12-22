@@ -174,6 +174,7 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .auth { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; background: var(--c-bg); }
 .auth__panel { display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; }
 .auth__card { width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 1.6rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.6rem); box-shadow: 0 2px 4px rgba(23, 26, 46, 0.04), 0 22px 60px rgba(23, 26, 46, 0.09); }
+.auth__card--largo { max-width: 760px; }
 .auth__card .form { gap: 1.2rem; }
 .auth__card .btn--block { min-height: 50px; font-size: 1.02rem; }
 .auth__heading { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -765,3 +766,11 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 480px) { .doc-factos { grid-template-columns: minmax(0, 1fr); } .dialog--doc .dialog__footer .btn { flex: 1 1 100%; } }
 
 .mensagem__assunto { margin: 0.35rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Preenchimento do perfil */
+.preenchimento { display: grid; gap: 0.55rem; padding: 1rem 1.25rem; margin-bottom: 1.25rem; color: inherit; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.preenchimento:hover { border-color: var(--c-field); box-shadow: 0 10px 26px rgba(31, 35, 82, 0.1); }
+.preenchimento__topo { display: flex; justify-content: space-between; align-items: center; }
+.preenchimento__valor { color: var(--tone); }
+.preenchimento__barra { height: 7px; border-radius: 999px; background: var(--tone-soft); overflow: hidden; }
+.preenchimento__barra span { display: block; height: 100%; border-radius: inherit; background: var(--tone-dot); transition: width 0.4s; }

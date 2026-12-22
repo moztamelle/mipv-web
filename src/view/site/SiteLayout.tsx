@@ -43,8 +43,10 @@ export default function SiteLayout() {
           </Link>
           <nav className={`site__nav ${menu ? 'is-open' : ''}`} aria-label="Páginas do site">
             {PAGINAS.map((p) => <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
+            {!isLogged && <Link to="/registo" className="site__nav-registo">Criar conta</Link>}
           </nav>
           <div className="site__actions">
+            {!isLogged && <Link to="/registo" className="site__registo">Criar conta</Link>}
             {isLogged ? <Link to={minhaArea(user?.papel)} className="btn btn--accent">A minha área</Link> : <Link to="/entrar" className="btn btn--accent">Entrar</Link>}
             <button type="button" className="site__menu" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu(!menu)}>
               <Icon name={menu ? 'x' : 'menu'} />
@@ -78,6 +80,7 @@ export default function SiteLayout() {
               <li>{SITE.contactos.email}</li>
             </ul>
             {isLogged ? <Link to={minhaArea(user?.papel)} className="btn btn--accent">A minha área</Link> : <Link to="/entrar" className="btn btn--accent">Entrar</Link>}
+            {!isLogged && <p className="site__footer-registo">Ainda não tem conta? <Link to="/registo">Criar conta</Link></p>}
           </div>
         </div>
         <p className="site__wrap site__copy">© {new Date().getFullYear()} {CHURCH_NAME}. Todos os direitos reservados.</p>

@@ -35,7 +35,7 @@ export const SITE = {
       'O Ministério Internacional Palavra de Vida proclama a Jesus, o Cristo, com simplicidade e no poder do Espírito Santo, como cabeça da igreja e Palavra manifesta de Deus.',
       'Queremos que a Palavra seja aplicável no quotidiano, de forma prática e efectiva. As pessoas são importantes para nós.',
     ],
-    assinatura: 'Ap. Mateus Mutola,PhD',
+    assinatura: 'Ap. Mateus Mutola, PhD',
   },
 
   /**
@@ -70,7 +70,7 @@ export const SITE = {
     ],
     // Nomes indicados pela igreja; o cargo vem do título de cada um
     lideranca: [
-      { nome: 'Ap. Mateus Mutola,PhD', cargo: 'Apóstolo', cor: 'violet' },
+      { nome: 'Ap. Mateus Mutola, PhD', cargo: 'Presidente e Fundador', cor: 'violet' },
       { nome: 'Pra. Lila Sitoe', cargo: 'Pastora', cor: 'rose' },
       { nome: 'Pr. Haniel Maposse', cargo: 'Pastor', cor: 'teal' },
     ],
@@ -85,6 +85,11 @@ export const SITE = {
 
   contactos: {
     morada: 'Maputo, Sede Bairro Ferroviário, Paragem Salão',
+    /** Localização da sede: a ligação partilhada pela igreja e o ponto no Bairro Ferroviário, para o mapa. */
+    localizacao: {
+      link: 'https://maps.app.goo.gl/zw64TNffZUTQev3A8?g_st=ac',
+      mapa: 'https://maps.google.com/maps?q=-25.9149871,32.6153401&z=16&hl=pt-PT&output=embed',
+    },
     telefone: '+258 84 670 5479',
     whatsapp: '+258 83 776 3090',
     email: 'mipvmz@gmail.com',
@@ -93,6 +98,14 @@ export const SITE = {
       { nome: 'YouTube', url: 'https://www.youtube.com/@ministeriointernacionalpal7724' },
     ],
   },
+
+  perguntas: [
+    { p: 'Preciso de ser membro para ir a um culto?', r: 'Não. Todos são bem-vindos em todos os cultos, sem inscrição.' },
+    { p: 'Há actividades para as crianças?', r: 'Sim. Aos domingos, durante o culto, as crianças até aos 11 anos têm o seu próprio estudo bíblico.' },
+    { p: 'Como me torno membro?', r: 'Fale com a recepção depois do culto. Há uma classe de novos membros todos os meses.' },
+    { p: 'Posso pedir oração ou uma visita?', r: 'Sim. Use a aplicação MIPV ou fale connosco pelo telefone ou WhatsApp.' },
+    { p: 'Como posso servir na igreja?', r: 'Pode manifestar o seu interesse depois de se registar como membro do MIPV.' },
+  ],
 };
 
 export type Cor = 'violet' | 'teal' | 'coral' | 'sky' | 'rose' | 'gold' | 'green' | 'navy';

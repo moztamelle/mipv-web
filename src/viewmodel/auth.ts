@@ -29,7 +29,7 @@ export function useLogin() {
     if (!result.ok) {
       setMessage(
         result.error.status === HTTP_STATUS.NOT_FOUND
-          ? 'Não encontrámos nenhuma conta com este número ou email.'
+          ? 'Não encontrámos nenhuma conta com este número ou email. Pode criar uma em “Criar conta”.'
           : errorMessage(result.error)
       );
       return;
@@ -44,13 +44,14 @@ export function useLogin() {
 
 export function useCodeConfirmation() {
   const flow = useAuthFlow();
+  const setUser = useAppInfo((s) => s.setUser);
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
   const [info, setInfo] = useState('');
 
   const submit = async ({ code }: { code: string }) => {
     setMessage('');
-    const result = await api.post<User>('/api/user/confirmation?type=RECOVER', {
+    const result = await api.post<User>(`/api/user/confirmation?type=${flow.tipo}`, {
       email_whatsapp: flow.login,
       hash_confirmation: code.trim() + flow.hashRest,
     });
@@ -58,8 +59,21 @@ export function useCodeConfirmation() {
       setMessage(errorMessage(result.error));
       return;
     }
-    flow.setCode(code.trim());
-    navigate('/nova-palavra-passe');
+    if (flow.tipo === 'RECOVER') {
+      flow.setCode(code.trim());
+      navigate('/nova-palavra-passe');
+      return;
+    }
+    // Conta nova confirmada: entra logo e vai ao perfil, onde vê o que falta preencher
+    const login = await api.post<User>('/api/user/authentication', { email_whatsapp: flow.login, password: flow.password });
+    if (!login.ok) {
+      flow.reset();
+      navigate('/entrar', { replace: true, state: { message: 'A sua conta está confirmada. Entre com o seu número ou email e a palavra-passe.' } });
+      return;
+    }
+    // Com a sessão guardada, a guarda das páginas de login leva ao destino (o perfil limpa o fluxo)
+    flow.setDestino('/perfil?bem-vindo=1');
+    setUser(login.data);
   };
 
   const resend = async () => {
@@ -89,7 +103,29 @@ export function useForgotPassword() {
       setMessage(errorMessage(result.error));
       return;
     }
-    start({ login: result.data.email_whatsapp, hashRest: result.data.hash_confirmation, canal: result.data.canal });
+    start({ tipo: 'RECOVER', login: result.data.email_whatsapp, hashRest: result.data.hash_confirmation, canal: result.data.canal });
+    navigate('/confirmar-codigo');
+  };
+
+  return { message, submit };
+}
+
+/** Registo no site: os mesmos dados essenciais que na app. O resto completa-se depois, no perfil. */
+export function useSignup() {
+  const start = useAuthFlow((s) => s.start);
+  const navigate = useNavigate();
+  const [message, setMessage] = useState('');
+
+  const submit = async (values: Record<string, unknown> & { email_whatsapp: string; password: string }, helpers: FormikHelpers<any>) => {
+    setMessage('');
+    const body = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v === '' ? null : v]));
+    const result = await api.post<CodeResponse>('/api/user/signup', { ...body, email_whatsapp: values.email_whatsapp.trim(), password: values.password.trim() });
+    if (!result.ok) {
+      helpers.setErrors(fieldErrors(result.error));
+      setMessage(errorMessage(result.error));
+      return;
+    }
+    start({ tipo: 'CREATION', login: result.data.email_whatsapp, hashRest: result.data.hash_confirmation, canal: result.data.canal, password: values.password.trim() });
     navigate('/confirmar-codigo');
   };
 

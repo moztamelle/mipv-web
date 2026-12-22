@@ -26,6 +26,7 @@ export default function LoginView() {
           </Form>
         )}
       </Formik>
+      <p className="auth__switch muted">Ainda não tem conta? <Link to="/registo">Criar conta</Link></p>
     </>
   );
 }

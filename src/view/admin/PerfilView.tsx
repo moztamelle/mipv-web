@@ -5,11 +5,13 @@ import Icon from '@/components/Icon';
 import PageHeader from '@/components/PageHeader';
 import PasswordForm from '@/components/PasswordForm';
 import PhotoPicker from '@/components/PhotoPicker';
+import PreenchimentoPerfil from '@/components/PreenchimentoPerfil';
 import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SERVICO_ESTADO, SEXO_LABEL } from '@/model/user';
 import { formatDay } from '@/utils/format';
 import { useAppInfo } from '@/zustand/app-info';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useAuthFlow } from '@/zustand/auth-flow';
+import { Link, useSearchParams } from 'react-router-dom';
 
 const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
   <div>
@@ -21,6 +23,9 @@ const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
 /** Dados de quem tem a sessão iniciada e troca da palavra-passe. */
 export default function PerfilView() {
   const { user, refreshProfile } = useAppInfo();
+  const bemVindo = useSearchParams()[0].has('bem-vindo');
+  // Fim do registo: o fluxo do código (palavra-passe em memória, destino) já não faz falta
+  useEffect(() => useAuthFlow.getState().reset(), []);
   // Cada troca com sucesso recria o formulário, vazio
   const [changes, setChanges] = useState(0);
 
@@ -28,13 +33,17 @@ export default function PerfilView() {
   useEffect(() => void refreshProfile(), [refreshProfile]);
 
   if (!user) return null;
+  // O administrador edita na ficha de membro; os outros, nos seus dados
+  const editar = user.papel === 'ADMIN' ? `/membros/${user.id}/editar` : '/perfil/editar';
   return (
     <>
       <PageHeader
         title="O meu perfil"
         subtitle="As suas informações e a palavra-passe de acesso."
-        actions={<Link to={`/membros/${user.id}/editar`} className="btn btn--ghost"><Icon name="pencil" size={18} /> Editar dados</Link>}
+        actions={<Link to={editar} className="btn btn--ghost"><Icon name="pencil" size={18} /> Editar dados</Link>}
       />
+      {bemVindo && <Alert kind="success">Conta criada. Bem-vindo(a)! Complete os seus dados quando puder.</Alert>}
+      <PreenchimentoPerfil user={user} to={editar} />
       <div className="profile">
         <section className="card profile__info">
           <h2>Informações do perfil</h2>
@@ -55,7 +64,7 @@ export default function PerfilView() {
           <h3>Dados da conta</h3>
           <dl className="facts facts--3">
             <Fact label="Nome">{user.nome}</Fact>
-            <Fact label="Papel"><Badge tag tone="violet">Administrador</Badge></Fact>
+            <Fact label="Papel">{user.papel === 'ADMIN' ? <Badge tag tone="violet">Administrador</Badge> : user.e_servo ? <Badge tag tone="success">Serve na igreja</Badge> : <Badge tag>Membro</Badge>}</Fact>
             <Fact label="Filial">{user.filial}</Fact>
             <Fact label="Entra com">{user.login}</Fact>
           </dl>

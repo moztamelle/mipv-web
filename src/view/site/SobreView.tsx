@@ -46,7 +46,7 @@ export default function SobreView() {
       <Versiculo />
       <section className="site__section">
         <div className="site__wrap">
-          <Titulo eyebrow="Liderança" titulo="Liderança do Ministério" centro />
+          <Titulo eyebrow="Liderança" titulo="Liderança Pastoral do MIPV" centro />
           <div className="lideres">
             {s.lideranca.map((l) => (
               <article key={l.nome} className={`cor--${l.cor}`}>

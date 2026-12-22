@@ -5,6 +5,7 @@ import AuthLayout from '@/view/auth/AuthLayout';
 import CodeConfirmationView from '@/view/auth/CodeConfirmationView';
 import ForgotPasswordView from '@/view/auth/ForgotPasswordView';
 import LoginView from '@/view/auth/LoginView';
+import RegistoView from '@/view/auth/RegistoView';
 import NewPasswordView from '@/view/auth/NewPasswordView';
 import AdministradoresView from '@/view/admin/AdministradoresView';
 import AnuncioFormView from '@/view/admin/AnuncioFormView';
@@ -26,6 +27,7 @@ import MultimediaAdminView from '@/view/admin/MultimediaAdminView';
 import MultimediaFormView from '@/view/admin/MultimediaFormView';
 import NotificacoesView from '@/view/admin/NotificacoesView';
 import PerfilView from '@/view/admin/PerfilView';
+import EditarPerfilView from '@/view/fiel/EditarPerfilView';
 import PainelView from '@/view/admin/PainelView';
 import PedidosEliminacaoView from '@/view/admin/PedidosEliminacaoView';
 import EstatisticasView from '@/view/admin/EstatisticasView';
@@ -65,7 +67,7 @@ function SessionWatcher() {
 }
 
 /**
- * Site público da igreja (sem sessão), administração e área dos fiéis. Não há registo (as contas criam-se na app). Um fiel vê os eventos,
+ * Site público da igreja (sem sessão), administração e área dos fiéis. Qualquer pessoa cria conta no site ou na app. Um fiel vê os eventos,
  * a multimédia e as suas mensagens (quem serve, também os documentos); o resto é só para administradores.
  */
 export default function AppRoutes() {
@@ -85,6 +87,7 @@ export default function AppRoutes() {
         <Route element={<PublicOnly />}>
           <Route element={<AuthLayout />}>
             <Route path="/entrar" element={<LoginView />} />
+            <Route path="/registo" element={<RegistoView />} />
             <Route path="/recuperar" element={<ForgotPasswordView />} />
             <Route path="/confirmar-codigo" element={<CodeConfirmationView />} />
             <Route path="/nova-palavra-passe" element={<NewPasswordView />} />
@@ -98,6 +101,7 @@ export default function AppRoutes() {
             <Route path="multimedia" element={<PorPapel admin={<MultimediaAdminView />} fiel={<MultimediaFielView />} />} />
             <Route path="mensagens" element={<PorPapel admin={<MensagensView />} fiel={<MensagensFielView />} />} />
             <Route path="perfil" element={<PerfilView />} />
+            <Route path="perfil/editar" element={<EditarPerfilView />} />
             <Route path="trocar-palavra-passe" element={<ChangePasswordView />} />
 
             <Route element={<RequireServo />}>
