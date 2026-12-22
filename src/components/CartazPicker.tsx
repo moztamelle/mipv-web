@@ -3,8 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import Button from './Button';
 import CropDialog from './CropDialog';
 
-const MAX_MB = 5;
-
 interface Props {
   /** Cartaz já guardado. */
   imagem?: string | null;
@@ -33,7 +31,6 @@ export default function CartazPicker({ imagem, file, onChange, disabled, nome = 
   const choose = (chosen?: File) => {
     if (!chosen) return;
     if (!['image/jpeg', 'image/png'].includes(chosen.type)) return setError('Escolha uma imagem JPG ou PNG.');
-    if (chosen.size > MAX_MB * 1024 * 1024) return setError(`A imagem não pode ter mais de ${MAX_MB} MB.`);
     setError('');
     setToCrop(chosen);
   };
@@ -71,7 +68,7 @@ export default function CartazPicker({ imagem, file, onChange, disabled, nome = 
           </div>
         )}
       </div>
-      {error ? <span className="field__error" role="alert">{error}</span> : <span className="field__hint">JPG ou PNG, até {MAX_MB} MB. {nome === 'capa' ? 'É cortada' : 'É cortado'} em 16:9.</span>}
+      {error ? <span className="field__error" role="alert">{error}</span> : <span className="field__hint">JPG ou PNG. {nome === 'capa' ? 'É cortada' : 'É cortado'} em 16:9 e reduzido{nome === 'capa' ? 'a' : ''} no envio.</span>}
       {toCrop && (
         <CropDialog
           file={toCrop}

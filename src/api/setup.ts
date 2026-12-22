@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosInstance } from 'axios';
 import { ApiResult, HTTP_STATUS, HttpError } from './api-response-status';
 import { clearSession, getToken } from './session';
+import { compressImage } from '@/utils/compress-image';
 
 export const BASE_URL: string = (import.meta.env.VITE_API_URL ?? 'http://localhost:3040').replace(/\/$/, '');
 
@@ -62,8 +63,9 @@ export async function request<T>(
   }
 }
 
-/** Envio de uma imagem (multipart). */
-export async function uploadFile<T>(url: string, field: string, file: File, extra?: Record<string, string>): Promise<ApiResult<T>> {
+/** Envio de uma imagem (multipart). Vai reduzida até 500 KB. */
+export async function uploadFile<T>(url: string, field: string, original: File, extra?: Record<string, string>): Promise<ApiResult<T>> {
+  const file = await compressImage(original);
   const form = new FormData();
   Object.entries(extra ?? {}).forEach(([k, v]) => form.append(k, v));
   form.append(field, file);
@@ -75,8 +77,12 @@ export async function uploadFile<T>(url: string, field: string, file: File, extr
   }
 }
 
-/** Formulário com um documento anexo (campo ficheiro). Tem mais tempo do que os outros pedidos: pode ter 20 MB. */
-export async function sendForm<T>(method: 'post' | 'put', url: string, values: Record<string, string>, file: File | null): Promise<ApiResult<T>> {
+/**
+ * Formulário com um documento anexo (campo ficheiro). Tem mais tempo do que os outros pedidos: pode ter 20 MB.
+ * Um documento que seja imagem vai reduzido até 500 KB (lado maior até 2400 px, para o texto se ler); os outros ficheiros vão como estão.
+ */
+export async function sendForm<T>(method: 'post' | 'put', url: string, values: Record<string, string>, anexo: File | null): Promise<ApiResult<T>> {
+  const file = anexo?.type.startsWith('image/') ? await compressImage(anexo, 2400) : anexo;
   const form = new FormData();
   Object.entries(values).forEach(([k, v]) => form.append(k, v));
   if (file) form.append('ficheiro', file);

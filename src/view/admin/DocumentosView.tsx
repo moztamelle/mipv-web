@@ -276,7 +276,8 @@ function Formulario({ doc, tipos, onClose, onSaved }: { doc: Documento | null; t
   const [erroFicheiro, setErroFicheiro] = useState('');
   const [error, setError] = useState('');
   const escolher = (f: File | null) => {
-    const erro = !f ? '' : f.size > TAMANHO_MAX ? 'O ficheiro pode ter no máximo 20 MB.' : !ACEITES.split(',').some((e) => f.name.toLowerCase().endsWith(e)) ? 'O ficheiro tem de ser uma imagem, PDF, Word ou Excel.' : '';
+    // As imagens não têm limite aqui: são reduzidas a 500 KB no envio
+    const erro = !f ? '' : !f.type.startsWith('image/') && f.size > TAMANHO_MAX ? 'O ficheiro pode ter no máximo 20 MB.' : !ACEITES.split(',').some((e) => f.name.toLowerCase().endsWith(e)) ? 'O ficheiro tem de ser uma imagem, PDF, Word ou Excel.' : '';
     setErroFicheiro(erro);
     setFicheiro(erro ? null : f);
   };
@@ -313,7 +314,7 @@ function Formulario({ doc, tipos, onClose, onSaved }: { doc: Documento | null; t
             <div className={`field ${erroFicheiro ? 'field--error' : ''}`}>
               <label htmlFor="doc-ficheiro">{doc ? 'Trocar o ficheiro (opcional)' : 'Ficheiro'}</label>
               <input id="doc-ficheiro" type="file" accept={ACEITES} aria-invalid={!!erroFicheiro} onChange={(e) => escolher(e.target.files?.[0] ?? null)} />
-              {erroFicheiro ? <span className="field__error" role="alert">{erroFicheiro}</span> : <span className="field__hint">{doc && !ficheiro ? `Actual: ${doc.ficheiro_nome}. ` : ''}Imagem, PDF, Word ou Excel, até 20 MB.</span>}
+              {erroFicheiro ? <span className="field__error" role="alert">{erroFicheiro}</span> : <span className="field__hint">{doc && !ficheiro ? `Actual: ${doc.ficheiro_nome}. ` : ''}Imagem, PDF, Word ou Excel. PDF, Word e Excel até 20 MB.</span>}
             </div>
             <Field name="nome" label="Nome" maxLength={200} />
             <div className="form__row">

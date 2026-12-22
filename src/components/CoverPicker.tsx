@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Button from './Button';
 import CropDialog from './CropDialog';
 
-const MAX_BYTES = 5 * 1024 * 1024;
 
 /** Imagem a mostrar: a capa carregada ou, sem ela, a do link. */
 export const coverUrl = (m: Pick<Multimedia, 'capa' | 'miniatura_url'>) => fileUrl(m.capa) ?? (m.miniatura_url || undefined);
@@ -48,7 +47,6 @@ export default function CoverPicker({ current, linkUrl, file, onPick, onRemoveCu
             e.target.value = '';
             if (!picked) return;
             if (!/^image\/(jpeg|png|webp)$/.test(picked.type)) return setError('Escolha uma imagem JPG, PNG ou WebP.');
-            if (picked.size > MAX_BYTES) return setError('A imagem pode ter no máximo 5 MB.');
             setError('');
             setToCrop(picked);
           }}
@@ -57,7 +55,7 @@ export default function CoverPicker({ current, linkUrl, file, onPick, onRemoveCu
           <Button variant="light" onClick={() => input.current?.click()}>{file || current ? 'Trocar imagem' : 'Carregar imagem'}</Button>
           {(file || current) && <Button variant="ghost" onClick={() => (file ? onPick(null) : onRemoveCurrent())}>Remover</Button>}
         </div>
-        <span className="field__hint">JPG, PNG ou WebP, até 5 MB. É cortada em 16:9 e enviada ao guardar.</span>
+        <span className="field__hint">JPG, PNG ou WebP. É cortada em 16:9, reduzida e enviada ao guardar.</span>
         {error && <span className="field__error" role="alert">{error}</span>}
       </div>
       {toCrop && (

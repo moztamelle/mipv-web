@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import Avatar from './Avatar';
 import Button from './Button';
 
-/** Foto de perfil: escolher (JPG/PNG até 5 MB) ou remover. A API redimensiona e comprime. */
+/** Foto de perfil: escolher (JPG/PNG, de qualquer tamanho: é reduzida a 500 KB no envio) ou remover. */
 export default function PhotoPicker({
   name,
   photo,
@@ -37,7 +37,6 @@ export default function PhotoPicker({
             const file = e.target.files?.[0];
             e.target.value = '';
             if (!file) return;
-            if (file.size > 5 * 1024 * 1024) return setError('A imagem pode ter no máximo 5 MB.');
             void run(() => onUpload(file));
           }}
         />

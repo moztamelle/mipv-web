@@ -15,8 +15,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import * as yup from 'yup';
 
-const MAX_MB = 5;
-
 const schema = yup.object({
   titulo: yup.string().trim().required('Indique o título.').max(200, 'O título pode ter no máximo 200 caracteres.'),
   descricao: yup.string().trim().required('Escreva a descrição.'),
@@ -68,7 +66,6 @@ export default function PostagemFormView() {
     let erro = '';
     for (const file of Array.from(lista)) {
       if (!['image/jpeg', 'image/png'].includes(file.type)) erro = 'Só se aceitam fotos JPG ou PNG.';
-      else if (file.size > MAX_MB * 1024 * 1024) erro = `Cada foto pode ter no máximo ${MAX_MB} MB.`;
       else if (fotos.length + validas.length >= MAX_FOTOS) erro = `Uma postagem pode ter no máximo ${MAX_FOTOS} fotos.`;
       else {
         const preview = URL.createObjectURL(file);
@@ -198,7 +195,7 @@ export default function PostagemFormView() {
                 <div>
                   <Button variant="light" onClick={() => input.current?.click()} disabled={fotos.length >= MAX_FOTOS}><Icon name="image" size={18} /> Juntar fotos</Button>
                 </div>
-                {erroFotos ? <span className="field__error" role="alert">{erroFotos}</span> : <span className="field__hint">JPG ou PNG, até {MAX_MB} MB cada. Pode escolher várias de uma vez. As mudanças só ficam ao guardar.</span>}
+                {erroFotos ? <span className="field__error" role="alert">{erroFotos}</span> : <span className="field__hint">JPG ou PNG, de qualquer tamanho: são reduzidas no envio. Pode escolher várias de uma vez. As mudanças só ficam ao guardar.</span>}
               </section>
             </div>
             <div className="form-page__side">
