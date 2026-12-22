@@ -79,8 +79,6 @@ export default function SiteLayout() {
               <li>{SITE.contactos.telefone}</li>
               <li>{SITE.contactos.email}</li>
             </ul>
-            {isLogged ? <Link to={minhaArea(user?.papel)} className="btn btn--accent">A minha área</Link> : <Link to="/entrar" className="btn btn--accent">Entrar</Link>}
-            {!isLogged && <p className="site__footer-registo">Ainda não tem conta? <Link to="/registo">Criar conta</Link></p>}
           </div>
         </div>
         <p className="site__wrap site__copy">© {new Date().getFullYear()} {CHURCH_NAME}. Todos os direitos reservados.</p>

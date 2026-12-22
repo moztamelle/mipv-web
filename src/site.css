@@ -36,7 +36,6 @@
 .site__registo { color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 600; font-size: 0.93rem; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); transition: background 0.2s; white-space: nowrap; }
 .site__registo:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .site__nav .site__nav-registo { display: none; }
-.site__footer-registo { margin: 0.8rem 0 0; font-size: 0.9rem; }
 .site__menu { display: none; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; border-radius: 12px; width: 44px; height: 44px; place-items: center; cursor: pointer; }
 .site .btn { border-radius: 999px; }
 
