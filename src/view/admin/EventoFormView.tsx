@@ -153,7 +153,7 @@ export default function EventoFormView() {
                   <h2>Inscrições</h2>
                   <div className="form__row">
                     <Field name="vagas" label="Vagas" type="number" min={1} hint="Vazio = sem limite. Cada tutelado ocupa uma vaga." />
-                    <Field name="prazo_inscricao" label="Prazo de inscrição (opcional)" type="datetime-local" />
+                    <Field name="prazo_inscricao" label="Data limite para participar (opcional)" hint="Depois desta data e hora, ninguém pode participar nem marcar interesse. Vazio: até ao início do evento." type="datetime-local" />
                   </div>
                   <Checkbox name="permite_tutelados" label="Os fiéis podem inscrever os seus tutelados" />
                 </section>

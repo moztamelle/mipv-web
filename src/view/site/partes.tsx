@@ -10,9 +10,9 @@ import { Link } from 'react-router-dom';
 import type { EventoSite, PregacaoSite } from './dados';
 
 /** Topo de cada página: imagem, título e uma frase. */
-export function PageHero({ titulo, texto, imagem, eyebrow }: { titulo: string; texto: string; imagem: string; eyebrow?: string }) {
+export function PageHero({ titulo, texto, topo, eyebrow }: { titulo: string; texto: string; topo: { imagem: string; posicao: string }; eyebrow?: string }) {
   return (
-    <section className="page-hero" style={{ backgroundImage: `linear-gradient(100deg, rgba(20,23,58,0.92) 10%, rgba(20,23,58,0.55) 70%), url(${imagem})` }}>
+    <section className="page-hero" style={{ backgroundImage: `linear-gradient(100deg, rgba(20,23,58,0.92) 10%, rgba(20,23,58,0.55) 70%), url(${topo.imagem})`, backgroundPosition: `center, ${topo.posicao}` }}>
       <div className="site__wrap">
         {eyebrow && <p className="site__eyebrow">{eyebrow}</p>}
         <h1>{titulo}</h1>

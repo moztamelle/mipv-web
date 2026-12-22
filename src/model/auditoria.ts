@@ -72,6 +72,14 @@ const FRASES: Record<string, string> = {
   SOLICITAR_MEMBRESIA: 'solicitou a Prova de Membresia a todos',
   CONFIRMAR_MEMBRESIA: 'confirmou a membresia de',
   ELIMINAR_TUTELADO_MEMBRESIA: 'disse, na Prova de Membresia, que um tutelado já não faz parte da igreja',
+  SUBMETER_DOCUMENTO: 'submeteu o documento',
+  EDITAR_DOCUMENTO: 'editou o documento',
+  ACEITAR_DOCUMENTO: 'aceitou o documento',
+  DEIXAR_PENDENTE_DOCUMENTO: 'deixou pendente o documento',
+  DESCARTAR_DOCUMENTO: 'descartou o documento',
+  REATIVAR_DOCUMENTO: 'reactivou o documento',
+  CRIAR_TIPO_DOCUMENTO: 'criou o tipo de documento',
+  EDITAR_TIPO_DOCUMENTO: 'editou o tipo de documento',
   REABRIR_MENSAGEM: 'reabriu uma mensagem',
 };
 
@@ -86,7 +94,7 @@ const MARCAS: [RegExp, Tone, IconName][] = [
   [/^ENVIAR_PEDIDO/, 'violet', 'message'],
   [/^ENVIAR_SUGESTAO/, 'info', 'bulb'],
   [/^(EDITAR|TRANSFERIR|CONVERTER|LIGAR)_/, 'info', 'pencil'],
-  [/^(CRIAR|REGISTAR|ADICIONAR|ATRIBUIR|INSCREVER)_/, 'success', 'plus'],
+  [/^(CRIAR|REGISTAR|ADICIONAR|ATRIBUIR|INSCREVER|SUBMETER)_/, 'success', 'plus'],
 ];
 
 export const marca = (acao: string): { tone: Tone; icon: IconName } => {

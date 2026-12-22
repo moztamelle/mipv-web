@@ -734,3 +734,32 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .auth__marca img { width: 84px; height: 84px; object-fit: contain; }
 /* O globo (parte mais pesada do logótipo) fica em baixo: o texto desce um pouco para ficar ao centro dele */
 .auth__marca span { font-size: 2.6rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1; transform: translateY(0.3rem); }
+
+/* Documentos */
+.docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.1rem; }
+.doc-card { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding: 1.15rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 18px; box-shadow: var(--shadow); transition: box-shadow 0.18s, border-color 0.18s; }
+.doc-card:hover { border-color: var(--c-field); box-shadow: 0 12px 30px rgba(31, 35, 82, 0.12); }
+.doc-card__topo { display: flex; gap: 0.95rem; }
+.doc-card__texto, .doc-capa__texto { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.doc-card__texto h2 { margin: 0; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.doc-card__texto .badge, .doc-capa__texto .badge { margin-top: 0.3rem; }
+.doc-folha { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; width: 66px; height: 82px; border-radius: 12px; background: var(--tone-soft); color: var(--tone); font-size: 0.72rem; font-weight: 700; overflow: hidden; }
+.doc-folha::after { content: ''; position: absolute; top: 0; right: 0; width: 18px; height: 18px; border-bottom-left-radius: 7px; background: var(--tone-dot); opacity: 0.4; }
+.doc-card__datas { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.6rem; margin: 0; padding: 0.7rem 0.85rem; border-radius: 12px; background: var(--c-bg); }
+.doc-card__datas dt, .doc-factos dt { color: var(--c-muted); font-size: 0.8rem; }
+.doc-card__datas dd { margin: 0; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.doc-quem { display: inline-flex; align-items: center; gap: 0.55rem; min-width: 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+.doc-card__botoes { display: flex; gap: 0.6rem; margin-top: auto; }
+.doc-card__botoes .btn { flex: 1 1 auto; padding-inline: 0.8rem; white-space: nowrap; }
+.dialog--doc { width: min(620px, calc(100vw - 2rem)); }
+.doc-capa { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem; border-radius: 16px; background: var(--tone-soft); }
+.doc-capa .doc-folha { background: var(--c-surface); box-shadow: 0 6px 16px rgba(31, 35, 82, 0.12); }
+.doc-capa h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+.doc-capa .badge { background: var(--c-surface); }
+.doc-bloco h4, .doc-gestao h4 { margin: 0 0 0.3rem; font-size: 0.86rem; font-weight: 600; color: var(--c-muted); }
+.doc-bloco--notas { padding: 0.9rem 1rem; border-radius: 12px; background: var(--c-bg); }
+.doc-factos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.95rem 1.2rem; margin: 0; padding: 1rem 0; border: solid var(--c-border); border-width: 1px 0; }
+.doc-factos > div { min-width: 0; }
+.doc-factos dd { margin: 0.15rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
+.doc-gestao > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@media (max-width: 480px) { .doc-factos { grid-template-columns: minmax(0, 1fr); } .dialog--doc .dialog__footer .btn { flex: 1 1 100%; } }

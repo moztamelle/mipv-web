@@ -19,7 +19,7 @@ export default function InicioView() {
     <>
       <section className="hero" aria-roledescription="carrossel">
         {SITE.slides.map((s, i) => (
-          <div key={s.imagem} className={`hero__slide ${i === slide ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.imagem})` }} aria-hidden={i !== slide} />
+          <div key={s.imagem} className={`hero__slide ${i === slide ? 'is-active' : ''}`} style={{ backgroundImage: `url(${s.imagem})`, backgroundPosition: s.posicao }} aria-hidden={i !== slide} />
         ))}
         <div className="hero__veu" />
         <div className="site__wrap hero__inner">
@@ -46,7 +46,7 @@ export default function InicioView() {
 
       <section className="site__section">
         <div className="site__wrap duplo">
-          <div className="duplo__img"><img src={SITE.boasVindas.imagem} alt="" /><span className="duplo__selo">Desde 2011</span></div>
+          <div className="duplo__img"><img src={SITE.boasVindas.imagem} alt="" style={{ objectPosition: 'center 35%' }} /><span className="duplo__selo">Desde 2008</span></div>
           <div>
             <p className="site__eyebrow">Bem-vindo(a)</p>
             <h2>{SITE.boasVindas.titulo}</h2>

@@ -74,4 +74,17 @@ export async function uploadFile<T>(url: string, field: string, file: File): Pro
   }
 }
 
+/** Formulário com um documento anexo (campo ficheiro). Tem mais tempo do que os outros pedidos: pode ter 20 MB. */
+export async function sendForm<T>(method: 'post' | 'put', url: string, values: Record<string, string>, file: File | null): Promise<ApiResult<T>> {
+  const form = new FormData();
+  Object.entries(values).forEach(([k, v]) => form.append(k, v));
+  if (file) form.append('ficheiro', file);
+  try {
+    const response = await apiClient.request<T>({ method, url, data: form, timeout: 300_000, headers: { 'Content-Type': 'multipart/form-data' } });
+    return { ok: true, data: response.data };
+  } catch (error) {
+    return { ok: false, error: toHttpError(error) };
+  }
+}
+
 export default apiClient;

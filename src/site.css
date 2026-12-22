@@ -184,7 +184,7 @@
 .convite .btn--on-dark:hover { background: rgba(255, 255, 255, 0.3); }
 
 /* Topo das páginas interiores */
-.page-hero { padding: 170px 0 90px; color: #fff; background-color: #14173a; background-size: 100% 100%, auto 130%; background-position: center, right -60px center; background-repeat: no-repeat; }
+.page-hero { padding: 170px 0 90px; color: #fff; background-color: #14173a; background-size: 100% 100%, cover; background-position: center, center; background-repeat: no-repeat; }
 .page-hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; max-width: 820px; margin-bottom: 0.9rem; }
 .page-hero p { font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 620px; opacity: 0.9; margin: 0; }
 
@@ -204,8 +204,9 @@
 .crencas article:hover { border-color: #d5cff7; box-shadow: 0 14px 34px rgba(20, 23, 58, 0.08); }
 .crencas span { display: block; font-size: 2rem; font-weight: 850; color: var(--c-accent); margin-bottom: 0.3rem; }
 .crencas p { color: #5b6078; margin: 0; }
-.lideres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
-.lideres article { text-align: center; padding: 2rem 1.4rem; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(20, 23, 58, 0.08); }
+/* Cartões centrados na horizontal, seja qual for o número de líderes */
+.lideres { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; }
+.lideres article { flex: 1 1 260px; max-width: 320px; text-align: center; padding: 2rem 1.4rem; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(20, 23, 58, 0.08); }
 .lideres__foto { display: grid; place-items: center; width: 108px; height: 108px; margin: 0 auto 1rem; border-radius: 50%; font-size: 2rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--cor), color-mix(in srgb, var(--cor) 45%, #fff)); box-shadow: 0 0 0 6px var(--cor-soft); }
 .lideres__cargo { display: inline-block; margin-bottom: 0.7rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--cor-soft); color: var(--cor); font-weight: 700; font-size: 0.82rem; }
 .lideres p { color: #5b6078; font-size: 0.93rem; margin: 0; }

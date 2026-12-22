@@ -9,7 +9,7 @@ export default function ContactosView() {
   const filiais = useFiliais();
   return (
     <>
-      <PageHero eyebrow="Contactos" titulo="Fale connosco" texto="Estamos aqui para ajudar, orar consigo e recebê-lo(a) na nossa família." imagem={SITE.visite.imagem} />
+      <PageHero eyebrow="Contactos" titulo="Fale connosco" texto="Estamos aqui para ajudar, orar consigo e recebê-lo(a) na nossa família." topo={SITE.topos.contactos} />
       <section className="site__section">
         <div className="site__wrap contactos">
           <div className="contactos__cards">

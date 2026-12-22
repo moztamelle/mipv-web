@@ -6,7 +6,7 @@ export default function SobreView() {
   const s = SITE.sobre;
   return (
     <>
-      <PageHero eyebrow="Sobre nós" titulo="Uma família unida pela Palavra" texto="Conheça a nossa história, aquilo em que cremos e quem nos lidera." imagem={s.historia.imagem} />
+      <PageHero eyebrow="Sobre nós" titulo="Uma família unida pela Palavra" texto="Conheça a nossa história, aquilo em que cremos e quem nos lidera." topo={SITE.topos.sobre} />
       <section className="site__section">
         <div className="site__wrap duplo">
           <div>
@@ -38,7 +38,7 @@ export default function SobreView() {
       <Versiculo />
       <section className="site__section">
         <div className="site__wrap">
-          <Titulo eyebrow="Liderança" titulo="Quem nos lidera" centro />
+          <Titulo eyebrow="Liderança" titulo="Liderança do Ministério" centro />
           <div className="lideres">
             {s.lideranca.map((l) => (
               <article key={l.nome} className={`cor--${l.cor}`}>

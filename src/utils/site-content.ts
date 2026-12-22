@@ -18,26 +18,33 @@ export const SITE = {
   versiculo: { texto: 'Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.', ref: 'Salmos 119:105' },
 
   slides: [
-    { imagem: img('hero-1'), titulo: 'Bem-vindo(a) à família MIPV', texto: 'Um lugar para adorar, crescer na Palavra e servir com amor.' },
-    { imagem: img('hero-2'), titulo: 'A Palavra que transforma', texto: 'Ensino bíblico claro e prático, para toda a semana.' },
-    { imagem: img('hero-3'), titulo: 'Há lugar para si', texto: 'Crianças, jovens, casais e famílias: venha como está.' },
+    { imagem: '/images/home/web/1.png', posicao: '62% 18%', titulo: 'Bem-vindo(a) à família MIPV', texto: 'Um lugar para adorar, crescer na Palavra e servir com amor.' },
+    { imagem: '/images/home/web/2.jpg', posicao: 'center 40%', titulo: 'A Palavra que transforma', texto: 'Ensino bíblico claro e prático, para toda a semana.' },
+    { imagem: '/images/home/web/3.png', posicao: '72% 22%', titulo: 'Há lugar para si', texto: 'Crianças, jovens, casais e famílias: venha como está.' },
   ],
 
   numeros: [
-    { valor: '15', label: 'anos de ministério' },
-    { valor: '3', label: 'cidades' },
-    { valor: '500+', label: 'membros' },
+    { valor: '18', label: 'anos de ministério' },
     { valor: '40+', label: 'eventos por ano' },
   ],
 
+  /** Imagem do topo de cada página (TEMPORÁRIO: fotografias do Início, trocar depois). posicao = parte da foto que fica visível. */
+  topos: {
+    sobre: { imagem: '/images/home/web/1.jpg', posicao: '62% 12%' },
+    agenda: { imagem: '/images/home/web/2.jpg', posicao: 'center 35%' },
+    pregacoes: { imagem: '/images/home/web/3.jpg', posicao: '72% 15%' },
+    galeria: { imagem: '/images/web/welcome.jpg', posicao: 'center 30%' },
+    contactos: { imagem: '/images/home/web/2.jpg', posicao: 'center 60%' },
+  },
+
   boasVindas: {
-    imagem: img('boas-vindas'),
+    imagem: '/images/web/welcome.jpg',
     titulo: 'Uma igreja para toda a família',
     texto: [
       'O Ministério Internacional Palavra de Vida é uma igreja cristã que acredita no poder da Palavra de Deus para transformar pessoas, famílias e comunidades.',
       'Reunimo-nos para adorar, aprender a Bíblia, orar uns pelos outros e servir a cidade com amor. Seja qual for a sua história, aqui encontra uma família.',
     ],
-    assinatura: 'Pr. António Mabunda e Pra. Helena Mabunda',
+    assinatura: 'Ap. Mateus Mutola,PhD',
   },
 
   /**
@@ -71,7 +78,7 @@ export const SITE = {
       ],
     },
     marcos: [
-      { ano: '2011', texto: 'Primeiro culto, numa sala alugada, com 12 pessoas.' },
+      { ano: '2008', texto: 'Primeiro culto, numa sala alugada, com 12 pessoas.' },
       { ano: '2014', texto: 'Inauguração do templo da Sede.' },
       { ano: '2017', texto: 'Abertura da primeira filial fora de Maputo.' },
       { ano: '2020', texto: 'Cultos transmitidos online durante a pandemia.' },
@@ -92,10 +99,9 @@ export const SITE = {
       { titulo: 'A esperança', texto: 'Cremos no regresso de Jesus Cristo e na vida eterna com Deus.' },
     ],
     lideranca: [
-      { nome: 'Pr. António Mabunda', cargo: 'Pastor Presidente', texto: 'Fundador do ministério. Dedica-se ao ensino da Palavra e ao cuidado das famílias.', cor: 'violet' },
-      { nome: 'Pra. Helena Mabunda', cargo: 'Pastora', texto: 'Lidera o ministério de mulheres e o aconselhamento familiar.', cor: 'rose' },
-      { nome: 'Pr. Daniel Cossa', cargo: 'Pastor Auxiliar', texto: 'Responsável pelo ensino bíblico e pela formação de líderes.', cor: 'teal' },
-      { nome: 'Ev. Sara Nhantumbo', cargo: 'Evangelista', texto: 'Coordena o evangelismo e as acções sociais nos bairros.', cor: 'coral' },
+      { nome: 'Ap. Mateus Mutola,PhD', cargo: 'Pastor Presidente', texto: 'Fundador do ministério. Dedica-se ao ensino da Palavra e ao cuidado das famílias.', cor: 'violet' },
+      { nome: 'Pra. Lila Sitoe', cargo: 'Pastora', texto: 'Lidera o ministério de mulheres e o aconselhamento familiar.', cor: 'rose' },
+      { nome: 'Pr. Haniel Maposse', cargo: 'Pastor Auxiliar', texto: 'Responsável pelo ensino bíblico e pela formação de líderes.', cor: 'teal' },
     ],
   },
 
@@ -148,18 +154,18 @@ export const SITE = {
   },
 
   contactos: {
-    morada: 'Av. Exemplo, n.º 123, Maputo, Moçambique',
-    telefone: '+258 84 000 0000',
-    whatsapp: '+258 84 000 0000',
-    email: 'contacto@exemplo.org',
+    morada: 'Maputo, Sede Bairro Ferroviário, Paragem Salão',
+    telefone: '+258 84 670 5479',
+    whatsapp: '+258 83 776 3090',
+    email: 'mipvmz@gmail.com',
     horario: [
       { dia: 'Segunda a sexta', hora: '09h00 às 16h00' },
       { dia: 'Sábado', hora: '09h00 às 12h00' },
       { dia: 'Domingo', hora: 'Durante os cultos' },
     ],
     redes: [
-      { nome: 'Facebook', url: 'https://www.facebook.com/' },
-      { nome: 'YouTube', url: 'https://www.youtube.com/' },
+      { nome: 'Facebook', url: 'https://www.facebook.com/mipv2008?locale=pt_BR' },
+      { nome: 'YouTube', url: 'https://www.youtube.com/@ministeriointernacionalpal7724' },
       { nome: 'Instagram', url: 'https://www.instagram.com/' },
     ],
     mapa: img('mapa'),

@@ -19,6 +19,9 @@ const FIEL_GROUPS: Group[] = [
   },
 ];
 
+/** Quem serve vê também os documentos do ministério. */
+const SERVO_GROUPS: Group[] = [{ links: [...FIEL_GROUPS[0].links, { to: '/documentos', label: 'Documentos', icon: 'file' }] }];
+
 const GROUPS: { title?: string; links: { to: string; label: string; icon: IconName }[] }[] = [
   {
     links: [
@@ -50,6 +53,7 @@ const GROUPS: { title?: string; links: { to: string; label: string; icon: IconNa
     links: [
       { to: '/departamentos', label: 'Departamentos', icon: 'grid' },
       { to: '/filiais', label: 'Filiais', icon: 'building' },
+      { to: '/documentos', label: 'Documentos', icon: 'file' },
     ],
   },
   {
@@ -71,7 +75,7 @@ export default function AdminLayout() {
   const mainRef = useRef<HTMLElement>(null);
   useTableLabels(mainRef);
   const admin = user?.papel === 'ADMIN';
-  const groups = admin ? GROUPS : FIEL_GROUPS;
+  const groups = admin ? GROUPS : user?.e_servo ? SERVO_GROUPS : FIEL_GROUPS;
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {

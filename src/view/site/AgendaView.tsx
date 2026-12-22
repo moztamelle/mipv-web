@@ -12,7 +12,7 @@ export default function AgendaView() {
   const eventos = useEventos(12, 6);
   return (
     <>
-      <PageHero eyebrow="Agenda" titulo="O que vem aí" texto="Conferências, retiros, vigílias e encontros para toda a família." imagem={SITE.eventos[0].imagem} />
+      <PageHero eyebrow="Agenda" titulo="O que vem aí" texto="Conferências, retiros, vigílias e encontros para toda a família." topo={SITE.topos.agenda} />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo titulo="Próximos eventos" texto="Para se inscrever, use a aplicação MIPV ou entre na sua conta." />

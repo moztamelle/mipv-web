@@ -1,4 +1,4 @@
-import { request, uploadFile } from './setup';
+import { request, sendForm, uploadFile } from './setup';
 
 /** Atalhos para os pedidos à API (todos devolvem ApiResult, nunca lançam). */
 const api = {
@@ -8,6 +8,7 @@ const api = {
   patch: <T>(url: string, data?: unknown) => request<T>('patch', url, { data }),
   delete: <T>(url: string, data?: unknown) => request<T>('delete', url, { data }),
   upload: uploadFile,
+  form: sendForm,
 };
 
 export default api;

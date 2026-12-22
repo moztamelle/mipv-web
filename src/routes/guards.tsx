@@ -19,6 +19,13 @@ export function RequireAdmin() {
   return <Outlet />;
 }
 
+/** Páginas de quem serve e dos administradores. */
+export function RequireServo() {
+  const user = useAppInfo((s) => s.user);
+  if (user?.papel !== 'ADMIN' && !user?.e_servo) return <Navigate to="/eventos" replace />;
+  return <Outlet />;
+}
+
 /** A mesma morada mostra a página de administração ou a dos fiéis. */
 export function PorPapel({ admin, fiel }: { admin: ReactNode; fiel: ReactNode }) {
   const papel = useAppInfo((s) => s.user?.papel);

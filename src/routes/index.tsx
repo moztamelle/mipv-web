@@ -13,6 +13,7 @@ import AuditoriaView from '@/view/admin/AuditoriaView';
 import ChangePasswordView from '@/view/admin/ChangePasswordView';
 import ConfiguracoesView from '@/view/admin/ConfiguracoesView';
 import DepartamentosView from '@/view/admin/DepartamentosView';
+import DocumentosView from '@/view/admin/DocumentosView';
 import EventoFormView from '@/view/admin/EventoFormView';
 import EventosAdminView from '@/view/admin/EventosAdminView';
 import FiliaisView from '@/view/admin/FiliaisView';
@@ -33,7 +34,7 @@ import PedidosServicoView from '@/view/admin/PedidosServicoView';
 import { useAppInfo } from '@/zustand/app-info';
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { PorPapel, PublicOnly, RequireAdmin, RequireLogin } from './guards';
+import { PorPapel, PublicOnly, RequireAdmin, RequireLogin, RequireServo } from './guards';
 import SiteLayout from '@/view/site/SiteLayout';
 import InicioView from '@/view/site/InicioView';
 import SobreView from '@/view/site/SobreView';
@@ -66,7 +67,7 @@ function SessionWatcher() {
 
 /**
  * Site público da igreja (sem sessão), administração e área dos fiéis. Não há registo (as contas criam-se na app). Um fiel vê os eventos,
- * a multimédia e as suas mensagens; o resto é só para administradores.
+ * a multimédia e as suas mensagens (quem serve, também os documentos); o resto é só para administradores.
  */
 export default function AppRoutes() {
   return (
@@ -100,6 +101,10 @@ export default function AppRoutes() {
             <Route path="mensagens" element={<PorPapel admin={<MensagensView />} fiel={<MensagensFielView />} />} />
             <Route path="perfil" element={<PerfilView />} />
             <Route path="trocar-palavra-passe" element={<ChangePasswordView />} />
+
+            <Route element={<RequireServo />}>
+              <Route path="documentos" element={<DocumentosView />} />
+            </Route>
 
             <Route element={<RequireAdmin />}>
               <Route path="painel" element={<PainelView />} />

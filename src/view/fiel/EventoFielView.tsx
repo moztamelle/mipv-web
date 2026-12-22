@@ -48,7 +48,11 @@ export default function EventoFielView() {
           </ul>
           {e.descricao && <p className="pre">{e.descricao}</p>}
           {e.link_online && <a className="btn btn--light" href={e.link_online} target="_blank" rel="noreferrer">Abrir link online</a>}
-          <p className="muted small">Para participar, marcar interesse ou inscrever os seus tutelados, use a aplicação MIPV no telemóvel.</p>
+          {e.estado === 'PUBLICADO' && e.prazo_inscricao && new Date(e.prazo_inscricao) <= new Date() ? (
+            <Alert kind="warning">As manifestações de interesse para este evento já encerraram.</Alert>
+          ) : (
+            <p className="muted small">Para participar, marcar interesse ou inscrever os seus tutelados, use a aplicação MIPV no telemóvel.</p>
+          )}
         </div>
       </div>
     </>
