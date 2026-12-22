@@ -5,13 +5,11 @@ import { useAsync } from '@/hooks/use-async';
 import type { Paginated } from '@/model/church';
 import type { FotoPostagem, Postagem } from '@/model/postagem';
 import { formatDay } from '@/utils/format';
-import { CAPAS, SITE } from '@/utils/site-content';
+import { SITE } from '@/utils/site-content';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Convite, PageHero, Titulo } from './partes';
+import { capaDe, Convite, PageHero, PostagemCard, Titulo } from './partes';
 
-/** Sem foto de capa, uma imagem neutra (varia para os cartões não ficarem iguais). */
-const capaDe = (p: Postagem, i = 0) => fileUrl(p.capa) ?? CAPAS.evento[i % CAPAS.evento.length];
 
 export function PostagensSiteView() {
   const [page, setPage] = useState(1);
@@ -26,17 +24,7 @@ export function PostagensSiteView() {
           <Titulo titulo="Últimas postagens" />
           {q.loading ? <p className="muted">A carregar…</p> : q.error ? <p className="muted">Não foi possível carregar as postagens.</p> : !lista.length ? <p className="muted">Ainda não há postagens.</p> : (
             <div className="grid-3">
-              {lista.map((p, i) => (
-                <Link key={p.id} to={`/postagens/${p.id}`} className="ev-card">
-                  <span className="ev-card__img"><img src={capaDe(p, i)} alt="" loading="lazy" /></span>
-                  <span className="ev-card__body">
-                    <strong>{p.titulo}</strong>
-                    <span className="ev-card__meta"><Icon name="calendar" size={15} /> {formatDay(p.publicado_em)}{p.total_fotos > 0 && <><Icon name="image" size={15} /> {p.total_fotos} {p.total_fotos === 1 ? 'foto' : 'fotos'}</>}</span>
-                    <span className="ev-card__texto">{p.descricao}</span>
-                    <span className="ev-card__mais">Ler mais <Icon name="arrowRight" size={15} /></span>
-                  </span>
-                </Link>
-              ))}
+              {lista.map((p, i) => <PostagemCard key={p.id} p={p} i={i} />)}
             </div>
           )}
           {total > 1 && (

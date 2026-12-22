@@ -5,6 +5,7 @@ import { useAsync } from '@/hooks/use-async';
 import type { Paginated } from '@/model/church';
 import type { Evento } from '@/model/evento';
 import type { Multimedia } from '@/model/multimedia';
+import type { Postagem } from '@/model/postagem';
 import { CAPAS } from '@/utils/site-content';
 
 /** Evento como o site o mostra. */
@@ -31,4 +32,10 @@ const pregacaoReal = (m: Multimedia, i: number): PregacaoSite => ({
 export function usePregacoes(params: { limit: number; page?: number; tipo?: string; q?: string }) {
   const q = useAsync(() => api.get<Paginated<Multimedia>>('/api/multimedia', { ...params, tipo: params.tipo || undefined, q: params.q || undefined }), [params.limit, params.page, params.tipo, params.q]);
   return { loading: q.loading, error: q.error, lista: (q.data?.data ?? []).map(pregacaoReal), totalPages: q.data?.pagination.totalPages ?? 1 };
+}
+
+/** Últimas postagens publicadas. */
+export function usePostagens(limit: number) {
+  const q = useAsync(() => api.get<Paginated<Postagem>>('/api/postagens', { limit }), [limit]);
+  return { loading: q.loading, lista: q.data?.data ?? [] };
 }

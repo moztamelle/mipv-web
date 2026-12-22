@@ -30,7 +30,6 @@ export const SITE = {
   },
 
   boasVindas: {
-    imagem: '/images/web/welcome.jpg',
     titulo: 'Transformar vidas através da Palavra de Deus',
     texto: [
       'O Ministério Internacional Palavra de Vida proclama a Jesus, o Cristo, com simplicidade e no poder do Espírito Santo, como cabeça da igreja e Palavra manifesta de Deus.',

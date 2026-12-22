@@ -4,7 +4,9 @@ import MediaPlayer from '@/components/MediaPlayer';
 import { useAudio } from '@/zustand/audio';
 import { LOGO_URL } from '@/utils/brand';
 import { formatDay, formatTime } from '@/utils/format';
-import { SITE } from '@/utils/site-content';
+import { CAPAS, SITE } from '@/utils/site-content';
+import { fileUrl } from '@/api/setup';
+import type { Postagem } from '@/model/postagem';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventoSite, PregacaoSite } from './dados';
@@ -45,6 +47,23 @@ export function EventoCard({ e }: { e: EventoSite }) {
         <span className="ev-card__meta"><Icon name="clock" size={15} /> {formatTime(e.inicio)} <Icon name="pin" size={15} /> {e.local}</span>
         <span className="ev-card__texto">{e.texto}</span>
         <span className="ev-card__mais">Saber mais <Icon name="arrowRight" size={15} /></span>
+      </span>
+    </Link>
+  );
+}
+
+/** Sem foto de capa, uma imagem neutra (varia para os cartões não ficarem iguais). */
+export const capaDe = (p: Postagem, i = 0) => fileUrl(p.capa) ?? CAPAS.evento[i % CAPAS.evento.length];
+
+export function PostagemCard({ p, i = 0 }: { p: Postagem; i?: number }) {
+  return (
+    <Link to={`/postagens/${p.id}`} className="ev-card">
+      <span className="ev-card__img"><img src={capaDe(p, i)} alt="" loading="lazy" /></span>
+      <span className="ev-card__body">
+        <strong>{p.titulo}</strong>
+        <span className="ev-card__meta"><Icon name="calendar" size={15} /> {formatDay(p.publicado_em)}{p.total_fotos > 0 && <><Icon name="image" size={15} /> {p.total_fotos} {p.total_fotos === 1 ? 'foto' : 'fotos'}</>}</span>
+        <span className="ev-card__texto">{p.descricao}</span>
+        <span className="ev-card__mais">Ler mais <Icon name="arrowRight" size={15} /></span>
       </span>
     </Link>
   );

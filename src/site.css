@@ -63,11 +63,6 @@
 .info-bar strong { color: #1b1e33; font-size: 1.02rem; }
 
 /* Blocos de texto e imagem */
-.duplo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.duplo__img { position: relative; }
-.duplo__img img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px rgba(20, 23, 58, 0.2); }
-.duplo__img::before { content: ''; position: absolute; inset: -18px auto auto -18px; width: 120px; height: 120px; border-radius: 26px; background: repeating-linear-gradient(45deg, var(--c-accent) 0 3px, transparent 3px 12px); opacity: 0.45; z-index: -1; }
-.duplo__selo { position: absolute; right: -14px; bottom: 28px; padding: 1rem 1.3rem; border-radius: 18px; background: var(--c-accent); color: #1a1405; font-weight: 800; box-shadow: 0 14px 30px rgba(200, 150, 46, 0.4); }
 .assinatura { font-weight: 700; color: var(--c-primary); font-style: italic; margin: 1rem 0 1.6rem; }
 
 /* Números */
@@ -279,7 +274,7 @@ a.contacto:hover { transform: translateX(6px); }
   .site__footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .duplo, .contactos, .evento-pub, .app-banner { grid-template-columns: minmax(0, 1fr); }
+  .contactos, .evento-pub, .app-banner { grid-template-columns: minmax(0, 1fr); }
   .grid-3, .testemunhos, .crencas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .info-bar { grid-template-columns: minmax(0, 1fr); }
   .info-bar li + li { border-left: 0; border-top: 1px solid #eceef5; }
@@ -288,8 +283,6 @@ a.contacto:hover { transform: translateX(6px); }
   .galeria li:nth-child(n) { grid-column: auto; grid-row: auto; }
   .galeria li:nth-child(6n + 1), .galeria li:nth-child(6n + 6) { grid-column: span 2; }
   .evento-pub__info { position: static; }
-  .duplo__img::before { display: none; }
-  .duplo__selo { right: 12px; }
   .app-banner__fone { display: none; }
 }
 @media (max-width: 600px) {
@@ -404,3 +397,8 @@ a.contacto:hover { transform: translateX(6px); }
   .visualizador__seta--ant { left: calc(50% - 60px); }
   .visualizador__seta--seg { right: calc(50% - 60px); }
 }
+
+/* Início: boas-vindas só com texto, seguidas das postagens */
+.boas-vindas { max-width: 760px; margin: 0 auto; text-align: center; }
+.boas-vindas .assinatura { margin-bottom: 1.6rem; }
+.site__section--colada { padding-top: 0; }

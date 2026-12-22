@@ -2,8 +2,8 @@ import Icon from '@/components/Icon';
 import { SITE } from '@/utils/site-content';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { type PregacaoSite, useEventos, usePregacoes } from './dados';
-import { AppBanner, Convite, Cultos, EventoCard, PregacaoCard, PregacaoDialog, Titulo, Versiculo } from './partes';
+import { type PregacaoSite, useEventos, usePostagens, usePregacoes } from './dados';
+import { AppBanner, Convite, Cultos, EventoCard, PostagemCard, PregacaoCard, PregacaoDialog, Titulo, Versiculo } from './partes';
 
 export default function InicioView() {
   const [slide, setSlide] = useState(0);
@@ -13,6 +13,7 @@ export default function InicioView() {
   }, []);
   const eventos = useEventos(3);
   const pregacoes = usePregacoes({ limit: 3 });
+  const postagens = usePostagens(3);
   const [aberta, setAberta] = useState<PregacaoSite | null>(null);
 
   return (
@@ -45,9 +46,8 @@ export default function InicioView() {
       </div>
 
       <section className="site__section">
-        <div className="site__wrap duplo">
-          <div className="duplo__img"><img src={SITE.boasVindas.imagem} alt="" style={{ objectPosition: 'center 35%' }} /><span className="duplo__selo">Desde 2008</span></div>
-          <div>
+        <div className="site__wrap">
+          <div className="boas-vindas">
             <p className="site__eyebrow">Bem-vindo(a)</p>
             <h2>{SITE.boasVindas.titulo}</h2>
             {SITE.boasVindas.texto.map((t) => <p key={t} className="lead">{t}</p>)}
@@ -56,6 +56,15 @@ export default function InicioView() {
           </div>
         </div>
       </section>
+
+      {postagens.lista.length > 0 && (
+        <section className="site__section site__section--colada">
+          <div className="site__wrap">
+            <Titulo eyebrow="Postagens" titulo="A vida da igreja" accao={<Link to="/postagens" className="link-seta">Ver todas <Icon name="arrowRight" size={16} /></Link>} />
+            <div className="grid-3">{postagens.lista.map((p, i) => <PostagemCard key={p.id} p={p} i={i} />)}</div>
+          </div>
+        </section>
+      )}
 
       <section className="site__section site__section--soft">
         <div className="site__wrap">
