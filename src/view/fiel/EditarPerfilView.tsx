@@ -37,7 +37,7 @@ export default function EditarPerfilView() {
 
   return (
     <>
-      <PageHeader title="Os meus dados" subtitle="Quanto mais completo, melhor a igreja o conhece. Só a administração vê estes dados." />
+      <PageHeader back="/perfil" title="Os meus dados" subtitle="Quanto mais completo, melhor a igreja o conhece. Só a administração vê estes dados." />
       <Formik
         initialValues={{
           name: user.nome,

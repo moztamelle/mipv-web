@@ -2,7 +2,9 @@ import { useAppInfo } from '@/zustand/app-info';
 import { useAuthFlow } from '@/zustand/auth-flow';
 import { minhaArea } from './area';
 import type { ReactNode } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import AdminLayout from '@/view/layouts/AdminLayout';
+import SiteLayout from '@/view/site/SiteLayout';
+import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 
 /** Qualquer pessoa com conta entra no site; cada uma vê o que o seu papel permite. */
 export function RequireLogin() {
@@ -13,17 +15,17 @@ export function RequireLogin() {
   return <Outlet />;
 }
 
-/** Páginas só de administração: um fiel vai para os eventos. */
+/** Páginas só de administração: os outros vão para o seu perfil. */
 export function RequireAdmin() {
   const user = useAppInfo((s) => s.user);
-  if (user?.papel !== 'ADMIN') return <Navigate to="/eventos" replace />;
+  if (user?.papel !== 'ADMIN') return <Navigate to="/perfil" replace />;
   return <Outlet />;
 }
 
 /** Páginas de quem serve e dos administradores. */
 export function RequireServo() {
   const user = useAppInfo((s) => s.user);
-  if (user?.papel !== 'ADMIN' && !user?.e_servo) return <Navigate to="/eventos" replace />;
+  if (user?.papel !== 'ADMIN' && !user?.e_servo) return <Navigate to="/perfil" replace />;
   return <Outlet />;
 }
 
@@ -44,4 +46,16 @@ export function PublicOnly() {
     return <Navigate to={from} replace />;
   }
   return <Outlet />;
+}
+
+/** Páginas de quem tem sessão: o administrador vê-as na administração; os outros, dentro do site (sem menu lateral). */
+export function ContaLayout() {
+  const papel = useAppInfo((s) => s.user?.papel);
+  return papel === 'ADMIN' ? <AdminLayout /> : <SiteLayout conta />;
+}
+
+/** Os eventos de quem não é administrador estão na agenda do site (participar é na app). */
+export function ParaAgenda() {
+  const { id } = useParams();
+  return <Navigate to={id ? `/agenda/${id}` : '/agenda'} replace />;
 }

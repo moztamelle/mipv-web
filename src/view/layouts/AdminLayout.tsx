@@ -8,21 +8,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 type Group = { title?: string; links: { to: string; label: string; icon: IconName }[] };
 
-/** O que um fiel vê no site. */
-const FIEL_GROUPS: Group[] = [
-  {
-    links: [
-      { to: '/eventos', label: 'Eventos', icon: 'calendar' },
-      { to: '/multimedia', label: 'Multimédia', icon: 'play' },
-      { to: '/mensagens', label: 'Mensagens', icon: 'message' },
-    ],
-  },
-];
-
-/** Quem serve vê também os documentos do ministério. */
-const SERVO_GROUPS: Group[] = [{ links: [...FIEL_GROUPS[0].links, { to: '/documentos', label: 'Documentos', icon: 'file' }] }];
-
-const GROUPS: { title?: string; links: { to: string; label: string; icon: IconName }[] }[] = [
+const GROUPS: Group[] = [
   {
     links: [
       { to: '/painel', label: 'Painel', icon: 'home' },
@@ -75,7 +61,7 @@ export default function AdminLayout() {
   const mainRef = useRef<HTMLElement>(null);
   useTableLabels(mainRef);
   const admin = user?.papel === 'ADMIN';
-  const groups = admin ? GROUPS : user?.e_servo ? SERVO_GROUPS : FIEL_GROUPS;
+  const groups = GROUPS;
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {

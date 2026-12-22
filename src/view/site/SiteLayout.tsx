@@ -1,5 +1,6 @@
 import '@/site.css';
 import { minhaArea } from '@/routes/area';
+import Avatar from '@/components/Avatar';
 import Icon from '@/components/Icon';
 import { CHURCH_NAME, CHURCH_SHORT, LOGO_URL } from '@/utils/brand';
 import { SITE } from '@/utils/site-content';
@@ -15,8 +16,11 @@ export const PAGINAS = [
   { to: '/contactos', label: 'Contactos' },
 ];
 
-/** Cabeçalho e rodapé do site público. */
-export default function SiteLayout() {
+/**
+ * Cabeçalho e rodapé do site público. Com `conta`, mostra as páginas de quem tem sessão e não é administrador
+ * (perfil, mensagens, documentos) dentro do site.
+ */
+export default function SiteLayout({ conta = false }: { conta?: boolean }) {
   const { pathname, hash } = useLocation();
   const { isLogged, user } = useAppInfo();
   const [menu, setMenu] = useState(false);
@@ -47,7 +51,16 @@ export default function SiteLayout() {
           </nav>
           <div className="site__actions">
             {!isLogged && <Link to="/registo" className="site__registo">Criar conta</Link>}
-            {isLogged ? <Link to={minhaArea(user?.papel)} className="btn btn--accent">A minha área</Link> : <Link to="/entrar" className="btn btn--accent">Entrar</Link>}
+            {!isLogged ? (
+              <Link to="/entrar" className="btn btn--accent">Entrar</Link>
+            ) : user?.papel === 'ADMIN' ? (
+              <Link to={minhaArea(user.papel)} className="btn btn--accent">A minha área</Link>
+            ) : (
+              <Link to="/perfil" className="btn btn--accent site__perfil" title="O meu perfil">
+                <Avatar name={user?.nome ?? ''} photo={user?.foto ?? null} size={26} />
+                <span>O meu perfil</span>
+              </Link>
+            )}
             <button type="button" className="site__menu" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu(!menu)}>
               <Icon name={menu ? 'x' : 'menu'} />
             </button>
@@ -55,7 +68,15 @@ export default function SiteLayout() {
         </div>
       </header>
 
-      <main className="site__main"><Outlet /></main>
+      <main className="site__main">
+        {conta ? (
+          <div className="conta">
+            <div className="site__wrap"><Outlet /></div>
+          </div>
+        ) : (
+          <Outlet />
+        )}
+      </main>
 
       <footer className="site__footer">
         <div className="site__wrap site__footer-grid">

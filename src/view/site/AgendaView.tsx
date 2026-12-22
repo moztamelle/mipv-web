@@ -4,7 +4,8 @@ import { useAsync } from '@/hooks/use-async';
 import type { Evento } from '@/model/evento';
 import { formatDateTime } from '@/utils/format';
 import { SITE } from '@/utils/site-content';
-import { Link, useParams } from 'react-router-dom';
+import { useAppInfo } from '@/zustand/app-info';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { eventoReal, useEventos } from './dados';
 import { Convite, Cultos, EventoCard, PageHero, Titulo } from './partes';
 
@@ -31,6 +32,8 @@ export default function AgendaView() {
 }
 
 export function AgendaDetalheView() {
+  const isLogged = useAppInfo((s) => s.isLogged);
+  const { pathname } = useLocation();
   const { id = '' } = useParams();
   const q = useAsync(() => api.get<Evento>(`/api/eventos/${id}`), [id]);
   const e = q.data ? eventoReal(q.data) : null;
@@ -59,8 +62,14 @@ export function AgendaDetalheView() {
               {ev?.vagas != null && <li><Icon name="users" size={20} /><span><strong>Vagas</strong>{ev.lotado ? 'Lotado' : `Restam ${ev.vagas_restantes} de ${ev.vagas}`}</span></li>}
               {ev?.responsavel_contacto && <li><Icon name="phone" size={20} /><span><strong>Contacto</strong>{ev.responsavel_contacto}</span></li>}
             </ul>
-            <p className="muted small">Inscreva-se na aplicação MIPV ou entre na sua conta.</p>
-            <Link to={ev ? `/eventos/${ev.id}` : '/entrar'} className="btn btn--accent btn--block">Quero participar</Link>
+            {isLogged ? (
+              <p className="muted small">Para participar, marcar interesse ou inscrever os seus tutelados, use a aplicação MIPV no telemóvel.</p>
+            ) : (
+              <>
+                <p className="muted small">Para participar, crie a sua conta ou entre, e use a aplicação MIPV no telemóvel.</p>
+                <Link to="/entrar" state={{ from: pathname }} className="btn btn--accent btn--block">Quero participar</Link>
+              </>
+            )}
             <Link to="/agenda" className="btn btn--ghost btn--block">Voltar à agenda</Link>
           </aside>
         </div>

@@ -40,7 +40,7 @@ export default function MensagensFielView() {
 
   return (
     <>
-      <PageHeader title="Mensagens à administração" subtitle="Peça assistência, deixe uma sugestão ou reporte uma ocorrência." />
+      <PageHeader back="/perfil" title="Mensagens à administração" subtitle="Peça assistência, deixe uma sugestão ou reporte uma ocorrência." />
       <div className="mensagens-fiel">
         <section className="card form" aria-labelledby="nova-mensagem">
           <h2 id="nova-mensagem">Nova mensagem</h2>

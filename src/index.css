@@ -590,13 +590,6 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .pre { white-space: pre-line; }
 
 /* Detalhe do evento */
-.evento-fiel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-.evento-fiel__cartaz { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
-.evento-fiel__info { display: grid; gap: 1rem; }
-.evento-fiel > .evento-fiel__info:only-child { grid-column: 1 / -1; max-width: 760px; }
-.factos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
-.factos li { display: flex; gap: 0.65rem; align-items: flex-start; }
-.factos li > svg { flex: none; margin-top: 0.15rem; color: var(--c-primary); }
 
 /* Multimédia: leitor */
 .player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-s); overflow: hidden; background: #000; margin-bottom: 0.75rem; }
@@ -618,7 +611,7 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .lista-mensagens__topo { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
 @media (max-width: 900px) {
-  .evento-fiel, .mensagens-fiel { grid-template-columns: minmax(0, 1fr); }
+  .mensagens-fiel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .tiles { grid-template-columns: minmax(0, 1fr); }

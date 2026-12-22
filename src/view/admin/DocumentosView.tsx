@@ -35,6 +35,7 @@ export default function DocumentosView() {
       <PageHeader
         title="Documentos"
         subtitle="Documentos do ministério, visíveis para os administradores e para quem serve."
+        back={admin ? undefined : '/perfil'}
         actions={
           <Button disabled={ver === 'documentos' && !tipos.data?.length} onClick={() => setNovo(true)}>
             <Icon name="plus" size={18} /> {ver === 'tipos' ? 'Novo tipo' : 'Submeter documento'}

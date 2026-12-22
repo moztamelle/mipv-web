@@ -1,6 +1,5 @@
 import LeitorFlutuante from '@/components/LeitorFlutuante';
 import { setPasswordChangeHandler, setUnauthorizedHandler } from '@/api/setup';
-import AdminLayout from '@/view/layouts/AdminLayout';
 import AuthLayout from '@/view/auth/AuthLayout';
 import CodeConfirmationView from '@/view/auth/CodeConfirmationView';
 import ForgotPasswordView from '@/view/auth/ForgotPasswordView';
@@ -36,16 +35,13 @@ import PedidosServicoView from '@/view/admin/PedidosServicoView';
 import { useAppInfo } from '@/zustand/app-info';
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { PorPapel, PublicOnly, RequireAdmin, RequireLogin, RequireServo } from './guards';
+import { ContaLayout, ParaAgenda, PorPapel, PublicOnly, RequireAdmin, RequireLogin, RequireServo } from './guards';
 import SiteLayout from '@/view/site/SiteLayout';
 import InicioView from '@/view/site/InicioView';
 import SobreView from '@/view/site/SobreView';
 import AgendaView, { AgendaDetalheView } from '@/view/site/AgendaView';
 import PregacoesView from '@/view/site/PregacoesView';
 import ContactosView from '@/view/site/ContactosView';
-import EventosFielView from '@/view/fiel/EventosFielView';
-import EventoFielView from '@/view/fiel/EventoFielView';
-import MultimediaFielView from '@/view/fiel/MultimediaFielView';
 import MensagensFielView from '@/view/fiel/MensagensFielView';
 
 /** Liga os avisos da API (sessão expirada, palavra-passe temporária) à navegação. */
@@ -67,8 +63,8 @@ function SessionWatcher() {
 }
 
 /**
- * Site público da igreja (sem sessão), administração e área dos fiéis. Qualquer pessoa cria conta no site ou na app. Um fiel vê os eventos,
- * a multimédia e as suas mensagens (quem serve, também os documentos); o resto é só para administradores.
+ * Site público da igreja (sem sessão), administração e área dos fiéis. Qualquer pessoa cria conta no site ou na app. Quem não é administrador vê, dentro do
+ * site, o seu perfil, as suas mensagens e (quem serve) os documentos; os eventos e a multimédia estão na agenda e nas pregações.
  */
 export default function AppRoutes() {
   return (
@@ -95,10 +91,10 @@ export default function AppRoutes() {
         </Route>
 
         <Route element={<RequireLogin />}>
-          <Route element={<AdminLayout />}>
-            <Route path="eventos" element={<PorPapel admin={<EventosAdminView />} fiel={<EventosFielView />} />} />
-            <Route path="eventos/:id" element={<PorPapel admin={<EventoFormView />} fiel={<EventoFielView />} />} />
-            <Route path="multimedia" element={<PorPapel admin={<MultimediaAdminView />} fiel={<MultimediaFielView />} />} />
+          <Route element={<ContaLayout />}>
+            <Route path="eventos" element={<PorPapel admin={<EventosAdminView />} fiel={<ParaAgenda />} />} />
+            <Route path="eventos/:id" element={<PorPapel admin={<EventoFormView />} fiel={<ParaAgenda />} />} />
+            <Route path="multimedia" element={<PorPapel admin={<MultimediaAdminView />} fiel={<Navigate to="/pregacoes" replace />} />} />
             <Route path="mensagens" element={<PorPapel admin={<MensagensView />} fiel={<MensagensFielView />} />} />
             <Route path="perfil" element={<PerfilView />} />
             <Route path="perfil/editar" element={<EditarPerfilView />} />
