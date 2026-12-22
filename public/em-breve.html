@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>MIPV · Em breve</title>
+  <meta name="description" content="O novo site do Ministério Internacional Palavra de Vida está quase pronto." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <!-- Página mostrada pelo Apache enquanto o site não está aberto ao público. Não depende do resto do site. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #fff; line-height: 1.55;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(201, 151, 46, 0.28), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(108, 92, 231, 0.25), transparent 60%),
+        #1f2352;
+    }
+    main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.25rem 2rem; }
+    .marca { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: inherit; }
+    .marca img { width: 60px; height: 60px; border-radius: 16px; background: #fff; padding: 6px; object-fit: contain; }
+    .marca strong { display: block; font-size: 1.5rem; letter-spacing: 0.02em; }
+    .marca small { display: block; opacity: 0.75; font-size: 0.9rem; }
+    .selo { display: inline-block; margin-top: clamp(2.5rem, 7vw, 4rem); padding: 0.35rem 0.9rem; border-radius: 999px; background: #c9972e; color: #1a1405; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1 { margin: 1rem 0 0.8rem; font-size: clamp(2.2rem, 6.5vw, 3.8rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 14ch; }
+    .intro { margin: 0; max-width: 56ch; font-size: clamp(1.02rem, 2.2vw, 1.18rem); color: rgba(255, 255, 255, 0.82); }
+    .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; margin-top: clamp(2rem, 5vw, 3rem); }
+    .cartao { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 1.4rem 1.5rem; }
+    .cartao h2 { margin: 0 0 0.9rem; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #f0c35a; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+    li strong { display: block; }
+    li span { color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; }
+    .off { color: #f0c35a; font-style: italic; font-size: 0.85rem; }
+    a { color: #fff; }
+    .cartao a { text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+    .cartao a:hover, .cartao a:focus-visible { border-bottom-color: #f0c35a; color: #f0c35a; }
+    .redes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .redes a { border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.88rem; font-weight: 600; }
+    .redes a:hover, .redes a:focus-visible { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+    footer { padding: 1.5rem 1.25rem 2rem; text-align: center; font-size: 0.85rem; color: rgba(255, 255, 255, 0.55); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="marca">
+      <img src="/logo.png" alt="" width="60" height="60" />
+      <span><strong>MIPV</strong><small>Ministério Internacional Palavra de Vida</small></span>
+    </span>
+
+    <span class="selo">Em breve</span>
+    <h1>O nosso novo site está quase pronto</h1>
+    <p class="intro">Estamos a preparar um espaço para acompanhar os eventos, ouvir as pregações e falar connosco. Entretanto, venha visitar-nos: há um lugar guardado para si.</p>
+
+    <div class="grelha">
+      <section class="cartao" aria-labelledby="cultos">
+        <h2 id="cultos">Cultos</h2>
+        <ul>
+          <li><strong>Domingo, 09h00</strong><span>Culto de Glória</span></li>
+          <li><strong>Quarta-feira, 18h00</strong><span>Estudo Bíblico</span> <span class="off">· indisponível no momento</span></li>
+          <li><strong>Sexta-feira, 18h00</strong><span>Estudo Bíblico</span> <span class="off">· indisponível no momento</span></li>
+        </ul>
+      </section>
+
+      <section class="cartao" aria-labelledby="contactos">
+        <h2 id="contactos">Contactos</h2>
+        <ul>
+          <li><strong>Morada</strong><span><a href="https://maps.app.goo.gl/zw64TNffZUTQev3A8?g_st=ac" target="_blank" rel="noreferrer">Maputo, Sede Bairro Ferroviário, Paragem Salão</a></span></li>
+          <li><strong>Telefone</strong><span><a href="tel:+258846705479">+258 84 670 5479</a></span></li>
+          <li><strong>WhatsApp</strong><span><a href="https://wa.me/258837763090" target="_blank" rel="noreferrer">+258 83 776 3090</a></span></li>
+          <li><strong>Email</strong><span><a href="mailto:mipvmz@gmail.com">mipvmz@gmail.com</a></span></li>
+        </ul>
+        <div class="redes">
+          <a href="https://www.facebook.com/mipv2008?locale=pt_BR" target="_blank" rel="noreferrer">Facebook</a>
+          <a href="https://www.youtube.com/@ministeriointernacionalpal7724" target="_blank" rel="noreferrer">YouTube</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Transformar vidas através da Palavra de Deus.</footer>
+</body>
+</html>
