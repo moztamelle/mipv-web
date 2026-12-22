@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import Avatar from './Avatar';
 import Button from './Button';
+import CropDialog from './CropDialog';
 
-/** Foto de perfil: escolher (JPG/PNG, de qualquer tamanho: é reduzida a 500 KB no envio) ou remover. */
+/** Foto de perfil: escolher (JPG/PNG, de qualquer tamanho), cortar em quadrado e enviar (reduzida a 500 KB), ou remover. */
 export default function PhotoPicker({
   name,
   photo,
@@ -17,6 +18,7 @@ export default function PhotoPicker({
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [toCrop, setToCrop] = useState<File | null>(null);
 
   const run = async (fn: () => Promise<string | null>) => {
     setBusy(true);
@@ -37,7 +39,9 @@ export default function PhotoPicker({
             const file = e.target.files?.[0];
             e.target.value = '';
             if (!file) return;
-            void run(() => onUpload(file));
+            if (!['image/jpeg', 'image/png'].includes(file.type)) return setError('Escolha uma imagem JPG ou PNG.');
+            setError('');
+            setToCrop(file);
           }}
         />
         <Button variant="light" onClick={() => input.current?.click()} loading={busy}>
@@ -50,6 +54,21 @@ export default function PhotoPicker({
         )}
         {error && <p className="field__error">{error}</p>}
       </div>
+      {toCrop && (
+        <CropDialog
+          file={toCrop}
+          ratio={1}
+          onCancel={() => setToCrop(null)}
+          onDone={(cropped) => {
+            setToCrop(null);
+            void run(() => onUpload(cropped));
+          }}
+          onError={() => {
+            setToCrop(null);
+            setError('Não foi possível abrir esta imagem. Escolha outra.');
+          }}
+        />
+      )}
     </div>
   );
 }

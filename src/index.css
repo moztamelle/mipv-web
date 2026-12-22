@@ -426,6 +426,7 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* Corte dos cartazes e capas em 16:9 */
 .crop { display: flex; flex-direction: column; gap: 1rem; }
 .crop__stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-s); background: var(--c-primary-soft); cursor: grab; touch-action: none; user-select: none; }
+.crop__stage--quadrada { aspect-ratio: 1; max-width: 380px; align-self: center; }
 .crop__stage:active { cursor: grabbing; }
 .crop__stage:focus-visible { outline: 3px solid var(--c-primary-hover); outline-offset: 2px; }
 .crop__stage img { aspect-ratio: auto; object-fit: fill; border-radius: 0; background: none; max-height: none; position: absolute; max-width: none; height: auto; pointer-events: none; }

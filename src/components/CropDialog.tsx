@@ -2,7 +2,6 @@ import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import Button from './Button';
 import Dialog from './Dialog';
 
-const RATIO = 16 / 9;
 const MAX_WIDTH = 1280;
 const clamp = (value: number, max: number) => Math.min(Math.max(0, value), Math.max(0, max));
 
@@ -11,10 +10,14 @@ interface Props {
   onDone: (cropped: File) => void;
   onCancel: () => void;
   onError: () => void;
+  /** Proporção do corte: 16:9 nos cartazes e capas (por omissão), 1 nas fotos de perfil (quadradas). */
+  ratio?: number;
 }
 
-/** Corte obrigatório dos cartazes e capas em 16:9: arrasta-se a imagem e aproxima-se. */
-export default function CropDialog({ file, onDone, onCancel, onError }: Props) {
+/** Corte obrigatório dos cartazes e capas (16:9) e das fotos de perfil (quadradas): arrasta-se a imagem e aproxima-se. */
+export default function CropDialog({ file, onDone, onCancel, onError, ratio = 16 / 9 }: Props) {
+  const RATIO = ratio;
+  const quadrada = ratio === 1;
   const image = useRef<HTMLImageElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -58,16 +61,16 @@ export default function CropDialog({ file, onDone, onCancel, onError }: Props) {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(image.current, left, top, cw, ch, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob((blob) => (blob ? onDone(new File([blob], 'cartaz.jpg', { type: 'image/jpeg' })) : onError()), 'image/jpeg', 0.92);
+    canvas.toBlob((blob) => (blob ? onDone(new File([blob], quadrada ? 'foto.jpg' : 'cartaz.jpg', { type: 'image/jpeg' })) : onError()), 'image/jpeg', 0.92);
   };
 
   return (
-    <Dialog open title="Ajustar a imagem" onClose={onCancel}>
+    <Dialog open title={quadrada ? 'Ajustar a foto' : 'Ajustar a imagem'} onClose={onCancel}>
       <div className="crop">
-        <p className="confirm__message">Arraste a imagem para escolher a parte que aparece. Fica sempre em 16:9, como na app.</p>
+        <p className="confirm__message">{quadrada ? 'Arraste a foto e aproxime para escolher a parte que aparece. A foto de perfil fica quadrada.' : 'Arraste a imagem para escolher a parte que aparece. Fica sempre em 16:9, como na app.'}</p>
         <div
           ref={stage}
-          className="crop__stage"
+          className={`crop__stage ${quadrada ? 'crop__stage--quadrada' : ''}`}
           tabIndex={0}
           role="group"
           aria-label="Área do corte. Use as setas para mover a imagem."
