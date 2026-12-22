@@ -40,7 +40,6 @@ import InicioView from '@/view/site/InicioView';
 import SobreView from '@/view/site/SobreView';
 import AgendaView, { AgendaDetalheView } from '@/view/site/AgendaView';
 import PregacoesView from '@/view/site/PregacoesView';
-import GaleriaView from '@/view/site/GaleriaView';
 import ContactosView from '@/view/site/ContactosView';
 import EventosFielView from '@/view/fiel/EventosFielView';
 import EventoFielView from '@/view/fiel/EventoFielView';
@@ -81,7 +80,6 @@ export default function AppRoutes() {
           <Route path="agenda" element={<AgendaView />} />
           <Route path="agenda/:id" element={<AgendaDetalheView />} />
           <Route path="pregacoes" element={<PregacoesView />} />
-          <Route path="galeria" element={<GaleriaView />} />
           <Route path="contactos" element={<ContactosView />} />
         </Route>
         <Route element={<PublicOnly />}>

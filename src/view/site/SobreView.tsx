@@ -6,33 +6,41 @@ export default function SobreView() {
   const s = SITE.sobre;
   return (
     <>
-      <PageHero eyebrow="Sobre nós" titulo="Uma família unida pela Palavra" texto="Conheça a nossa história, aquilo em que cremos e quem nos lidera." topo={SITE.topos.sobre} />
+      <PageHero eyebrow="Sobre nós" titulo="Transformar vidas através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e a liderança do Ministério Internacional Palavra de Vida." topo={SITE.topos.sobre} />
       <section className="site__section">
-        <div className="site__wrap duplo">
-          <div>
-            <p className="site__eyebrow">A nossa história</p>
-            <h2>De uma pequena sala a uma família em várias cidades</h2>
-            {s.historia.texto.map((t) => <p key={t} className="lead">{t}</p>)}
+        <div className="site__wrap">
+          <Titulo eyebrow="Identidade" titulo="Visão e missão" centro />
+          <div className="identidade">
+            <article className="pilar cor--violet">
+              <h3>A nossa visão</h3>
+              <ul>{s.visao.map((v) => <li key={v}>{v}</li>)}</ul>
+            </article>
+            <article className="pilar cor--teal">
+              <h3>A nossa missão</h3>
+              <p>{s.missao}</p>
+            </article>
           </div>
-          <ol className="timeline">
-            {s.marcos.map((m) => <li key={m.ano}><strong>{m.ano}</strong><span>{m.texto}</span></li>)}
-          </ol>
         </div>
       </section>
       <section className="site__section site__section--soft">
         <div className="site__wrap">
-          <Titulo eyebrow="Identidade" titulo="Missão, visão e valores" centro />
-          <div className="grid-3">
-            {s.pilares.map((p) => <article key={p.titulo} className={`pilar cor--${p.cor}`}><h3>{p.titulo}</h3><p>{p.texto}</p></article>)}
+          <Titulo eyebrow="Valores" titulo="Aquilo que vivemos" texto={s.valoresIntro} centro />
+          <div className="crencas">
+            {s.valores.map((v, i) => (
+              <article key={v.nome}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <h3>{v.nome}</h3>
+                {v.texto && <p>{v.texto}</p>}
+                <cite className="valor__ref">{v.ref}</cite>
+              </article>
+            ))}
           </div>
         </div>
       </section>
       <section className="site__section">
         <div className="site__wrap">
-          <Titulo eyebrow="Declaração de fé" titulo="Aquilo em que cremos" />
-          <div className="crencas">
-            {s.crencas.map((c, i) => <article key={c.titulo}><span>{String(i + 1).padStart(2, '0')}</span><h3>{c.titulo}</h3><p>{c.texto}</p></article>)}
-          </div>
+          <Titulo eyebrow="Princípios" titulo="Os nossos princípios" centro />
+          <ol className="principios">{s.principios.map((p) => <li key={p}>{p}</li>)}</ol>
         </div>
       </section>
       <Versiculo />
@@ -42,10 +50,9 @@ export default function SobreView() {
           <div className="lideres">
             {s.lideranca.map((l) => (
               <article key={l.nome} className={`cor--${l.cor}`}>
-                <span className="lideres__foto">{initials(l.nome.replace(/^(Pr|Pra|Ev)\.\s*/, ''))}</span>
+                <span className="lideres__foto">{initials(l.nome.replace(/^(Ap|Pr|Pra|Ev)\.\s*/, '').replace(/,.*$/, ''))}</span>
                 <h3>{l.nome}</h3>
                 <span className="lideres__cargo">{l.cargo}</span>
-                <p>{l.texto}</p>
               </article>
             ))}
           </div>

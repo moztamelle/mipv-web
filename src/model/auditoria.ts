@@ -68,6 +68,7 @@ const FRASES: Record<string, string> = {
   ENVIAR_PEDIDO_ASSISTENCIA: 'enviou um pedido de assistência',
   ENVIAR_OCORRENCIA: 'reportou uma ocorrência',
   ENVIAR_SUGESTAO: 'enviou uma sugestão',
+  ENVIAR_MENSAGEM_SITE: 'enviou uma mensagem pelo site',
   TRATAR_MENSAGEM: 'marcou uma mensagem como tratada',
   SOLICITAR_MEMBRESIA: 'solicitou a Prova de Membresia a todos',
   CONFIRMAR_MEMBRESIA: 'confirmou a membresia de',
@@ -93,6 +94,7 @@ const MARCAS: [RegExp, Tone, IconName][] = [
   [/^(ENVIAR_OCORRENCIA|PALAVRA_PASSE)/, 'warning', 'warning'],
   [/^ENVIAR_PEDIDO/, 'violet', 'message'],
   [/^ENVIAR_SUGESTAO/, 'info', 'bulb'],
+  [/^ENVIAR_MENSAGEM_SITE/, 'neutral', 'mail'],
   [/^(EDITAR|TRANSFERIR|CONVERTER|LIGAR)_/, 'info', 'pencil'],
   [/^(CRIAR|REGISTAR|ADICIONAR|ATRIBUIR|INSCREVER|SUBMETER)_/, 'success', 'plus'],
 ];

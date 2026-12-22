@@ -37,7 +37,7 @@ export default function MensagensView() {
 
   return (
     <>
-      <PageHeader title="Mensagens" subtitle="Pedidos de assistência, sugestões e ocorrências dos fiéis. Só os administradores as vêem." />
+      <PageHeader title="Mensagens" subtitle="Pedidos de assistência, sugestões e ocorrências dos fiéis, e mensagens enviadas pelo site. Só os administradores as vêem." />
       <div className="toolbar">
         <Tabs label="Estado" value={estado} onChange={(v) => { setParams(v ? { estado: v } : {}, { replace: true }); setPage(1); }} items={ESTADOS} />
       </div>
@@ -54,12 +54,13 @@ export default function MensagensView() {
                     {!estado && <Badge tone={m.estado === 'NOVA' ? 'warning' : 'success'}>{m.estado === 'NOVA' ? 'Nova' : 'Tratada'}</Badge>}
                     <time className="muted small" dateTime={m.criado_em}>{formatDateTime(m.criado_em)}</time>
                   </div>
+                  {m.assunto && <p className="mensagem__assunto">{m.assunto}</p>}
                   <p className="mensagem__text">{m.texto}</p>
                   <div className="mensagem__foot">
-                    <Avatar name={m.anonima ? '?' : m.autor ?? '?'} photo={m.anonima ? null : m.autor_foto} size={36} />
+                    <Avatar name={m.tipo === 'SITE' ? m.contacto_nome ?? '?' : m.anonima ? '?' : m.autor ?? '?'} photo={m.anonima ? null : m.autor_foto} size={36} />
                     <div className="list__main">
-                      {m.anonima ? <strong>Anónima</strong> : m.autor_id ? <Link to={`/membros/${m.autor_id}`} className="person">{m.autor}</Link> : <strong>Pessoa eliminada</strong>}
-                      <span className="muted small">{m.anonima ? 'Quem enviou pediu para não ser identificado.' : [m.autor_telemovel ?? m.autor_email, m.filial].filter(Boolean).join(' · ')}</span>
+                      {m.tipo === 'SITE' ? <strong>{m.contacto_nome}</strong> : m.anonima ? <strong>Anónima</strong> : m.autor_id ? <Link to={`/membros/${m.autor_id}`} className="person">{m.autor}</Link> : <strong>Pessoa eliminada</strong>}
+                      <span className="muted small">{m.tipo === 'SITE' ? 'Enviada pelo formulário do site, sem conta.' : m.anonima ? 'Quem enviou pediu para não ser identificado.' : [m.autor_telemovel ?? m.autor_email, m.filial].filter(Boolean).join(' · ')}</span>
                     </div>
                     <div className="mensagem__action">
                       {m.estado === 'TRATADA' && <span className="muted small">Tratada{m.tratada_por_nome ? ` por ${m.tratada_por_nome}` : ''}<br />{formatDateTime(m.tratada_em)}</span>}

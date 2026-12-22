@@ -10,7 +10,7 @@ import { useAsync } from '@/hooks/use-async';
 import type { Anuncio } from '@/model/anuncio';
 import type { Registo } from '@/model/auditoria';
 import type { Paginated } from '@/model/church';
-import { MENSAGEM_TIPO, type Mensagem } from '@/model/mensagem';
+import { MENSAGEM_TIPO, type Mensagem, remetente } from '@/model/mensagem';
 import type { Evento } from '@/model/evento';
 import { formatDateTime, formatDay, formatTime } from '@/utils/format';
 import { useAppInfo } from '@/zustand/app-info';
@@ -109,11 +109,11 @@ export default function PainelView() {
             <ul className="activity">
               {mensagens.data.data.map((m) => (
                 <li key={m.id}>
-                  <Avatar name={m.autor ?? '?'} photo={m.autor_foto} size={32} />
+                  <Avatar name={m.tipo === 'SITE' ? m.contacto_nome ?? '?' : m.autor ?? '?'} photo={m.autor_foto} size={32} />
                   <div className="activity__text">
-                    <strong>{m.anonima ? 'Mensagem anónima' : m.autor ?? 'Pessoa eliminada'}</strong>{' '}
+                    <strong>{remetente(m)}</strong>{' '}
                     <Badge tag tone={MENSAGEM_TIPO[m.tipo].tone}>{MENSAGEM_TIPO[m.tipo].label}</Badge>
-                    <p className="mensagem__preview">{m.texto}</p>
+                    <p className="mensagem__preview">{m.assunto ? `${m.assunto}: ${m.texto}` : m.texto}</p>
                   </div>
                   <time dateTime={m.criado_em}>{formatDateTime(m.criado_em)}</time>
                 </li>

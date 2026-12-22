@@ -6,7 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import Pagination from '@/components/Pagination';
 import { useAsync } from '@/hooks/use-async';
 import type { Paginated } from '@/model/church';
-import { type Mensagem, MENSAGEM_TIPO, type MensagemTipo } from '@/model/mensagem';
+import { type Mensagem, MENSAGEM_TIPO, type MensagemTipo, TIPOS_FIEL } from '@/model/mensagem';
 import { formatDateTime } from '@/utils/format';
 import { useState } from 'react';
 
@@ -48,7 +48,7 @@ export default function MensagensFielView() {
           <Alert kind="success">{feito}</Alert>
           <fieldset className="tipo-mensagem">
             <legend>Tipo de mensagem</legend>
-            {(Object.keys(MENSAGEM_TIPO) as MensagemTipo[]).map((t) => (
+            {TIPOS_FIEL.map((t) => (
               <label key={t} className={`tipo-mensagem__opcao tone--${MENSAGEM_TIPO[t].tone} ${tipo === t ? 'is-active' : ''}`}>
                 <input type="radio" name="tipo" value={t} checked={tipo === t} onChange={() => setTipo(t)} /> {MENSAGEM_TIPO[t].label}
               </label>

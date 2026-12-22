@@ -3,20 +3,20 @@ import Icon from '@/components/Icon';
 import { useAsync } from '@/hooks/use-async';
 import type { Evento } from '@/model/evento';
 import { formatDateTime } from '@/utils/format';
-import { MOSTRAR_EXEMPLOS, SITE } from '@/utils/site-content';
+import { SITE } from '@/utils/site-content';
 import { Link, useParams } from 'react-router-dom';
-import { eventoReal, eventosExemplo, useEventos } from './dados';
+import { eventoReal, useEventos } from './dados';
 import { Convite, Cultos, EventoCard, PageHero, Titulo } from './partes';
 
 export default function AgendaView() {
-  const eventos = useEventos(12, 6);
+  const eventos = useEventos(12);
   return (
     <>
       <PageHero eyebrow="Agenda" titulo="O que vem aí" texto="Conferências, retiros, vigílias e encontros para toda a família." topo={SITE.topos.agenda} />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo titulo="Próximos eventos" texto="Para se inscrever, use a aplicação MIPV ou entre na sua conta." />
-          {eventos.loading ? <p className="muted">A carregar…</p> : <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>}
+          {eventos.loading ? <p className="muted">A carregar…</p> : !eventos.lista.length ? <p className="muted">Não há eventos marcados de momento.</p> : <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>}
         </div>
       </section>
       <section className="site__section site__section--soft">
@@ -32,9 +32,8 @@ export default function AgendaView() {
 
 export function AgendaDetalheView() {
   const { id = '' } = useParams();
-  const exemplo = id.startsWith('exemplo-') && MOSTRAR_EXEMPLOS ? eventosExemplo().find((e) => e.id === id) : undefined;
-  const q = useAsync(() => (exemplo || id.startsWith('exemplo-') ? Promise.resolve({ ok: true as const, data: null }) : api.get<Evento>(`/api/eventos/${id}`)), [id]);
-  const e = exemplo ?? (q.data ? eventoReal(q.data) : null);
+  const q = useAsync(() => api.get<Evento>(`/api/eventos/${id}`), [id]);
+  const e = q.data ? eventoReal(q.data) : null;
   if (q.loading) return <div className="site__wrap site__section site__section--topo"><p className="muted">A carregar…</p></div>;
   if (!e) return <div className="site__wrap site__section site__section--topo"><h1>Evento não encontrado</h1><Link to="/agenda" className="btn btn--primary">Voltar à agenda</Link></div>;
   const ev = e.evento;

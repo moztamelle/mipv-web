@@ -5,7 +5,7 @@ import { useAudio } from '@/zustand/audio';
 import { LOGO_URL } from '@/utils/brand';
 import { formatDay, formatTime } from '@/utils/format';
 import { SITE } from '@/utils/site-content';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventoSite, PregacaoSite } from './dados';
 
@@ -141,50 +141,6 @@ export function AppBanner() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function Galeria({ limite }: { limite?: number }) {
-  const [aberta, setAberta] = useState<number | null>(null);
-  const itens = SITE.galeria.slice(0, limite);
-  return (
-    <>
-      <ul className="galeria">
-        {itens.map((g, i) => (
-          <li key={g.imagem}>
-            <button type="button" onClick={() => setAberta(i)} aria-label={`Ver: ${g.legenda}`}>
-              <img src={g.imagem} alt="" loading="lazy" />
-              <span>{g.legenda}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {aberta !== null && (
-        <Dialog open title={itens[aberta].legenda} onClose={() => setAberta(null)} footer={
-          <>
-            <button type="button" className="btn btn--ghost" onClick={() => setAberta((aberta - 1 + itens.length) % itens.length)}>Anterior</button>
-            <button type="button" className="btn btn--primary" onClick={() => setAberta((aberta + 1) % itens.length)}>Seguinte</button>
-          </>
-        }>
-          <img className="galeria__grande" src={itens[aberta].imagem} alt={itens[aberta].legenda} />
-        </Dialog>
-      )}
-    </>
-  );
-}
-
-export function Testemunhos() {
-  return (
-    <ul className="testemunhos">
-      {SITE.testemunhos.map((t) => (
-        <li key={t.nome}>
-          <span className="testemunhos__aspas" aria-hidden="true">“</span>
-          <p>{t.texto}</p>
-          <strong>{t.nome}</strong>
-          <span>{t.info}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 

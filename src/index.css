@@ -763,3 +763,5 @@ fieldset.form-page { border: 0; margin: 0; padding: 0; min-width: 0; }
 .doc-factos dd { margin: 0.15rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
 .doc-gestao > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 @media (max-width: 480px) { .doc-factos { grid-template-columns: minmax(0, 1fr); } .dialog--doc .dialog__footer .btn { flex: 1 1 100%; } }
+
+.mensagem__assunto { margin: 0.35rem 0 0; font-weight: 700; overflow-wrap: anywhere; }

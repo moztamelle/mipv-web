@@ -13,7 +13,7 @@ export default function PregacoesView() {
     const t = setTimeout(() => { setQ(texto.trim()); setPage(1); }, 300);
     return () => clearTimeout(t);
   }, [texto]);
-  const p = usePregacoes({ limit: 9, page, tipo, q }, 6);
+  const p = usePregacoes({ limit: 9, page, tipo, q });
   return (
     <>
       <PageHero eyebrow="Pregações" titulo="A Palavra, onde estiver" texto="Veja e ouça as mensagens dos nossos cultos, quando e onde quiser." topo={SITE.topos.pregacoes} />

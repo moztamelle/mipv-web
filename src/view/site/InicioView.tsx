@@ -3,7 +3,7 @@ import { SITE } from '@/utils/site-content';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { type PregacaoSite, useEventos, usePregacoes } from './dados';
-import { AppBanner, Convite, Cultos, EventoCard, Galeria, PregacaoCard, PregacaoDialog, Testemunhos, Titulo, Versiculo } from './partes';
+import { AppBanner, Convite, Cultos, EventoCard, PregacaoCard, PregacaoDialog, Titulo, Versiculo } from './partes';
 
 export default function InicioView() {
   const [slide, setSlide] = useState(0);
@@ -52,14 +52,8 @@ export default function InicioView() {
             <h2>{SITE.boasVindas.titulo}</h2>
             {SITE.boasVindas.texto.map((t) => <p key={t} className="lead">{t}</p>)}
             <p className="assinatura">— {SITE.boasVindas.assinatura}</p>
-            <Link to="/sobre" className="btn btn--primary">Conheça a nossa história</Link>
+            <Link to="/sobre" className="btn btn--primary">Conheça o ministério</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="numeros">
-        <div className="site__wrap numeros__grid">
-          {SITE.numeros.map((n) => <div key={n.label}><strong>{n.valor}</strong><span>{n.label}</span></div>)}
         </div>
       </section>
 
@@ -73,7 +67,7 @@ export default function InicioView() {
       <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Agenda" titulo="Próximos eventos" accao={<Link to="/agenda" className="link-seta">Ver a agenda <Icon name="arrowRight" size={16} /></Link>} />
-          <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>
+          {eventos.loading ? <p className="muted">A carregar…</p> : !eventos.lista.length ? <p className="muted">Não há eventos marcados de momento.</p> : <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>}
         </div>
       </section>
 
@@ -82,21 +76,7 @@ export default function InicioView() {
       <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Pregações" titulo="Mensagens recentes" accao={<Link to="/pregacoes" className="link-seta">Ver todas <Icon name="arrowRight" size={16} /></Link>} />
-          <div className="grid-3">{pregacoes.lista.map((p) => <PregacaoCard key={p.id} p={p} onOpen={setAberta} />)}</div>
-        </div>
-      </section>
-
-      <section className="site__section site__section--soft">
-        <div className="site__wrap">
-          <Titulo eyebrow="Testemunhos" titulo="Vidas transformadas" centro />
-          <Testemunhos />
-        </div>
-      </section>
-
-      <section className="site__section">
-        <div className="site__wrap">
-          <Titulo eyebrow="Galeria" titulo="Momentos da nossa família" accao={<Link to="/galeria" className="link-seta">Ver a galeria <Icon name="arrowRight" size={16} /></Link>} />
-          <Galeria limite={6} />
+          {pregacoes.loading ? <p className="muted">A carregar…</p> : !pregacoes.lista.length ? <p className="muted">Ainda não há pregações publicadas.</p> : <div className="grid-3">{pregacoes.lista.map((p) => <PregacaoCard key={p.id} p={p} onOpen={setAberta} />)}</div>}
         </div>
       </section>
 
