@@ -11,10 +11,10 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventoSite, PregacaoSite } from './dados';
 
-/** Topo de cada página: imagem, título e uma frase. */
-export function PageHero({ titulo, texto, topo, eyebrow }: { titulo: string; texto: string; topo: { imagem: string; posicao: string }; eyebrow?: string }) {
+/** Topo de cada página: o azul da igreja com o logótipo do ministério ao fundo, título e uma frase. */
+export function PageHero({ titulo, texto, eyebrow }: { titulo: string; texto: string; eyebrow?: string }) {
   return (
-    <section className="page-hero" style={{ backgroundImage: `linear-gradient(100deg, rgba(20,23,58,0.92) 10%, rgba(20,23,58,0.55) 70%), url(${topo.imagem})`, backgroundPosition: `center, ${topo.posicao}` }}>
+    <section className="page-hero">
       <div className="site__wrap">
         {eyebrow && <p className="site__eyebrow">{eyebrow}</p>}
         <h1>{titulo}</h1>

@@ -3,7 +3,6 @@ import Icon from '@/components/Icon';
 import { useAsync } from '@/hooks/use-async';
 import type { Evento } from '@/model/evento';
 import { formatDateTime } from '@/utils/format';
-import { SITE } from '@/utils/site-content';
 import { Link, useParams } from 'react-router-dom';
 import { eventoReal, useEventos } from './dados';
 import { Convite, Cultos, EventoCard, PageHero, Titulo } from './partes';
@@ -12,7 +11,7 @@ export default function AgendaView() {
   const eventos = useEventos(12);
   return (
     <>
-      <PageHero eyebrow="Agenda" titulo="O que vem aí" texto="Conferências, retiros, vigílias e encontros para toda a família." topo={SITE.topos.agenda} />
+      <PageHero eyebrow="Agenda" titulo="O que vem aí" texto="Conferências, retiros, vigílias e encontros para toda a família." />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo titulo="Próximos eventos" texto="Para se inscrever, use a aplicação MIPV." />

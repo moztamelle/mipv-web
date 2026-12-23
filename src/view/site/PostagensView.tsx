@@ -5,7 +5,6 @@ import { useAsync } from '@/hooks/use-async';
 import type { Paginated } from '@/model/church';
 import type { FotoPostagem, Postagem } from '@/model/postagem';
 import { formatDay } from '@/utils/format';
-import { SITE } from '@/utils/site-content';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { capaDe, Convite, PageHero, PostagemCard, Titulo } from './partes';
@@ -18,7 +17,7 @@ export function PostagensSiteView() {
   const total = q.data?.pagination.totalPages ?? 1;
   return (
     <>
-      <PageHero eyebrow="Postagens" titulo="A vida da igreja" texto="Notícias, momentos e fotografias do MIPV." topo={SITE.topos.postagens} />
+      <PageHero eyebrow="Postagens" titulo="A vida da igreja" texto="Notícias, momentos e fotografias do MIPV." />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo titulo="Últimas postagens" />

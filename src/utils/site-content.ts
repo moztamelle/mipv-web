@@ -20,15 +20,6 @@ export const SITE = {
     { imagem: '/images/home/web/3.png', posicao: '72% 22%', titulo: 'Há lugar para si', texto: 'As pessoas são importantes para nós.' },
   ],
 
-  /** Imagem do topo de cada página (TEMPORÁRIO: fotografias do Início, trocar depois). posicao = parte da foto que fica visível. */
-  topos: {
-    sobre: { imagem: '/images/home/web/1.png', posicao: '62% 12%' },
-    agenda: { imagem: '/images/home/web/2.jpg', posicao: 'center 35%' },
-    pregacoes: { imagem: '/images/home/web/3.png', posicao: '72% 15%' },
-    contactos: { imagem: '/images/home/web/2.jpg', posicao: 'center 60%' },
-    postagens: { imagem: '/images/home/web/1.png', posicao: 'center 30%' },
-  },
-
   boasVindas: {
     titulo: 'Bem-vindo ao Ministério Internacional Palavra de Vida',
     texto: [
@@ -70,9 +61,9 @@ export const SITE = {
     ],
     // Nomes indicados pela igreja; o cargo vem do título de cada um
     lideranca: [
-      { nome: 'Ap. Mateus Mutola, PhD', cargo: 'Presidente e Fundador', cor: 'violet' },
-      { nome: 'Pra. Lila Sitoe', cargo: 'Pastora', cor: 'rose' },
-      { nome: 'Pr. Haniel Maposse', cargo: 'Pastor', cor: 'teal' },
+      { nome: 'Ap. Mateus Mutola, PhD', cargo: 'Presidente e Fundador', cor: 'violet', foto: '/images/lideranca/mateus-mutola.webp' },
+      { nome: 'Pra. Lila Sitoe', cargo: 'Pastora', cor: 'rose', foto: '/images/lideranca/lila-sitoe.webp' },
+      { nome: 'Pr. Haniel Maposse', cargo: 'Pastor', cor: 'teal', foto: '/images/lideranca/haniel-maposse.webp' },
     ],
   },
 

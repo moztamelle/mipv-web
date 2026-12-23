@@ -6,7 +6,7 @@ export default function SobreView() {
   const s = SITE.sobre;
   return (
     <>
-      <PageHero eyebrow="Sobre nós" titulo="Transformar vidas através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e a liderança do Ministério Internacional Palavra de Vida." topo={SITE.topos.sobre} />
+      <PageHero eyebrow="Sobre nós" titulo="Transformar vidas através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e a liderança do Ministério Internacional Palavra de Vida." />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Identidade" titulo="Visão e missão" centro />
@@ -50,7 +50,9 @@ export default function SobreView() {
           <div className="lideres">
             {s.lideranca.map((l) => (
               <article key={l.nome} className={`cor--${l.cor}`}>
-                <span className="lideres__foto">{initials(l.nome.replace(/^(Ap|Pr|Pra|Ev)\.\s*/, '').replace(/,.*$/, ''))}</span>
+                {l.foto
+                  ? <img className="lideres__foto" src={l.foto} alt={`Fotografia de ${l.nome}`} loading="lazy" width={132} height={132} />
+                  : <span className="lideres__foto">{initials(l.nome.replace(/^(Ap|Pr|Pra|Ev)\.\s*/, '').replace(/,.*$/, ''))}</span>}
                 <h3>{l.nome}</h3>
                 <span className="lideres__cargo">{l.cargo}</span>
               </article>
