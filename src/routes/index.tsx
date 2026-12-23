@@ -76,8 +76,11 @@ export default function AppRoutes() {
         <Route element={<SiteLayout />}>
           <Route index element={<InicioView />} />
           <Route path="sobre" element={<SobreView />} />
-          <Route path="agenda" element={<AgendaView />} />
-          <Route path="agenda/:id" element={<AgendaDetalheView />} />
+          {/* A agenda só com sessão */}
+          <Route element={<RequireLogin />}>
+            <Route path="agenda" element={<AgendaView />} />
+            <Route path="agenda/:id" element={<AgendaDetalheView />} />
+          </Route>
           <Route path="pregacoes" element={<PregacoesView />} />
           <Route path="postagens" element={<PostagensSiteView />} />
           <Route path="postagens/:id" element={<PostagemSiteView />} />

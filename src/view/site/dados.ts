@@ -19,9 +19,12 @@ export const eventoReal = (e: Evento, i = 0): EventoSite => ({
   id: String(e.id), titulo: e.titulo, inicio: e.inicio, local: [e.local, e.filial].filter(Boolean).join(' · '),
   imagem: fileUrl(e.imagem) ?? capa(CAPAS.evento, i), texto: e.descricao, evento: e,
 });
-/** Próximos eventos. */
-export function useEventos(limit: number) {
-  const q = useAsync(() => api.get<Paginated<Evento>>('/api/eventos', { limit }), [limit]);
+/** Próximos eventos (só com sessão: ativo = false não pede nada). */
+export function useEventos(limit: number, ativo = true) {
+  const q = useAsync(
+    () => (ativo ? api.get<Paginated<Evento>>('/api/eventos', { limit }) : Promise.resolve({ ok: true as const, data: { data: [] as Evento[] } as Paginated<Evento> })),
+    [limit, ativo]
+  );
   return { loading: q.loading, error: q.error, lista: (q.data?.data ?? []).map(eventoReal) };
 }
 

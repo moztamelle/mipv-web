@@ -11,7 +11,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 export const PAGINAS = [
   { to: '/', label: 'Início' },
   { to: '/sobre', label: 'Sobre nós' },
-  { to: '/agenda', label: 'Agenda' },
+  // Só com sessão: o público não vê a agenda
+  { to: '/agenda', label: 'Agenda', privada: true },
   { to: '/pregacoes', label: 'Pregações' },
   { to: '/postagens', label: 'Postagens' },
   { to: '/contactos', label: 'Contactos' },
@@ -24,6 +25,7 @@ export const PAGINAS = [
 export default function SiteLayout({ conta = false }: { conta?: boolean }) {
   const { pathname, hash } = useLocation();
   const { isLogged, user } = useAppInfo();
+  const paginas = PAGINAS.filter((p) => !('privada' in p) || isLogged);
   const [menu, setMenu] = useState(false);
   const [rolou, setRolou] = useState(false);
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
             <span><strong>{CHURCH_SHORT}</strong><small>Palavra de Vida</small></span>
           </Link>
           <nav className={`site__nav ${menu ? 'is-open' : ''}`} aria-label="Páginas do site">
-            {PAGINAS.map((p) => <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
+            {paginas.map((p) => <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
             {!isLogged && <Link to="/registo" className="site__nav-registo">Criar conta</Link>}
           </nav>
           <div className="site__actions">
@@ -88,7 +90,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
           </div>
           <div>
             <h3>O site</h3>
-            <ul>{PAGINAS.slice(1).map((p) => <li key={p.to}><Link to={p.to}>{p.label}</Link></li>)}</ul>
+            <ul>{paginas.slice(1).map((p) => <li key={p.to}><Link to={p.to}>{p.label}</Link></li>)}</ul>
           </div>
           <div>
             <h3>Cultos</h3>

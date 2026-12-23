@@ -4,8 +4,7 @@ import { useAsync } from '@/hooks/use-async';
 import type { Evento } from '@/model/evento';
 import { formatDateTime } from '@/utils/format';
 import { SITE } from '@/utils/site-content';
-import { useAppInfo } from '@/zustand/app-info';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { eventoReal, useEventos } from './dados';
 import { Convite, Cultos, EventoCard, PageHero, Titulo } from './partes';
 
@@ -16,7 +15,7 @@ export default function AgendaView() {
       <PageHero eyebrow="Agenda" titulo="O que vem aí" texto="Conferências, retiros, vigílias e encontros para toda a família." topo={SITE.topos.agenda} />
       <section className="site__section">
         <div className="site__wrap">
-          <Titulo titulo="Próximos eventos" texto="Para se inscrever, use a aplicação MIPV ou entre na sua conta." />
+          <Titulo titulo="Próximos eventos" texto="Para se inscrever, use a aplicação MIPV." />
           {eventos.loading ? <p className="muted">A carregar…</p> : !eventos.lista.length ? <p className="muted">Não há eventos marcados de momento.</p> : <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>}
         </div>
       </section>
@@ -32,8 +31,6 @@ export default function AgendaView() {
 }
 
 export function AgendaDetalheView() {
-  const isLogged = useAppInfo((s) => s.isLogged);
-  const { pathname } = useLocation();
   const { id = '' } = useParams();
   const q = useAsync(() => api.get<Evento>(`/api/eventos/${id}`), [id]);
   const e = q.data ? eventoReal(q.data) : null;
@@ -63,14 +60,8 @@ export function AgendaDetalheView() {
               {ev?.vagas != null && <li><Icon name="users" size={20} /><span><strong>Vagas</strong>{ev.lotado ? 'Lotado' : `Restam ${ev.vagas_restantes} de ${ev.vagas}`}</span></li>}
               {ev?.responsavel_contacto && <li><Icon name="phone" size={20} /><span><strong>Contacto</strong>{ev.responsavel_contacto}</span></li>}
             </ul>
-            {isLogged ? (
-              <p className="muted small">Para participar, marcar interesse ou inscrever os seus tutelados, use a aplicação MIPV no telemóvel.</p>
-            ) : (
-              <>
-                <p className="muted small">Para participar, crie a sua conta ou entre, e use a aplicação MIPV no telemóvel.</p>
-                <Link to="/entrar" state={{ from: pathname }} className="btn btn--accent btn--block">Quero participar</Link>
-              </>
-            )}
+            {/* A agenda só se vê com sessão */}
+            <p className="muted small">Para participar, marcar interesse ou inscrever os seus tutelados, use a aplicação MIPV no telemóvel.</p>
             <Link to="/agenda" className="btn btn--ghost btn--block">Voltar à agenda</Link>
           </aside>
         </div>

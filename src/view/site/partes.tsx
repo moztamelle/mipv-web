@@ -1,6 +1,7 @@
 import Dialog from '@/components/Dialog';
 import Icon from '@/components/Icon';
 import MediaPlayer from '@/components/MediaPlayer';
+import { useAppInfo } from '@/zustand/app-info';
 import { useAudio } from '@/zustand/audio';
 import { formatDay, formatTime } from '@/utils/format';
 import { CAPAS, SITE } from '@/utils/site-content';
@@ -158,6 +159,7 @@ export function AppBanner() {
 }
 
 export function Convite() {
+  const isLogged = useAppInfo((s) => s.isLogged);
   return (
     <section className="convite">
       <div className="site__wrap convite__inner">
@@ -167,7 +169,7 @@ export function Convite() {
         </div>
         <div className="convite__btns">
           <Link to="/contactos" className="btn btn--accent">Como chegar</Link>
-          <Link to="/agenda" className="btn btn--on-dark">Ver a agenda</Link>
+          {isLogged ? <Link to="/agenda" className="btn btn--on-dark">Ver a agenda</Link> : <Link to="/postagens" className="btn btn--on-dark">Ver as postagens</Link>}
         </div>
       </div>
     </section>

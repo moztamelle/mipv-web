@@ -1,5 +1,6 @@
 import Icon from '@/components/Icon';
 import { SITE } from '@/utils/site-content';
+import { useAppInfo } from '@/zustand/app-info';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { type PregacaoSite, useEventos, usePostagens, usePregacoes } from './dados';
@@ -11,7 +12,9 @@ export default function InicioView() {
     const t = setInterval(() => setSlide((s) => (s + 1) % SITE.slides.length), 6500);
     return () => clearInterval(t);
   }, []);
-  const eventos = useEventos(3);
+  const isLogged = useAppInfo((s) => s.isLogged);
+  // A agenda só aparece a quem tem sessão
+  const eventos = useEventos(3, isLogged);
   const pregacoes = usePregacoes({ limit: 3 });
   const postagens = usePostagens(3);
   const [aberta, setAberta] = useState<PregacaoSite | null>(null);
@@ -72,12 +75,12 @@ export default function InicioView() {
         </div>
       </section>
 
-      <section className="site__section">
+      {isLogged && <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Agenda" titulo="Próximos eventos" accao={<Link to="/agenda" className="link-seta">Ver a agenda <Icon name="arrowRight" size={16} /></Link>} />
           {eventos.loading ? <p className="muted">A carregar…</p> : !eventos.lista.length ? <p className="muted">Não há eventos marcados de momento.</p> : <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>}
         </div>
-      </section>
+      </section>}
 
       <Versiculo />
 
