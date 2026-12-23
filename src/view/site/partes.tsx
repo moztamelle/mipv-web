@@ -129,7 +129,7 @@ export function Versiculo() {
   return (
     <section className="versiculo">
       <div className="site__wrap">
-        <Icon name="book" size={30} />
+        <Icon name="book" size={24} />
         <blockquote>“{SITE.versiculo.texto}”</blockquote>
         <cite>{SITE.versiculo.ref}</cite>
       </div>

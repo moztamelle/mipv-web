@@ -57,7 +57,7 @@ export default function EventosAdminView() {
                       {e.departamento ?? <Badge tone="warning">Por escolher</Badge>}
                       {e.responsaveis.length > 0 && <div className="muted small">{e.responsaveis.map((p) => p.nome).join(', ')}</div>}
                     </td>
-                    <td>{PUBLICO_LABEL[e.publico_alvo]}</td>
+                    <td>{PUBLICO_LABEL[e.publico_alvo]}{e.apenas_servos && <> <Badge tone="violet">Só quem serve</Badge></>}</td>
                     <td>
                       <Link to={`/eventos/${e.id}/inscritos`} aria-label={`Inscritos em ${e.titulo}`}><Vagas ocupadas={e.ocupadas} vagas={e.vagas} /></Link>
                       {e.lotado && <> <Badge tone="danger">Lotado</Badge></>}

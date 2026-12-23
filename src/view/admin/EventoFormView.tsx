@@ -70,6 +70,7 @@ export default function EventoFormView() {
           vagas: e?.vagas ? String(e.vagas) : '',
           prazo_inscricao: toDateTimeInput(e?.prazo_inscricao),
           permite_tutelados: e?.permite_tutelados ?? true,
+          para: e?.apenas_servos ? 'SERVOS' : 'TODOS',
           responsavel_contacto: e?.responsavel_contacto ?? '',
           responsaveis: e?.responsaveis ?? [],
           publicar: false,
@@ -77,9 +78,11 @@ export default function EventoFormView() {
         validationSchema={schema}
         onSubmit={async (values, helpers) => {
           setMessage('');
-          const { publicar, ...rest } = values;
+          const { publicar, para, ...rest } = values;
           const body = {
             ...rest,
+            apenas_servos: para === 'SERVOS',
+            permite_tutelados: para === 'SERVOS' ? false : values.permite_tutelados,
             inicio: fromDateTimeInput(values.inicio),
             fim: fromDateTimeInput(values.fim),
             prazo_inscricao: fromDateTimeInput(values.prazo_inscricao),
@@ -155,13 +158,16 @@ export default function EventoFormView() {
                     <Field name="vagas" label="Vagas" type="number" min={1} hint="Vazio = sem limite. Cada tutelado ocupa uma vaga." />
                     <Field name="prazo_inscricao" label="Data limite para participar (opcional)" hint="Depois desta data e hora, ninguém pode participar nem marcar interesse. Vazio: até ao início do evento." type="datetime-local" />
                   </div>
-                  <Checkbox name="permite_tutelados" label="Os fiéis podem inscrever os seus tutelados" />
+                  {values.para === 'SERVOS'
+                    ? <p className="muted small">Só para quem serve: não se inscrevem tutelados.</p>
+                    : <Checkbox name="permite_tutelados" label="Os fiéis podem inscrever os seus tutelados" />}
                 </section>
                 <section className="card form">
                   <div className="section__header">
                     <h2>Publicação</h2>
                     {e && <Badge tone={ESTADO_EVENTO_TONE[e.estado]}>{ESTADO_EVENTO_LABEL[e.estado]}</Badge>}
                   </div>
+                  <Select name="para" label="Para quem é o evento" options={[{ value: 'TODOS', label: 'Para todos' }, { value: 'SERVOS', label: 'Só para quem serve na igreja' }]} hint={values.para === 'SERVOS' ? 'Só quem serve num departamento o vê e pode participar ou marcar interesse.' : 'Todos o vêem e podem participar.'} />
                   <Select name="publico_alvo" label="Público-alvo" options={Object.entries(PUBLICO_LABEL).map(([value, label]) => ({ value, label }))} hint="Quem recebe a notificação ao publicar." />
                   {(!e || e.estado === 'RASCUNHO') && <Checkbox name="publicar" label="Publicar já (notifica o público-alvo)" />}
                   <Alert>{message}</Alert>

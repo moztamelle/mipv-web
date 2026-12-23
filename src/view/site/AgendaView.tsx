@@ -59,6 +59,7 @@ export function AgendaDetalheView() {
               <li><Icon name="calendar" size={20} /><span><strong>Data</strong>{formatDateTime(e.inicio)}{ev?.fim ? ` até ${formatDateTime(ev.fim)}` : ''}</span></li>
               <li><Icon name="pin" size={20} /><span><strong>Local</strong>{e.local}</span></li>
               {ev?.departamento && <li><Icon name="grid" size={20} /><span><strong>Organização</strong>{ev.departamento}</span></li>}
+              {ev?.apenas_servos && <li><Icon name="users" size={20} /><span><strong>Para quem</strong>Só para quem serve na igreja</span></li>}
               {ev?.vagas != null && <li><Icon name="users" size={20} /><span><strong>Vagas</strong>{ev.lotado ? 'Lotado' : `Restam ${ev.vagas_restantes} de ${ev.vagas}`}</span></li>}
               {ev?.responsavel_contacto && <li><Icon name="phone" size={20} /><span><strong>Contacto</strong>{ev.responsavel_contacto}</span></li>}
             </ul>

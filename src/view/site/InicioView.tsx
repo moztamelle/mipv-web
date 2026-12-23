@@ -48,7 +48,6 @@ export default function InicioView() {
       <section className="site__section">
         <div className="site__wrap">
           <div className="boas-vindas">
-            <p className="site__eyebrow">Bem-vindo(a)</p>
             <h2>{SITE.boasVindas.titulo}</h2>
             {SITE.boasVindas.texto.map((t) => <p key={t} className="lead">{t}</p>)}
             <p className="assinatura">— {SITE.boasVindas.assinatura}</p>
