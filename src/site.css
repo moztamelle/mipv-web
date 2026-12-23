@@ -161,14 +161,7 @@
 .app-banner li svg { flex: none; color: #1a1405; background: #f0c35a; border-radius: 50%; padding: 3px; width: 22px; height: 22px; }
 .app-banner__nota { display: inline-block; padding: 0.5rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-weight: 700; }
 .app-banner__fone { display: grid; place-items: center; }
-.fone { width: 230px; height: 420px; border-radius: 36px; background: #f5f6fb; border: 9px solid #0d0f26; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); padding: 0.9rem; display: flex; flex-direction: column; gap: 0.7rem; transform: rotate(-6deg); }
-.fone__topo { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem; border-radius: 16px; background: #1f2352; color: #fff; font-size: 0.78rem; font-weight: 700; }
-.fone__topo img { width: 28px; height: 28px; border-radius: 8px; background: #fff; padding: 3px; }
-.fone__card { height: 92px; border-radius: 16px; background: linear-gradient(135deg, var(--cor), color-mix(in srgb, var(--cor) 50%, #fff)); }
-.fone__linhas { display: grid; gap: 0.45rem; }
-.fone__linhas span { height: 12px; border-radius: 6px; background: #dfe2ee; }
-.fone__linhas span:nth-child(2) { width: 75%; }
-.fone__linhas span:nth-child(3) { width: 55%; }
+.app-banner__fone img { width: 100%; max-width: 270px; height: auto; margin: -0.5rem 0; filter: drop-shadow(0 24px 40px rgba(10, 12, 35, 0.45)); }
 
 /* Convite final */
 .convite { background: var(--c-accent); background: linear-gradient(110deg, #c8962e, #f0c35a); color: #1a1405; padding: 3rem 0; }
@@ -283,7 +276,7 @@ a.contacto:hover { transform: translateX(6px); }
   .galeria li:nth-child(n) { grid-column: auto; grid-row: auto; }
   .galeria li:nth-child(6n + 1), .galeria li:nth-child(6n + 6) { grid-column: span 2; }
   .evento-pub__info { position: static; }
-  .app-banner__fone { display: none; }
+  .app-banner__fone img { max-width: 210px; margin: 0; }
 }
 @media (max-width: 600px) {
   .site__brand small { display: none; }

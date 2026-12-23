@@ -2,7 +2,6 @@ import Dialog from '@/components/Dialog';
 import Icon from '@/components/Icon';
 import MediaPlayer from '@/components/MediaPlayer';
 import { useAudio } from '@/zustand/audio';
-import { LOGO_URL } from '@/utils/brand';
 import { formatDay, formatTime } from '@/utils/format';
 import { CAPAS, SITE } from '@/utils/site-content';
 import { fileUrl } from '@/api/setup';
@@ -149,13 +148,8 @@ export function AppBanner() {
             <ul>{SITE.app.pontos.map((p) => <li key={p}><Icon name="check" size={17} /> {p}</li>)}</ul>
             <span className="app-banner__nota">{SITE.app.nota}</span>
           </div>
-          <div className="app-banner__fone" aria-hidden="true">
-            <div className="fone">
-              <div className="fone__topo"><img src={LOGO_URL} alt="" /><span>Olá, bem-vindo(a)</span></div>
-              <div className="fone__card cor--violet" />
-              <div className="fone__card cor--coral" />
-              <div className="fone__linhas"><span /><span /><span /></div>
-            </div>
+          <div className="app-banner__fone">
+            <img src="/images/app-mipv.webp" alt="Ecrã inicial da aplicação MIPV, com as postagens e os próximos eventos" loading="lazy" width={560} height={1181} />
           </div>
         </div>
       </div>
