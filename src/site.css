@@ -52,11 +52,28 @@
 .site__nav .site__sub a.active:hover { background: #f1f2f8; }
 /* Sobre Nós → Departamentos e páginas ainda sem conteúdo */
 .centro { text-align: center; }
-.departamentos-site { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
-.departamentos-site article { padding: 1.5rem; border-radius: 20px; background: #fff; border: 1px solid #eceef5; border-top: 4px solid var(--cor); }
-.departamentos-site h3 { font-size: 1.15rem; margin: 0.8rem 0 0.4rem; }
-.departamentos-site p { color: #5b6078; margin: 0; font-size: 0.95rem; }
-.departamentos-site__icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--cor-soft); color: var(--cor); }
+/* Sobre Nós → Departamentos e Órgãos */
+.sobre-sub { position: relative; overflow: hidden; background: radial-gradient(ellipse at 0% 0%, rgba(109, 79, 216, 0.08), transparent 45%), radial-gradient(ellipse at 100% 100%, rgba(212, 154, 42, 0.1), transparent 45%), linear-gradient(180deg, #fbfaff, #f4f6fc); }
+.estruturas { display: grid; gap: 1.3rem; }
+.estruturas article { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; padding: 1.8rem 2rem; border-radius: 24px; background: #fff; box-shadow: 0 1px 0 rgba(20, 23, 58, 0.04), 0 12px 32px rgba(20, 23, 58, 0.07); transition: transform 0.25s, box-shadow 0.25s; }
+.estruturas article::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(180deg, var(--cor), color-mix(in srgb, var(--cor) 40%, #fff)); }
+.estruturas article::after { content: ''; position: absolute; top: -80px; right: -80px; width: 200px; height: 200px; border-radius: 50%; background: var(--cor-soft); opacity: 0.6; pointer-events: none; }
+.estruturas article:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(20, 23, 58, 0.12); }
+.estruturas article > * { position: relative; z-index: 1; }
+.estruturas__icone { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, var(--cor), color-mix(in srgb, var(--cor) 55%, #fff)); box-shadow: 0 10px 22px color-mix(in srgb, var(--cor) 35%, transparent); }
+.estruturas h3 { font-size: 1.4rem; font-weight: 850; letter-spacing: -0.015em; margin: 0.15rem 0 0.5rem; }
+.estruturas__corpo > p { color: #4d5270; margin: 0; font-size: 1rem; line-height: 1.6; max-width: 720px; }
+.estruturas__rotulo { display: inline-block; margin-right: 0.35rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--cor-soft); color: var(--cor); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 0.1em; }
+.estruturas__lideres { list-style: none; display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0 0; padding: 1.1rem 0 0; border-top: 1px dashed #e3e5ef; }
+.estruturas__lideres li { display: flex; align-items: center; gap: 0.65rem; padding: 0.4rem 1rem 0.4rem 0.4rem; border-radius: 999px; background: #f6f7fb; border: 1px solid #eceef5; }
+.estruturas__avatar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; color: #fff; font-size: 0.82rem; font-weight: 800; background: linear-gradient(135deg, var(--cor), color-mix(in srgb, var(--cor) 50%, #fff)); }
+.estruturas__lideres strong { display: block; font-size: 0.93rem; line-height: 1.2; color: #1f2352; }
+.estruturas__lideres small { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor); }
+@media (max-width: 640px) {
+  .estruturas article { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem 1.3rem 1.5rem 1.5rem; }
+  .estruturas h3 { font-size: 1.25rem; }
+  .estruturas__lideres li { width: 100%; }
+}
 .em-breve-site { text-align: center; display: grid; justify-items: center; gap: 0.4rem; padding-block: 2rem; }
 .em-breve-site > span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #efeafe; color: #6d4fd8; }
 .site__menu { display: none; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; border-radius: 12px; width: 44px; height: 44px; place-items: center; cursor: pointer; }

@@ -1,4 +1,5 @@
 import api from '@/api';
+import OpcoesEstrutura from '@/components/OpcoesEstrutura';
 import { errorMessage, fieldErrors } from '@/api/api-response-status';
 import Avatar from '@/components/Avatar';
 import Button from '@/components/Button';
@@ -192,12 +193,12 @@ export default function MembroDetailView() {
                 )}
               </li>
             ))}
-            {!p.servicos.length && <li className="muted">Ainda não serve em nenhum departamento.</li>}
+            {!p.servicos.length && <li className="muted">Ainda não serve em nenhum departamento, ministério ou órgão.</li>}
           </ul>
           <div className="inline-form">
             <select value={depId} onChange={(e) => setDepId(e.target.value)} aria-label="Departamento">
-              <option value="">Atribuir a um departamento…</option>
-              {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
+              <option value="">Atribuir a um departamento, ministério ou órgão…</option>
+              <OpcoesEstrutura lista={departamentos} />
             </select>
             <Button disabled={!depId} onClick={() => run(() => api.post('/api/servicos/atribuir', { pessoa_id: p.id, departamento_id: Number(depId) }), () => 'Serviço atribuído (validado).')}>Atribuir</Button>
           </div>

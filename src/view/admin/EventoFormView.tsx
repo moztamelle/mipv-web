@@ -1,4 +1,5 @@
 import api from '@/api';
+import { porTipo } from '@/model/church';
 import { errorMessage, fieldErrors } from '@/api/api-response-status';
 import Button from '@/components/Button';
 import CartazPicker from '@/components/CartazPicker';
@@ -23,7 +24,7 @@ const schema = yup.object({
   local: yup.string().trim().required('Indique o local (ou "Online").'),
   link_online: yup.string().url('O link não é válido.'),
   vagas: yup.number().transform((v, o) => (o === '' ? undefined : v)).positive('Tem de ser maior que zero.').integer('Número inteiro.'),
-  departamento_id: yup.string().required('Escolha o departamento.'),
+  departamento_id: yup.string().required('Escolha quem organiza o evento.'),
 });
 
 export default function EventoFormView() {
@@ -40,7 +41,8 @@ export default function EventoFormView() {
   const e = existing.data;
   const locked = e && (e.estado === 'CANCELADO' || e.estado === 'CONCLUIDO');
 
-  const opcoesDepartamento = departamentos.map((d) => ({ value: d.id, label: d.nome }));
+  const grupos = porTipo(departamentos);
+  const opcoesDepartamento: { value: number; label: string; grupo?: string }[] = grupos.flatMap((g) => g.itens.map((d) => ({ value: d.id, label: d.nome, grupo: grupos.length > 1 ? g.varios : undefined })));
   // O departamento do evento pode ter sido desactivado entretanto
   if (e?.departamento_id && !departamentos.some((d) => d.id === e.departamento_id)) {
     opcoesDepartamento.push({ value: e.departamento_id, label: e.departamento ?? '' });
@@ -135,7 +137,7 @@ export default function EventoFormView() {
                 <section className="card form">
                   <h2>Organização</h2>
                   <div className="form__row">
-                    <Select name="departamento_id" label="Departamento" placeholder="Escolher…" options={opcoesDepartamento} hint="Que organiza o evento." />
+                    <Select name="departamento_id" label="Organizado por" placeholder="Escolher…" options={opcoesDepartamento} hint="O departamento, ministério ou órgão que organiza o evento." />
                     <Field name="responsavel_contacto" label="Contacto do responsável (opcional)" />
                   </div>
                   {!locked && (
@@ -167,7 +169,7 @@ export default function EventoFormView() {
                     <h2>Publicação</h2>
                     {e && <Badge tone={ESTADO_EVENTO_TONE[e.estado]}>{ESTADO_EVENTO_LABEL[e.estado]}</Badge>}
                   </div>
-                  <Select name="para" label="Para quem é o evento" options={[{ value: 'TODOS', label: 'Para todos' }, { value: 'SERVOS', label: 'Só para quem serve na igreja' }]} hint={values.para === 'SERVOS' ? 'Só quem serve num departamento o vê e pode participar ou marcar interesse.' : 'Todos o vêem e podem participar.'} />
+                  <Select name="para" label="Para quem é o evento" options={[{ value: 'TODOS', label: 'Para todos' }, { value: 'SERVOS', label: 'Só para quem serve na igreja' }]} hint={values.para === 'SERVOS' ? 'Só quem serve num departamento, ministério ou órgão o vê e pode participar ou marcar interesse.' : 'Todos o vêem e podem participar.'} />
                   <Select name="publico_alvo" label="Público-alvo" options={Object.entries(PUBLICO_LABEL).map(([value, label]) => ({ value, label }))} hint="Quem recebe a notificação ao publicar." />
                   {(!e || e.estado === 'RASCUNHO') && <Checkbox name="publicar" label="Publicar já (notifica o público-alvo)" />}
                   <Alert>{message}</Alert>

@@ -1,4 +1,5 @@
 import api from '@/api';
+import OpcoesEstrutura from '@/components/OpcoesEstrutura';
 import { errorMessage } from '@/api/api-response-status';
 import Avatar from '@/components/Avatar';
 import Button from '@/components/Button';
@@ -60,8 +61,8 @@ export default function PedidosServicoView() {
           { value: 'TERMINADO', label: 'Terminados', tone: 'neutral' },
         ]} />
         <select value={dep} onChange={(e) => { setDep(e.target.value); setPage(1); }} aria-label="Departamento">
-          <option value="">Todos os departamentos</option>
-          {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
+          <option value="">Departamento, ministério ou órgão</option>
+          <OpcoesEstrutura lista={departamentos} />
         </select>
         <select value={filial} onChange={(e) => { setFilial(e.target.value); setPage(1); }} aria-label="Filial">
           <option value="">Todas as filiais</option>

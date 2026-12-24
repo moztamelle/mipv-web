@@ -16,9 +16,23 @@ export interface Filial {
   conteudos?: number;
 }
 
+/** Departamentos, ministérios e órgãos vivem na mesma tabela: só muda o tipo. */
+export type TipoEstrutura = 'DEPARTAMENTO' | 'MINISTERIO' | 'ORGAO';
+export const TIPOS_ESTRUTURA: { value: TipoEstrutura; um: string; varios: string; artigo: 'o' }[] = [
+  { value: 'DEPARTAMENTO', um: 'Departamento', varios: 'Departamentos', artigo: 'o' },
+  { value: 'MINISTERIO', um: 'Ministério', varios: 'Ministérios', artigo: 'o' },
+  { value: 'ORGAO', um: 'Órgão', varios: 'Órgãos', artigo: 'o' },
+];
+/** "Departamento", "Ministério" ou "Órgão". */
+export const nomeTipo = (tipo?: TipoEstrutura) => TIPOS_ESTRUTURA.find((t) => t.value === tipo)?.um ?? 'Departamento';
+/** Agrupa por tipo, pela ordem Departamentos, Ministérios, Órgãos (só os grupos com itens). */
+export const porTipo = <T extends { tipo?: TipoEstrutura }>(lista: T[]) =>
+  TIPOS_ESTRUTURA.map((t) => ({ ...t, itens: lista.filter((d) => (d.tipo ?? 'DEPARTAMENTO') === t.value) })).filter((g) => g.itens.length);
+
 export interface Departamento {
   id: number;
   nome: string;
+  tipo: TipoEstrutura;
   descricao: string | null;
   coordenador_id: number | null;
   coordenador: string | null;
@@ -55,6 +69,6 @@ export interface Notificacao {
 export const CARGOS = [
   { campo: 'coordenador', nome: 'Coordenador' },
   { campo: 'auxiliar', nome: 'Auxiliar' },
-  { campo: 'assistente', nome: 'Assistente' },
+  { campo: 'assistente', nome: 'Observador' },
 ] as const;
 export type Cargo = (typeof CARGOS)[number]['campo'];

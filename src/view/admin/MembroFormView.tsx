@@ -1,4 +1,5 @@
 import api from '@/api';
+import { porTipo } from '@/model/church';
 import { errorMessage, fieldErrors } from '@/api/api-response-status';
 import Button from '@/components/Button';
 import { Alert, Loading } from '@/components/Feedback';
@@ -162,7 +163,9 @@ export default function MembroFormView() {
                 {!p && departamentos.length > 0 && (
                   <fieldset className="checklist">
                     <legend>Serve na casa do Senhor</legend>
-                    {departamentos.map((d) => (
+                    {porTipo(departamentos).map((g) => [
+                      <strong key={g.value} className="checklist__grupo">{g.varios}</strong>,
+                      ...g.itens.map((d) => (
                       <label key={d.id}>
                         <input
                           type="checkbox"
@@ -176,8 +179,8 @@ export default function MembroFormView() {
                         />{' '}
                         {d.nome}
                       </label>
-                    ))}
-                    <span className="field__hint">O serviço fica já validado.</span>
+                    ))])}
+                    <span className="field__hint">Pode escolher vários. O serviço fica já validado.</span>
                   </fieldset>
                 )}
               </section>

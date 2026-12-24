@@ -5,14 +5,19 @@ import Button from '@/components/Button';
 import Dialog from '@/components/Dialog';
 import { Alert, Badge, ErrorState, Loading } from '@/components/Feedback';
 import PageHeader from '@/components/PageHeader';
+import Tabs from '@/components/Tabs';
 import { useAsync } from '@/hooks/use-async';
 import { useReferenceData } from '@/hooks/use-reference-data';
-import { type Cargo, CARGOS, type Departamento } from '@/model/church';
+import { type Cargo, CARGOS, type Departamento, nomeTipo, TIPOS_ESTRUTURA, type TipoEstrutura } from '@/model/church';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+/** Departamentos, ministérios e órgãos: a mesma gestão, separada por tipo. */
 export default function DepartamentosView() {
   const list = useAsync(() => api.get<Departamento[]>('/api/departamentos', { todos: 1 }), []);
+  const [tipo, setTipo] = useState<TipoEstrutura | 'TODOS'>('TODOS');
+  const lista = (list.data ?? []).filter((d) => tipo === 'TODOS' || d.tipo === tipo);
+  const conta = (t: TipoEstrutura) => (list.data ?? []).filter((d) => d.tipo === t).length;
   const reloadRef = useReferenceData((s) => s.load);
   const [editing, setEditing] = useState<Departamento | 'new' | null>(null);
   const [deleting, setDeleting] = useState<Departamento | null>(null);
@@ -21,16 +26,28 @@ export default function DepartamentosView() {
 
   return (
     <>
-      <PageHeader title="Departamentos" actions={<Button onClick={() => setEditing('new')}>Novo departamento</Button>} />
+      <PageHeader
+        title="Departamentos, ministérios e órgãos"
+        subtitle="Em todos se pode servir, ter cargos e organizar eventos."
+        actions={<Button onClick={() => setEditing('new')}>{tipo === 'TODOS' ? 'Novo' : `Novo ${nomeTipo(tipo).toLowerCase()}`}</Button>}
+      />
       {message && <Alert kind={message.kind}>{message.text}</Alert>}
+      <Tabs
+        label="Tipo"
+        value={tipo}
+        onChange={setTipo}
+        items={[{ value: 'TODOS' as const, label: `Todos (${list.data?.length ?? 0})` }, ...TIPOS_ESTRUTURA.map((t) => ({ value: t.value, label: `${t.varios} (${conta(t.value)})` }))]}
+      />
       {list.loading ? <Loading /> : list.error ? <ErrorState message={list.errorText} onRetry={list.reload} /> : (
         <div className="table-wrap card">
           <table className="table">
-            <thead><tr><th>Nome</th><th>Cargos</th><th className="num">Servos</th><th>Estado</th><th /></tr></thead>
+            <thead><tr><th>Nome</th><th>Tipo</th><th>Cargos</th><th className="num">Servos</th><th>Estado</th><th /></tr></thead>
             <tbody>
-              {list.data?.map((d) => (
+              {!lista.length && <tr><td colSpan={6} className="muted">Ainda não há {tipo === 'TODOS' ? 'nada registado' : TIPOS_ESTRUTURA.find((t) => t.value === tipo)!.varios.toLowerCase()}.</td></tr>}
+              {lista.map((d) => (
                 <tr key={d.id}>
                   <td><Link to={`/membros?departamento_id=${d.id}`}>{d.nome}</Link>{d.descricao && <div className="muted small">{d.descricao}</div>}</td>
+                  <td><Badge tone={d.tipo === 'MINISTERIO' ? 'violet' : d.tipo === 'ORGAO' ? 'info' : undefined}>{nomeTipo(d.tipo)}</Badge></td>
                   <td>
                     {CARGOS.some(({ campo }) => d[`${campo}_id`]) ? (
                       <ul className="cargos">
@@ -72,12 +89,12 @@ export default function DepartamentosView() {
           onDone={() => { setDeleting(null); setMessage({ kind: 'success', text: `${deleting.nome} foi eliminado.` }); refresh(); }}
         />
       )}
-      {editing && <DepartamentoDialog dep={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); refresh(); }} />}
+      {editing && <DepartamentoDialog dep={editing === 'new' ? null : editing} tipoInicial={tipo === 'TODOS' ? 'DEPARTAMENTO' : tipo} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); refresh(); }} />}
     </>
   );
 }
 
-/** Só se elimina um departamento sem pessoas nem eventos associados. */
+/** Só se elimina um departamento, ministério ou órgão sem pessoas nem eventos associados. */
 function DeleteDialog({ dep, onClose, onDone }: { dep: Departamento; onClose: () => void; onDone: () => void }) {
   const ligacoes = [
     dep.servos ? `${dep.servos} pessoa(s) a servir` : '',
@@ -90,7 +107,7 @@ function DeleteDialog({ dep, onClose, onDone }: { dep: Departamento; onClose: ()
   return (
     <Dialog
       open
-      title={ligacoes.length ? 'Não é possível eliminar' : 'Eliminar departamento'}
+      title={ligacoes.length ? 'Não é possível eliminar' : `Eliminar ${nomeTipo(dep.tipo).toLowerCase()}`}
       onClose={onClose}
       footer={
         <>
@@ -107,7 +124,7 @@ function DeleteDialog({ dep, onClose, onDone }: { dep: Departamento; onClose: ()
                 else setError(errorMessage(r.error));
               }}
             >
-              Eliminar departamento
+              Eliminar
             </Button>
           )}
         </>
@@ -122,7 +139,7 @@ function DeleteDialog({ dep, onClose, onDone }: { dep: Departamento; onClose: ()
           {dep.estado === 'ATIVO' && <p className="muted">Se já não é usado, pode desactivá-lo: deixa de aparecer nas escolhas e mantém os registos.</p>}
         </>
       ) : (
-        <p>Eliminar <strong>{dep.nome}</strong>? Esta acção não pode ser desfeita. O histórico de quem já serviu neste departamento também é apagado.</p>
+        <p>Eliminar <strong>{dep.nome}</strong>? Esta acção não pode ser desfeita. O histórico de quem já serviu aqui também é apagado.</p>
       )}
     </Dialog>
   );
@@ -130,15 +147,17 @@ function DeleteDialog({ dep, onClose, onDone }: { dep: Departamento; onClose: ()
 
 interface Servo { id: number; nome: string; telemovel: string | null; email: string | null }
 
-function DepartamentoDialog({ dep, onClose, onSaved }: { dep: Departamento | null; onClose: () => void; onSaved: () => void }) {
+function DepartamentoDialog({ dep, tipoInicial, onClose, onSaved }: { dep: Departamento | null; tipoInicial: TipoEstrutura; onClose: () => void; onSaved: () => void }) {
   const [nome, setNome] = useState(dep?.nome ?? '');
+  const [tipo, setTipo] = useState<TipoEstrutura>(dep?.tipo ?? tipoInicial);
+  const este = nomeTipo(tipo).toLowerCase();
   const [descricao, setDescricao] = useState(dep?.descricao ?? '');
   const [cargos, setCargos] = useState<Record<Cargo, string>>({
     coordenador: dep?.coordenador_id ? String(dep.coordenador_id) : '',
     auxiliar: dep?.auxiliar_id ? String(dep.auxiliar_id) : '',
     assistente: dep?.assistente_id ? String(dep.assistente_id) : '',
   });
-  // Só quem serve neste departamento pode ter um cargo
+  // Só quem serve aqui pode ter um cargo
   const servos = useAsync(() => (dep ? api.get<Servo[]>(`/api/departamentos/${dep.id}/servos`) : Promise.resolve({ ok: true as const, data: [] as Servo[] })), [dep?.id]);
   const [error, setError] = useState('');
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -151,7 +170,7 @@ function DepartamentoDialog({ dep, onClose, onSaved }: { dep: Departamento | nul
   return (
     <Dialog
       open
-      title={dep ? 'Editar departamento' : 'Novo departamento'}
+      title={dep ? `Editar ${este}` : 'Novo departamento, ministério ou órgão'}
       onClose={onClose}
       footer={
         <>
@@ -160,6 +179,7 @@ function DepartamentoDialog({ dep, onClose, onSaved }: { dep: Departamento | nul
             onClick={async () => {
               const body = {
                 nome,
+                tipo,
                 descricao,
                 coordenador_id: Number(cargos.coordenador) || null,
                 auxiliar_id: Number(cargos.auxiliar) || null,
@@ -181,15 +201,21 @@ function DepartamentoDialog({ dep, onClose, onSaved }: { dep: Departamento | nul
     >
       <Alert>{error}</Alert>
       <div className="form">
+        <div className="field">
+          <label htmlFor="d-tipo">Tipo</label>
+          <select id="d-tipo" value={tipo} onChange={(e) => setTipo(e.target.value as TipoEstrutura)}>
+            {TIPOS_ESTRUTURA.map((t) => <option key={t.value} value={t.value}>{t.um}</option>)}
+          </select>
+        </div>
         <div className="field"><label htmlFor="d-nome">Nome</label><input id="d-nome" value={nome} onChange={(e) => setNome(e.target.value)} /></div>
-        <div className="field"><label htmlFor="d-desc">Descrição</label><textarea id="d-desc" rows={3} value={descricao} onChange={(e) => setDescricao(e.target.value)} /></div>
+        <div className="field"><label htmlFor="d-desc">{tipo === 'ORGAO' ? 'Função' : 'Descrição'}</label><textarea id="d-desc" rows={3} value={descricao} onChange={(e) => setDescricao(e.target.value)} /></div>
         <fieldset className="fieldset">
           <legend>Cargos (opcionais)</legend>
           {!dep ? (
-            <p className="muted small">Os cargos escolhem-se entre quem serve neste departamento. Crie primeiro o departamento e valide quem lá serve; depois edite-o para escolher os cargos.</p>
+            <p className="muted small">Os cargos escolhem-se entre quem serve aqui. Crie primeiro o {este} e valide quem lá serve; depois edite-o para escolher os cargos.</p>
           ) : servos.loading ? <Loading /> : servos.error ? <ErrorState message={servos.errorText} onRetry={servos.reload} /> : (
             <>
-              {!opcoes('coordenador').length && <p className="muted small">Ainda ninguém serve neste departamento. Os cargos escolhem-se entre quem lá serve.</p>}
+              {!opcoes('coordenador').length && <p className="muted small">Ainda ninguém serve neste {este}. Os cargos escolhem-se entre quem lá serve.</p>}
               <div className="form__row form__row--3">
                 {CARGOS.map(({ campo, nome: label }) => (
                   <div key={campo} className={`field ${erros[`${campo}_id`] ? 'field--error' : ''}`}>

@@ -81,18 +81,24 @@ export function Select({
   options,
   placeholder,
   ...rest
-}: Base & SelectHTMLAttributes<HTMLSelectElement> & { options: { value: string | number; label: string }[]; placeholder?: string }) {
+}: Base & SelectHTMLAttributes<HTMLSelectElement> & { options: { value: string | number; label: string; grupo?: string }[]; placeholder?: string }) {
   const [field, meta] = useField(name);
   const error = meta.touched && meta.error ? meta.error : undefined;
   return (
     <Wrapper label={label} hint={hint} error={error} id={name}>
       <select id={name} {...field} value={field.value ?? ''} {...rest} aria-invalid={!!error}>
         {placeholder !== undefined && <option value="">{placeholder}</option>}
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
+        {options.some((o) => o.grupo)
+          ? [...new Set(options.map((o) => o.grupo ?? ''))].map((g) => (
+              <optgroup key={g} label={g}>
+                {options.filter((o) => (o.grupo ?? '') === g).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </optgroup>
+            ))
+          : options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
       </select>
     </Wrapper>
   );

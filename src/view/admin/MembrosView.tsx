@@ -1,4 +1,5 @@
 import api from '@/api';
+import OpcoesEstrutura from '@/components/OpcoesEstrutura';
 import Avatar from '@/components/Avatar';
 import { Badge, Empty, ErrorState, Loading } from '@/components/Feedback';
 import PageHeader from '@/components/PageHeader';
@@ -49,9 +50,9 @@ export default function MembrosView() {
           <option value="">Todas as filiais</option>
           {filiais.map((f) => <option key={f.id} value={f.id}>{f.nome}</option>)}
         </select>
-        <select name="departamento_id" defaultValue={params.get('departamento_id') ?? ''} aria-label="Departamento">
-          <option value="">Todos os departamentos</option>
-          {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
+        <select name="departamento_id" defaultValue={params.get('departamento_id') ?? ''} aria-label="Departamento, ministério ou órgão">
+          <option value="">Departamento, ministério ou órgão</option>
+          <OpcoesEstrutura lista={departamentos} />
         </select>
         <button type="submit" className="btn btn--primary">Filtrar</button>
         {activos > 0 && <Link to="/membros" className="filters__clear">Limpar filtros</Link>}
