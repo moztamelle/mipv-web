@@ -25,6 +25,8 @@
 .site__brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; line-height: 1.1; flex: none; }
 .site__brand strong { display: block; font-size: 1.15rem; letter-spacing: 0.02em; }
 .site__brand small { font-size: 0.78rem; opacity: 0.8; }
+/* Ecrãs médios: o nome do ministério passa a duas linhas para o menu caber */
+@media (max-width: 1240px) { .site__brand small { display: block; max-width: 9.5rem; line-height: 1.2; margin-top: 0.1rem; } }
 .site__logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
 .site__logo img { width: 34px; height: 34px; object-fit: contain; }
 .site__nav { display: flex; gap: 0.25rem; margin-left: auto; }
@@ -253,7 +255,7 @@ a.contacto:hover { transform: translateX(6px); }
 .site__footer-lema { margin: 1.1rem 0; max-width: 320px; }
 .site__redes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .site__redes a { padding: 0.4rem 0.9rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.85rem; font-weight: 600; }
-.site__copy { margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; opacity: 0.65; }
+.site__copy { text-align: center; margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; opacity: 0.65; }
 
 @media (max-width: 1060px) {
   .site__menu { display: grid; }
@@ -279,7 +281,13 @@ a.contacto:hover { transform: translateX(6px); }
   .app-banner__fone img { max-width: 210px; margin: 0; }
 }
 @media (max-width: 600px) {
-  .site__brand small { display: none; }
+  /* Telemóvel: o nome do ministério cabe por baixo de MIPV, com tudo um pouco mais compacto */
+  .site__bar { gap: 0.6rem; }
+  .site__brand { gap: 0.5rem; }
+  .site__logo { width: 38px; height: 38px; border-radius: 11px; }
+  .site__logo img { width: 29px; height: 29px; }
+  .site__brand small { font-size: 0.66rem; max-width: 8.2rem; }
+  .site__actions .btn { padding-inline: 0.9rem; }
   .grid-3, .testemunhos, .crencas, .cultos, .lideres, .site__footer-grid { grid-template-columns: minmax(0, 1fr); }
   .titulo { flex-direction: column; align-items: flex-start; }
   .titulo--centro { align-items: center; }
@@ -346,6 +354,7 @@ a.contacto:hover { transform: translateX(6px); }
 .conta { padding: calc(76px + 2rem) 0 3.5rem; background: var(--c-bg); min-height: 70vh; }
 .site__perfil { display: inline-flex; align-items: center; gap: 0.5rem; padding-left: 0.45rem !important; }
 .site__perfil .avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
+@media (max-width: 350px) { .site__brand small { display: none; } }
 @media (max-width: 480px) { .site__perfil span:not(.avatar) { display: none; } .site__perfil { padding-right: 0.45rem !important; } }
 .atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
 .atalho { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.15rem; color: inherit; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }

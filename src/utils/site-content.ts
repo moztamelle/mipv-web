@@ -15,9 +15,9 @@ export const SITE = {
   versiculo: { texto: 'Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.', ref: 'Salmos 119:105' },
 
   slides: [
-    { imagem: '/images/home/web/1.png', posicao: '62% 18%', titulo: 'Bem-vindo(a) à família MIPV', texto: 'Um lugar para adorar, crescer na Palavra e servir com amor.' },
-    { imagem: '/images/home/web/2.jpg', posicao: 'center 40%', titulo: 'A Palavra que transforma', texto: 'A Palavra de Deus aplicada ao quotidiano, de forma prática e efectiva.' },
-    { imagem: '/images/home/web/3.png', posicao: '72% 22%', titulo: 'Há lugar para si', texto: 'As pessoas são importantes para nós.' },
+    { imagem: '/images/home/web/1.png', posicao: '62% 18%', titulo: 'Bem-vindo(a) à Família MIPV', texto: 'Um lugar para adorar, crescer na Palavra e servir com amor.' },
+    { imagem: '/images/home/web/2.jpg', posicao: 'center 40%', titulo: 'A Palavra que Transforma', texto: 'A Palavra de Deus aplicada ao quotidiano, de forma prática e efectiva.' },
+    { imagem: '/images/home/web/3.png', posicao: '72% 22%', titulo: 'Há Lugar para Si', texto: 'As pessoas são importantes para nós.' },
   ],
 
   boasVindas: {
@@ -30,10 +30,10 @@ export const SITE = {
   },
 
   /**
-   * indisponivel: true mostra o aviso "Indisponível no momento" no culto. Quando o culto voltar, ponha false.
+   * indisponivel: true mostra o aviso "Por Iniciar" no culto. Quando o culto voltar, ponha false.
    */
   cultos: [
-    { dia: 'Domingo', hora: '09h00', nome: 'Culto de Glória', texto: 'Louvor, adoração e a Palavra de Deus.', cor: 'violet', indisponivel: false },
+    { dia: 'Domingo', hora: '09h00', nome: 'Culto de Glória', texto: 'Louvor, adoração e Palavra de Deus.', cor: 'violet', indisponivel: false },
     { dia: 'Quarta-feira', hora: '18h00', nome: 'Estudo Bíblico', texto: 'Estudo da Palavra de Deus.', cor: 'teal', indisponivel: true },
     { dia: 'Sexta-feira', hora: '18h00', nome: 'Estudo Bíblico', texto: 'Estudo da Palavra de Deus.', cor: 'coral', indisponivel: true },
   ],
@@ -68,9 +68,9 @@ export const SITE = {
   },
 
   app: {
-    titulo: 'A igreja no seu telemóvel',
-    texto: 'Com a aplicação MIPV inscreve-se nos eventos, junta os seus filhos e outros tutelados, ouve as pregações e recebe os avisos da igreja.',
-    pontos: ['Inscrições nos eventos', 'Pregações em vídeo e áudio', 'Avisos e lembretes', 'A sua família na igreja'],
+    titulo: 'A igreja no Seu Telemóvel',
+    texto: 'Inscreva-se nos eventos, junte os seus filhos, amigos e outros para ouvir as ministrações e receba as actualizações do MIPV.',
+    pontos: ['Inscrições nos Eventos', 'Avisos e Lembretes', 'Ministrações em vídeo e áudio', 'Pedidos de assistência espiritual'],
     nota: 'Em breve na Play Store.',
   },
 
@@ -81,9 +81,9 @@ export const SITE = {
       link: 'https://maps.app.goo.gl/zw64TNffZUTQev3A8?g_st=ac',
       mapa: 'https://maps.google.com/maps?q=-25.9149871,32.6153401&z=16&hl=pt-PT&output=embed',
     },
-    telefone: '+258 84 670 5479',
-    whatsapp: '+258 83 776 3090',
-    email: 'mipvmz@gmail.com',
+    telefone: '+258 842 237 971',
+    whatsapp: '+258 876 159 915',
+    email: 'info@mipv.org',
     redes: [
       { nome: 'Facebook', url: 'https://www.facebook.com/mipv2008?locale=pt_BR' },
       { nome: 'YouTube', url: 'https://www.youtube.com/@ministeriointernacionalpal7724' },

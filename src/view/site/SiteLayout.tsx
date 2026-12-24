@@ -10,10 +10,10 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 
 export const PAGINAS = [
   { to: '/', label: 'Início' },
-  { to: '/sobre', label: 'Sobre nós' },
+  { to: '/sobre', label: 'Sobre Nós' },
   // Só com sessão: o público não vê a agenda
   { to: '/agenda', label: 'Agenda', privada: true },
-  { to: '/pregacoes', label: 'Pregações' },
+  { to: '/pregacoes', label: 'Ministrações' },
   { to: '/postagens', label: 'Postagens' },
   { to: '/contactos', label: 'Contactos' },
 ];
@@ -46,7 +46,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
         <div className="site__wrap site__bar">
           <Link to="/" className="site__brand" aria-label={`${CHURCH_NAME}, início`}>
             <span className="site__logo"><img src={LOGO_URL} alt="" /></span>
-            <span><strong>{CHURCH_SHORT}</strong><small>Palavra de Vida</small></span>
+            <span><strong>{CHURCH_SHORT}</strong><small>{CHURCH_NAME}</small></span>
           </Link>
           <nav className={`site__nav ${menu ? 'is-open' : ''}`} aria-label="Páginas do site">
             {paginas.map((p) => <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
@@ -84,7 +84,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
       <footer className="site__footer">
         <div className="site__wrap site__footer-grid">
           <div>
-            <Link to="/" className="site__brand"><span className="site__logo"><img src={LOGO_URL} alt="" /></span><span><strong>{CHURCH_SHORT}</strong><small>Palavra de Vida</small></span></Link>
+            <Link to="/" className="site__brand"><span className="site__logo"><img src={LOGO_URL} alt="" /></span><span><strong>{CHURCH_SHORT}</strong><small>{CHURCH_NAME}</small></span></Link>
             <p className="site__footer-lema">{SITE.lema}</p>
             <p className="site__redes">{SITE.contactos.redes.map((r) => <a key={r.nome} href={r.url} target="_blank" rel="noreferrer">{r.nome}</a>)}</p>
           </div>
@@ -94,7 +94,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
           </div>
           <div>
             <h3>Cultos</h3>
-            <ul>{SITE.cultos.map((c) => <li key={c.dia}>{c.dia}, {c.hora}<br /><span>{c.nome}</span>{c.indisponivel && <em className="site__off"> · indisponível no momento</em>}</li>)}</ul>
+            <ul>{SITE.cultos.map((c) => <li key={c.dia}>{c.dia}, {c.hora}<br /><span>{c.nome}</span>{c.indisponivel && <em className="site__off"> · por iniciar</em>}</li>)}</ul>
           </div>
           <div>
             <h3>Contactos</h3>
@@ -105,7 +105,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
             </ul>
           </div>
         </div>
-        <p className="site__wrap site__copy">© {new Date().getFullYear()} {CHURCH_NAME}. Todos os direitos reservados.</p>
+        <p className="site__wrap site__copy">© {new Date().getFullYear()} {CHURCH_NAME}. Todos os Direitos Reservados.</p>
       </footer>
     </div>
   );

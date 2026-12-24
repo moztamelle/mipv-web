@@ -117,7 +117,7 @@ export function Cultos() {
           <h3>{c.nome}</h3>
           <p>{c.texto}</p>
           {c.indisponivel && (
-            <p className="cultos__aviso"><Icon name="warning" size={17} /><strong>Indisponível no momento</strong></p>
+            <p className="cultos__aviso"><Icon name="clock" size={17} /><strong>Por Iniciar</strong></p>
           )}
         </li>
       ))}
@@ -143,14 +143,14 @@ export function AppBanner() {
       <div className="site__wrap">
         <div className="app-banner">
           <div className="app-banner__texto">
-            <p className="site__eyebrow">Aplicação MIPV</p>
+            <p className="site__eyebrow">My MIPV</p>
             <h2>{SITE.app.titulo}</h2>
             <p>{SITE.app.texto}</p>
             <ul>{SITE.app.pontos.map((p) => <li key={p}><Icon name="check" size={17} /> {p}</li>)}</ul>
             <span className="app-banner__nota">{SITE.app.nota}</span>
           </div>
           <div className="app-banner__fone">
-            <img src="/images/app-mipv.webp" alt="Ecrã inicial da aplicação MIPV, com as postagens e os próximos eventos" loading="lazy" width={560} height={1181} />
+            <img src="/images/app-mipv.webp" alt="Ecrã inicial da aplicação My MIPV, com as postagens e os próximos eventos" loading="lazy" width={560} height={1181} />
           </div>
         </div>
       </div>

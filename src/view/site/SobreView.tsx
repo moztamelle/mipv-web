@@ -6,7 +6,7 @@ export default function SobreView() {
   const s = SITE.sobre;
   return (
     <>
-      <PageHero eyebrow="Sobre nós" titulo="Transformar vidas através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e a liderança do Ministério Internacional Palavra de Vida." />
+      <PageHero eyebrow="Sobre Nós" titulo="Transformar vidas através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e a liderança do Ministério Internacional Palavra de Vida." />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Identidade" titulo="Visão e missão" centro />

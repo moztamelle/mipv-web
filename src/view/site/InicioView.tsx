@@ -31,8 +31,8 @@ export default function InicioView() {
           <h1 key={slide} className="hero__titulo">{SITE.slides[slide].titulo}</h1>
           <p className="hero__texto">{SITE.slides[slide].texto}</p>
           <div className="hero__cta">
-            <Link to="/contactos" className="btn btn--accent">Planeie a sua visita</Link>
-            <Link to="/pregacoes" className="btn btn--on-dark"><Icon name="play" size={18} /> Ver pregações</Link>
+            <Link to="/contactos" className="btn btn--accent">Planeie a Sua Visita</Link>
+            <Link to="/pregacoes" className="btn btn--on-dark"><Icon name="play" size={18} /> Ver Ministrações</Link>
           </div>
           <div className="hero__dots" role="tablist" aria-label="Destaques">
             {SITE.slides.map((s, i) => <button key={s.imagem} type="button" role="tab" aria-selected={i === slide} aria-label={s.titulo} onClick={() => setSlide(i)} />)}
@@ -70,7 +70,7 @@ export default function InicioView() {
 
       <section className="site__section site__section--soft">
         <div className="site__wrap">
-          <Titulo eyebrow="Todas as semanas" titulo="Os nossos cultos" texto="Todos são bem-vindos. Venha como está." centro />
+          <Titulo eyebrow="Todas as semanas" titulo="Os Nossos Cultos" texto="Você é o Nosso Convidado Especial." centro />
           <Cultos />
         </div>
       </section>
