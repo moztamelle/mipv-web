@@ -37,7 +37,7 @@ const GROUPS: Group[] = [
   {
     title: 'Igreja',
     links: [
-      { to: '/departamentos', label: 'Departamentos', icon: 'grid' },
+      { to: '/departamentos', label: 'Estrutura', icon: 'grid' },
       { to: '/filiais', label: 'Filiais', icon: 'building' },
       { to: '/documentos', label: 'Documentos', icon: 'file' },
     ],
