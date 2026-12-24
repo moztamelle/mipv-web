@@ -27,8 +27,8 @@ export default function DepartamentosView() {
   return (
     <>
       <PageHeader
-        title="Departamentos, ministérios e órgãos"
-        subtitle="Em todos se pode servir, ter cargos e organizar eventos."
+        title="Estrutura"
+        subtitle="Departamentos, ministérios e órgãos. Em todos se pode servir, ter cargos e organizar eventos."
         actions={<Button onClick={() => setEditing('new')}>{tipo === 'TODOS' ? 'Novo' : `Novo ${nomeTipo(tipo).toLowerCase()}`}</Button>}
       />
       {message && <Alert kind={message.kind}>{message.text}</Alert>}
