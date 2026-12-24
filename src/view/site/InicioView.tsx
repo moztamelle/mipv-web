@@ -62,7 +62,7 @@ export default function InicioView() {
       {postagens.lista.length > 0 && (
         <section className="site__section site__section--colada">
           <div className="site__wrap">
-            <Titulo eyebrow="Postagens" titulo="A vida da igreja" accao={<Link to="/postagens" className="link-seta">Ver todas <Icon name="arrowRight" size={16} /></Link>} />
+            <Titulo eyebrow="Postagens" titulo="Momentos" accao={<Link to="/postagens" className="link-seta">Ver todas <Icon name="arrowRight" size={16} /></Link>} />
             <div className="grid-3">{postagens.lista.map((p, i) => <PostagemCard key={p.id} p={p} i={i} />)}</div>
           </div>
         </section>

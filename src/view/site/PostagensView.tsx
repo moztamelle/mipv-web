@@ -17,7 +17,7 @@ export function PostagensSiteView() {
   const total = q.data?.pagination.totalPages ?? 1;
   return (
     <>
-      <PageHero eyebrow="Postagens" titulo="A vida da igreja" texto="Notícias, momentos e fotografias do MIPV." />
+      <PageHero eyebrow="Postagens" titulo="Momentos" texto="Notícias, momentos e fotografias do MIPV." />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo titulo="Últimas postagens" />

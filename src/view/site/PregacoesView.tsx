@@ -15,7 +15,7 @@ export default function PregacoesView() {
   const p = usePregacoes({ limit: 9, page, tipo, q });
   return (
     <>
-      <PageHero eyebrow="Pregações" titulo="A Palavra, onde estiver" texto="Veja e ouça as mensagens dos nossos cultos, quando e onde quiser." />
+      <PageHero eyebrow="Pregações" titulo="A Palavra de Deus, Onde Você Estiver." texto="Veja e ouça as mensagens dos nossos cultos, quando e onde quiser." />
       <section className="site__section">
         <div className="site__wrap">
           <div className="filtros">

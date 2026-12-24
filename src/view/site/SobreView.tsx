@@ -1,12 +1,12 @@
-import { initials } from '@/utils/format';
 import { SITE } from '@/utils/site-content';
 import { Convite, PageHero, Titulo, Versiculo } from './partes';
 
+/** Sobre Nós → Informação: visão, missão, valores e princípios. A liderança tem página própria (Sobre Nós → Liderança). */
 export default function SobreView() {
   const s = SITE.sobre;
   return (
     <>
-      <PageHero eyebrow="Sobre Nós" titulo="Transformar vidas através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e a liderança do Ministério Internacional Palavra de Vida." />
+      <PageHero eyebrow="Sobre Nós" titulo="Transformar Vidas Através da Palavra de Deus" texto="Conheça a visão, a missão, os valores e os princípios do Ministério Internacional Palavra de Vida." />
       <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Identidade" titulo="Visão e missão" centro />
@@ -39,27 +39,11 @@ export default function SobreView() {
       </section>
       <section className="site__section">
         <div className="site__wrap">
-          <Titulo eyebrow="Princípios" titulo="Os nossos princípios" centro />
+          <Titulo eyebrow="Princípios" titulo="Os Nossos Princípios" centro />
           <ol className="principios">{s.principios.map((p) => <li key={p}>{p}</li>)}</ol>
         </div>
       </section>
       <Versiculo />
-      <section className="site__section">
-        <div className="site__wrap">
-          <Titulo eyebrow="Liderança" titulo="Liderança Pastoral do MIPV" centro />
-          <div className="lideres">
-            {s.lideranca.map((l) => (
-              <article key={l.nome} className={`cor--${l.cor}`}>
-                {l.foto
-                  ? <img className="lideres__foto" src={l.foto} alt={`Fotografia de ${l.nome}`} loading="lazy" width={132} height={132} />
-                  : <span className="lideres__foto">{initials(l.nome.replace(/^(Ap|Pr|Pra|Ev)\.\s*/, '').replace(/,.*$/, ''))}</span>}
-                <h3>{l.nome}</h3>
-                <span className="lideres__cargo">{l.cargo}</span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
       <Convite />
     </>
   );

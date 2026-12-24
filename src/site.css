@@ -38,6 +38,27 @@
 .site__registo { color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 600; font-size: 0.93rem; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); transition: background 0.2s; white-space: nowrap; }
 .site__registo:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .site__nav .site__nav-registo { display: none; }
+/* Submenu (Sobre Nós): abre ao passar o rato ou com o teclado */
+.site__grupo { position: relative; display: flex; }
+.site__grupo > a { display: inline-flex; align-items: center; gap: 0.25rem; }
+.site__sub { position: absolute; top: 100%; left: 0; min-width: 200px; padding: 0.5rem; margin-top: 0.4rem; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px rgba(10, 12, 35, 0.22); display: grid; gap: 0.1rem; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 20; }
+.site__sub-toggle { display: none; }
+.site__sub::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
+.site__grupo:hover .site__sub, .site__grupo:focus-within .site__sub { opacity: 1; visibility: visible; transform: none; }
+.site__nav .site__sub a { color: #1f2352; border-radius: 10px; padding: 0.55rem 0.8rem; }
+.site__nav .site__sub a:hover { background: #f1f2f8; color: #1f2352; }
+/* No submenu a página aberta não fica destacada: só o "Sobre Nós" mostra onde se está */
+.site__nav .site__sub a.active { background: transparent; color: #1f2352; }
+.site__nav .site__sub a.active:hover { background: #f1f2f8; }
+/* Sobre Nós → Departamentos e páginas ainda sem conteúdo */
+.centro { text-align: center; }
+.departamentos-site { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.departamentos-site article { padding: 1.5rem; border-radius: 20px; background: #fff; border: 1px solid #eceef5; border-top: 4px solid var(--cor); }
+.departamentos-site h3 { font-size: 1.15rem; margin: 0.8rem 0 0.4rem; }
+.departamentos-site p { color: #5b6078; margin: 0; font-size: 0.95rem; }
+.departamentos-site__icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--cor-soft); color: var(--cor); }
+.em-breve-site { text-align: center; display: grid; justify-items: center; gap: 0.4rem; padding-block: 2rem; }
+.em-breve-site > span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #efeafe; color: #6d4fd8; }
 .site__menu { display: none; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; border-radius: 12px; width: 44px; height: 44px; place-items: center; cursor: pointer; }
 .site .btn { border-radius: 999px; }
 
@@ -257,13 +278,35 @@ a.contacto:hover { transform: translateX(6px); }
 .site__redes a { padding: 0.4rem 0.9rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.85rem; font-weight: 600; }
 .site__copy { text-align: center; margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; opacity: 0.65; }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .site__menu { display: grid; }
   .site__registo { display: none; }
   .site__nav .site__nav-registo { display: block; border: 1px solid rgba(255, 255, 255, 0.25); margin-top: 0.4rem; }
   .site__nav { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0.2rem; background: #14173a; padding: 0.8rem 1.25rem 1.2rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
   .site__nav.is-open { display: flex; }
   .site__nav a { padding: 0.8rem 1rem; border-radius: 12px; }
+  /* No telemóvel, o submenu abre e fecha com a seta ao lado de Sobre Nós */
+  .site__grupo { position: relative; display: flex; flex-direction: column; }
+  .site__grupo > a { padding-right: 3.4rem; }
+  .site__grupo > a svg { display: none; }
+  /* A seta fica dentro da área de Sobre Nós, à direita */
+  .site__sub-toggle { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 3.2rem; height: 3rem; max-height: 100%; border: 0; border-radius: 12px; background: transparent; color: rgba(255, 255, 255, 0.85); cursor: pointer; }
+  .site__grupo > a.active + .site__sub-toggle { color: #1a1405; }
+  .site__sub-toggle svg { transition: transform 0.2s; }
+}
+@media (max-width: 1120px) and (hover: hover) {
+  .site__sub-toggle:hover { background: rgba(255, 255, 255, 0.1); }
+  .site__grupo > a.active + .site__sub-toggle:hover { background: rgba(0, 0, 0, 0.08); }
+}
+@media (max-width: 1120px) {
+  .site__grupo.is-open .site__sub-toggle svg { transform: rotate(180deg); }
+  .site__sub { position: static; display: none; opacity: 1; visibility: visible; transform: none; background: transparent; box-shadow: none; padding: 0 0 0 1rem; margin: 0; min-width: 0; }
+  .site__grupo.is-open .site__sub { display: grid; }
+  .site__grupo:hover .site__sub, .site__grupo:focus-within .site__sub { opacity: 1; visibility: visible; }
+  .site__nav .site__sub a { color: rgba(255, 255, 255, 0.75); }
+  .site__nav .site__sub a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .site__nav .site__sub a.active { background: transparent; color: rgba(255, 255, 255, 0.75); }
+  .site__nav .site__sub a.active:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
   .site__actions { margin-left: auto; }
   .lideres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site__footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

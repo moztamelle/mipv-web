@@ -9,7 +9,7 @@ export default function ContactosView() {
   const c = SITE.contactos;
   return (
     <>
-      <PageHero eyebrow="Contactos" titulo="Fale connosco" texto="Estamos aqui para ajudar, orar consigo e recebê-lo(a) na nossa família." />
+      <PageHero eyebrow="Contactos" titulo="Fale Connosco" texto="Estamos aqui para ajudar, orar consigo e recebê-lo(a) na nossa família." />
       <section className="site__section">
         <div className="site__wrap">
           <div className="contactos__cards contactos__cards--grelha">
@@ -33,7 +33,7 @@ export default function ContactosView() {
       </section>
       <section className="site__section site__section--soft">
         <div className="site__wrap">
-          <Titulo eyebrow="Escreva-nos" titulo="Envie-nos uma mensagem" texto="Não precisa de conta. A mensagem chega à administração do ministério." centro />
+          <Titulo eyebrow="Escreva-nos" titulo="Envia-nos uma Mensagem" texto="Não precisa de conta. A mensagem chega à administração do ministério." centro />
           <FormularioContacto />
         </div>
       </section>

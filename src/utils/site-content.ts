@@ -10,8 +10,11 @@ export const CAPAS = {
   pregacao: [1, 2, 3, 4, 5, 6].map((n) => capa(`pregacao-${n}`)),
 };
 
+/** Pessoa da liderança, como o site a mostra. */
+export interface Lider { nome: string; cargo?: string; cor: string; foto?: string }
+
 export const SITE = {
-  lema: 'Transformar vidas através da Palavra de Deus.',
+  lema: 'Transformar Vidas Através da Palavra de Deus.',
   versiculo: { texto: 'Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.', ref: 'Salmos 119:105' },
 
   slides: [
@@ -59,12 +62,23 @@ export const SITE = {
       'Rejeitar coisas que não estão firmemente baseadas na Bíblia, a Palavra de Deus.',
       'O MIPV acredita em princípios de lealdade.',
     ],
-    // Nomes indicados pela igreja; o cargo vem do título de cada um
-    lideranca: [
+    // Liderança: aparece em Sobre Nós → Liderança (SobreSubViews).
+    // Nomes e cargos indicados pela igreja. foto é opcional: sem ela, aparecem as iniciais.
+    direccao: [
       { nome: 'Ap. Mateus Mutola, PhD', cargo: 'Presidente e Fundador', cor: 'violet', foto: '/images/lideranca/mateus-mutola.webp' },
-      { nome: 'Pra. Lila Sitoe', cargo: 'Pastora', cor: 'rose', foto: '/images/lideranca/lila-sitoe.webp' },
-      { nome: 'Pr. Haniel Maposse', cargo: 'Pastor', cor: 'teal', foto: '/images/lideranca/haniel-maposse.webp' },
-    ],
+      { nome: 'Lila Sitoe', cargo: 'Directora Executiva', cor: 'rose', foto: '/images/lideranca/lila-sitoe.webp' },
+      { nome: 'Jorge Sitoe', cargo: 'Director Financeiro', cor: 'teal' },
+      { nome: 'Sandra Bonde', cargo: 'Secretária Executiva', cor: 'coral' },
+      { nome: 'Isabel Balói', cargo: 'Porta-Voz', cor: 'sky' },
+      { nome: 'Orlando Mazuze', cargo: 'Porta-Voz', cor: 'gold' },
+    ] as Lider[],
+    direccaoAlargada: [
+      { nome: 'Júlia Nhabanga', cargo: 'Ministra', cor: 'violet' },
+      { nome: 'Haniel Maposse', cargo: 'Pastor', cor: 'teal', foto: '/images/lideranca/haniel-maposse.webp' },
+      { nome: 'Francisco Machango', cargo: 'Ministro', cor: 'coral' },
+    ] as Lider[],
+    /** Pastores, ministros e anciãos. Vazio: a secção não aparece. */
+    pastores: [] as Lider[],
   },
 
   app: {

@@ -40,6 +40,7 @@ import { ContaLayout, ParaAgenda, PorPapel, PublicOnly, RequireAdmin, RequireLog
 import SiteLayout from '@/view/site/SiteLayout';
 import InicioView from '@/view/site/InicioView';
 import SobreView from '@/view/site/SobreView';
+import { DepartamentosSiteView, LiderancaSiteView, MinisteriosSiteView, OrgaosSiteView } from '@/view/site/SobreSubViews';
 import AgendaView, { AgendaDetalheView } from '@/view/site/AgendaView';
 import PregacoesView from '@/view/site/PregacoesView';
 import ContactosView from '@/view/site/ContactosView';
@@ -76,6 +77,10 @@ export default function AppRoutes() {
         <Route element={<SiteLayout />}>
           <Route index element={<InicioView />} />
           <Route path="sobre" element={<SobreView />} />
+          <Route path="sobre/lideranca" element={<LiderancaSiteView />} />
+          <Route path="sobre/departamentos" element={<DepartamentosSiteView />} />
+          <Route path="sobre/orgaos" element={<OrgaosSiteView />} />
+          <Route path="sobre/ministerios" element={<MinisteriosSiteView />} />
           {/* A agenda só com sessão */}
           <Route element={<RequireLogin />}>
             <Route path="agenda" element={<AgendaView />} />

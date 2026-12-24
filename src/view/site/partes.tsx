@@ -3,13 +3,30 @@ import Icon from '@/components/Icon';
 import MediaPlayer from '@/components/MediaPlayer';
 import { useAppInfo } from '@/zustand/app-info';
 import { useAudio } from '@/zustand/audio';
-import { formatDay, formatTime } from '@/utils/format';
-import { CAPAS, SITE } from '@/utils/site-content';
+import { formatDay, formatTime, initials } from '@/utils/format';
+import { CAPAS, type Lider, SITE } from '@/utils/site-content';
 import { fileUrl } from '@/api/setup';
 import type { Postagem } from '@/model/postagem';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventoSite, PregacaoSite } from './dados';
+
+/** Cartões da liderança: fotografia (ou iniciais), nome e, se houver, cargo. */
+export function Lideres({ lista }: { lista: Lider[] }) {
+  return (
+    <div className="lideres">
+      {lista.map((l) => (
+        <article key={l.nome} className={`cor--${l.cor}`}>
+          {l.foto
+            ? <img className="lideres__foto" src={l.foto} alt={`Fotografia de ${l.nome}`} loading="lazy" width={132} height={132} />
+            : <span className="lideres__foto">{initials(l.nome.replace(/^(Ap|Pr|Pra|Ev|Ministra|Ministro)\.?\s+/, '').replace(/,.*$/, ''))}</span>}
+          <h3>{l.nome}</h3>
+          {l.cargo && <span className="lideres__cargo">{l.cargo}</span>}
+        </article>
+      ))}
+    </div>
+  );
+}
 
 /** Topo de cada página: o azul da igreja com o logótipo do ministério ao fundo, título e uma frase. */
 export function PageHero({ titulo, texto, eyebrow }: { titulo: string; texto: string; eyebrow?: string }) {

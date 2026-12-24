@@ -8,9 +8,20 @@ import { useAppInfo } from '@/zustand/app-info';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 
-export const PAGINAS = [
+interface Pagina { to: string; label: string; privada?: boolean; sub?: { to: string; label: string }[] }
+
+export const PAGINAS: Pagina[] = [
   { to: '/', label: 'Início' },
-  { to: '/sobre', label: 'Sobre Nós' },
+  {
+    to: '/sobre', label: 'Sobre Nós',
+    sub: [
+      { to: '/sobre', label: 'Informação' },
+      { to: '/sobre/lideranca', label: 'Liderança' },
+      { to: '/sobre/departamentos', label: 'Departamentos' },
+      { to: '/sobre/orgaos', label: 'Órgãos' },
+      { to: '/sobre/ministerios', label: 'Ministérios' },
+    ],
+  },
   // Só com sessão: o público não vê a agenda
   { to: '/agenda', label: 'Agenda', privada: true },
   { to: '/pregacoes', label: 'Ministrações' },
@@ -25,11 +36,14 @@ export const PAGINAS = [
 export default function SiteLayout({ conta = false }: { conta?: boolean }) {
   const { pathname, hash } = useLocation();
   const { isLogged, user } = useAppInfo();
-  const paginas = PAGINAS.filter((p) => !('privada' in p) || isLogged);
+  const paginas = PAGINAS.filter((p) => !p.privada || isLogged);
   const [menu, setMenu] = useState(false);
+  // Submenu aberto no menu do telemóvel (no computador abre ao passar o rato)
+  const [sub, setSub] = useState<string | null>(null);
   const [rolou, setRolou] = useState(false);
   useEffect(() => {
     setMenu(false);
+    setSub(null);
     if (!hash) window.scrollTo({ top: 0 });
   }, [pathname, hash]);
   useEffect(() => {
@@ -49,7 +63,17 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
             <span><strong>{CHURCH_SHORT}</strong><small>{CHURCH_NAME}</small></span>
           </Link>
           <nav className={`site__nav ${menu ? 'is-open' : ''}`} aria-label="Páginas do site">
-            {paginas.map((p) => <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
+            {paginas.map((p) => p.sub ? (
+              <div key={p.to} className={`site__grupo ${sub === p.to ? 'is-open' : ''}`}>
+                <NavLink to={p.to} aria-haspopup="true">{p.label} <Icon name="chevronDown" size={14} /></NavLink>
+                <button type="button" className="site__sub-toggle" aria-expanded={sub === p.to} aria-label={`${sub === p.to ? 'Fechar' : 'Abrir'} o submenu ${p.label}`} onClick={() => setSub(sub === p.to ? null : p.to)}>
+                  <Icon name="chevronDown" size={18} />
+                </button>
+                <div className="site__sub">
+                  {p.sub.map((s) => <NavLink key={s.to} to={s.to} end>{s.label}</NavLink>)}
+                </div>
+              </div>
+            ) : <NavLink key={p.to} to={p.to} end={p.to === '/'}>{p.label}</NavLink>)}
             {!isLogged && <Link to="/registo" className="site__nav-registo">Criar conta</Link>}
           </nav>
           <div className="site__actions">
@@ -90,7 +114,7 @@ export default function SiteLayout({ conta = false }: { conta?: boolean }) {
           </div>
           <div>
             <h3>O site</h3>
-            <ul>{paginas.slice(1).map((p) => <li key={p.to}><Link to={p.to}>{p.label}</Link></li>)}</ul>
+            <ul>{paginas.slice(1).flatMap((p) => [p, ...(p.sub ?? []).filter((s) => s.to !== p.to)]).map((p) => <li key={p.to}><Link to={p.to}>{p.label}</Link></li>)}</ul>
           </div>
           <div>
             <h3>Cultos</h3>
