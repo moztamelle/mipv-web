@@ -75,10 +75,11 @@ export default function InicioView() {
         </div>
       </section>
 
-      {isLogged && <section className="site__section">
+      {/* Só com sessão e só se houver eventos marcados */}
+      {isLogged && eventos.lista.length > 0 && <section className="site__section">
         <div className="site__wrap">
           <Titulo eyebrow="Agenda" titulo="Próximos eventos" accao={<Link to="/agenda" className="link-seta">Ver a agenda <Icon name="arrowRight" size={16} /></Link>} />
-          {eventos.loading ? <p className="muted">A carregar…</p> : !eventos.lista.length ? <p className="muted">Não há eventos marcados de momento.</p> : <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>}
+          <div className="grid-3">{eventos.lista.map((e) => <EventoCard key={e.id} e={e} />)}</div>
         </div>
       </section>}
 
