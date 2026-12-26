@@ -5,7 +5,7 @@ import { Alert } from '@/components/Feedback';
 import { Field, Select } from '@/components/Field';
 import PageHeader from '@/components/PageHeader';
 import { useReferenceData } from '@/hooks/use-reference-data';
-import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SEXO_LABEL, type User } from '@/model/user';
+import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SEXO_LABEL, type User, BATIZADO_OPCOES, batizadoValor } from '@/model/user';
 import { todayInput } from '@/utils/format';
 import { fullName, nascimentoESexo, optionalEmail, optionalPhone } from '@/utils/schemas';
 import { useAppInfo } from '@/zustand/app-info';
@@ -17,7 +17,6 @@ import * as yup from 'yup';
 const schema = yup.object({
   name: fullName,
   ...nascimentoESexo,
-  data_batismo: yup.string().test('passado', 'A data não pode ser no futuro.', (v) => !v || !/^\d{4}-/.test(v) || v <= todayInput()),
   telemovel: optionalPhone,
   email: optionalEmail,
 });
@@ -48,7 +47,7 @@ export default function EditarPerfilView() {
           email: user.email ?? '',
           morada: user.morada ?? '',
           estado_civil: user.estado_civil ?? '',
-          data_batismo: user.data_batismo ?? '',
+          batizado: batizadoValor(user.batizado),
           nivel_academico: user.nivel_academico ?? '',
           ocupacao: user.ocupacao ?? '',
           area_atuacao: user.area_atuacao ?? '',
@@ -78,7 +77,7 @@ export default function EditarPerfilView() {
             </div>
             <div className="form__row">
               <Select name="estado_civil" label="Estado civil" placeholder="—" options={opcoes(ESTADO_CIVIL_LABEL)} />
-              <Field name="data_batismo" label="Data de batismo" type="date" max={todayInput()} />
+              <Select name="batizado" label="É batizado(a)?" placeholder="—" options={BATIZADO_OPCOES} />
             </div>
             <Select name="filial_id" label="Filial" hint="Os seus tutelados passam para a mesma filial." options={filiais.map((f) => ({ value: String(f.id), label: f.nome }))} />
             <h2>Contactos</h2>

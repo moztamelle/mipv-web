@@ -6,7 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import PasswordForm from '@/components/PasswordForm';
 import PhotoPicker from '@/components/PhotoPicker';
 import PreenchimentoPerfil from '@/components/PreenchimentoPerfil';
-import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SERVICO_ESTADO, SEXO_LABEL } from '@/model/user';
+import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SERVICO_ESTADO, SEXO_LABEL, batizadoTexto } from '@/model/user';
 import { formatDay } from '@/utils/format';
 import { useAppInfo } from '@/zustand/app-info';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -98,7 +98,7 @@ export default function PerfilView() {
             <Fact label="Nível académico">{user.nivel_academico && NIVEL_ACADEMICO_LABEL[user.nivel_academico]}</Fact>
             <Fact label="Ocupação">{user.ocupacao && OCUPACAO_LABEL[user.ocupacao]}</Fact>
             <Fact label="Área de actuação">{user.area_atuacao}</Fact>
-            <Fact label="Batismo">{user.data_batismo && formatDay(user.data_batismo)}</Fact>
+            <Fact label="Batizado(a)">{batizadoTexto(user.batizado)}</Fact>
           </dl>
           {user.servicos.length > 0 && (
             <>

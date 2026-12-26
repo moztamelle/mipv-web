@@ -11,7 +11,7 @@ import type { Pessoa } from '@/model/user';
 import { useEffect, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-type Membro = Pessoa & { login: string | null; papel: string | null; tem_conta: boolean; serve: boolean };
+type Membro = Pessoa & { login: string | null; papel: string | null; tem_conta: boolean; conta_status: string | null; serve: boolean };
 const FILTERS = ['q', 'filial_id', 'departamento_id', 'serve', 'sexo', 'idade_min', 'idade_max', 'bairro', 'conta', 'estado', 'tipo'] as const;
 
 /** Filtros menos usados, recolhidos; abrem sozinhos quando algum está activo. */
@@ -25,6 +25,10 @@ export default function MembrosView() {
   const query = Object.fromEntries(FILTERS.map((k) => [k, params.get(k) ?? '']).filter(([, v]) => v));
   const activos = Object.keys(query).length;
   const list = useAsync(() => api.get<Paginated<Membro>>('/api/membros', { ...query, page }), [params.toString()]);
+  // Contas por confirmar (registo a meio): não contam como membros e só aparecem na sua própria lista
+  const pendentes = params.get('conta') === 'pendente';
+  const nPendentes = useAsync(() => api.get<Paginated<Membro>>('/api/membros', { conta: 'pendente', limit: 1 }), [params.toString()]);
+  const totalPendentes = nPendentes.data?.pagination.total ?? 0;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -40,9 +44,21 @@ export default function MembrosView() {
   return (
     <>
       <PageHeader
-        title="Membros"
-        subtitle={list.data ? `${list.data.pagination.total} resultado(s)` : undefined}
-        actions={<><Link to="/membros/novo" className="btn btn--primary">Registar membro</Link></>}
+        title={pendentes ? 'Contas pendentes' : 'Membros'}
+        back={pendentes ? '/membros' : undefined}
+        subtitle={
+          pendentes
+            ? 'Pessoas que começaram a criar conta e ainda não confirmaram o código. Não contam como membros.'
+            : list.data ? `${list.data.pagination.total} resultado(s)` : undefined
+        }
+        actions={
+          pendentes ? undefined : (
+            <>
+              <Link to="/membros?conta=pendente" className="btn btn--light">Contas pendentes{totalPendentes ? ` (${totalPendentes})` : ''}</Link>
+              <Link to="/membros/novo" className="btn btn--primary">Registar membro</Link>
+            </>
+          )
+        }
       />
       <form className="filters card" onSubmit={onSubmit} key={params.toString()}>
         <input name="q" defaultValue={params.get('q') ?? ''} placeholder="Nome, telemóvel ou email" aria-label="Pesquisar" className="filters__search" />
@@ -97,7 +113,7 @@ export default function MembrosView() {
                     <td>{m.filial}</td>
                     <td>{m.telemovel ?? m.email ?? '—'}</td>
                     <td>{m.idade ?? '—'}</td>
-                    <td>{m.tem_conta ? <Badge tone="success">Com conta</Badge> : <Badge>Sem conta</Badge>}</td>
+                    <td>{m.conta_status === 'PENDENTE' ? <Badge tone="warning">Por confirmar</Badge> : m.tem_conta ? <Badge tone="success">Com conta</Badge> : <Badge>Sem conta</Badge>}</td>
                   </tr>
                 ))}
               </tbody>

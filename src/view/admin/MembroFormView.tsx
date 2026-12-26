@@ -8,7 +8,7 @@ import PageHeader from '@/components/PageHeader';
 import { useAsync } from '@/hooks/use-async';
 import { useGoBack } from '@/hooks/use-go-back';
 import { useReferenceData } from '@/hooks/use-reference-data';
-import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SEXO_LABEL, type Pessoa } from '@/model/user';
+import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SEXO_LABEL, type Pessoa, BATIZADO_OPCOES, batizadoValor } from '@/model/user';
 import { todayInput } from '@/utils/format';
 import { fullName, nascimentoESexo, optionalEmail, optionalPhone, tutelado } from '@/utils/schemas';
 import { FieldArray, Form, Formik } from 'formik';
@@ -53,7 +53,7 @@ export default function MembroFormView() {
           data_nascimento: p?.data_nascimento ?? '',
           morada: p?.morada ?? '',
           estado_civil: p?.estado_civil ?? '',
-          data_batismo: p?.data_batismo ?? '',
+          batizado: batizadoValor(p?.batizado),
           nivel_academico: p?.nivel_academico ?? '',
           ocupacao: p?.ocupacao ?? '',
           area_atuacao: p?.area_atuacao ?? '',
@@ -157,7 +157,7 @@ export default function MembroFormView() {
                 ) : (
                   <>
                     <Select name="filial_id" label="Filial" options={filiais.map((f) => ({ value: f.id, label: f.nome }))} hint={p ? 'Os tutelados passam para a mesma filial.' : undefined} />
-                    <Field name="data_batismo" label="Data de batismo" type="date" />
+                    <Select name="batizado" label="Batizado(a)?" placeholder="Não indicado" options={BATIZADO_OPCOES} />
                   </>
                 )}
                 {!p && departamentos.length > 0 && (

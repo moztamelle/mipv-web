@@ -142,7 +142,7 @@ export default function EstatisticasView() {
             <Tile icon="user" tone="success" value={t.com_conta} label="Membros com conta" note={pct(t.com_conta)} to={lista('conta=com')} />
             <Tile icon="userX" tone="warning" value={t.sem_conta} label="Membros sem conta" note={pct(t.sem_conta)} to={lista('conta=sem')} />
             <Tile icon="heart" tone="danger" value={t.servem} label="Servem na igreja" note={pct(t.servem)} to={lista('serve=1')} />
-            <Tile icon="check" tone="info" value={t.batizados} label="Com data de baptismo" note={pct(t.batizados)} />
+            <Tile icon="check" tone="info" value={t.batizados} label="Batizados" note={pct(t.batizados)} />
           </div>
         </div>
 

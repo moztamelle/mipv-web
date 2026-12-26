@@ -2,7 +2,7 @@ import Button from '@/components/Button';
 import { Alert } from '@/components/Feedback';
 import { Checkbox, Field, Select } from '@/components/Field';
 import { useReferenceData } from '@/hooks/use-reference-data';
-import { SEXO_LABEL } from '@/model/user';
+import { SEXO_LABEL, BATIZADO_OPCOES } from '@/model/user';
 import { todayInput } from '@/utils/format';
 import { emailOrPhone, fullName, nascimentoESexo, password } from '@/utils/schemas';
 import { useSignup } from '@/viewmodel/auth';
@@ -16,13 +16,12 @@ const schema = yup.object({
   name: fullName,
   email_whatsapp: emailOrPhone,
   ...nascimentoESexo,
-  data_batismo: yup.string().test('passado', 'A data não pode ser no futuro.', (v) => !v || !/^\d{4}-/.test(v) || v <= todayInput()),
   password,
   repetir: yup.string().oneOf([yup.ref('password')], 'As palavras-passe não coincidem.').required('Repita a palavra-passe.'),
   consentimento: yup.boolean().oneOf([true], 'É preciso aceitar para criar a conta.'),
 });
 
-const initial = { name: '', email_whatsapp: '', data_nascimento: '', sexo: '', filial_id: '', data_batismo: '', password: '', repetir: '', consentimento: false };
+const initial = { name: '', email_whatsapp: '', data_nascimento: '', sexo: '', filial_id: '', batizado: '', password: '', repetir: '', consentimento: false };
 
 /** Criar conta no site: só o essencial, como na app. Os restantes dados completam-se depois, no perfil. */
 export default function RegistoView() {
@@ -54,7 +53,7 @@ export default function RegistoView() {
               {filiais.length > 1 && (
                 <Select name="filial_id" label="Filial" placeholder={sede?.nome ?? 'Escolher…'} options={filiais.filter((f) => !f.e_sede).map((f) => ({ value: f.id, label: f.nome }))} />
               )}
-              <Field name="data_batismo" label="Data de batismo (opcional)" type="date" max={todayInput()} />
+              <Select name="batizado" label="É batizado(a)? (opcional)" placeholder="Prefiro não dizer" options={BATIZADO_OPCOES} />
             </div>
             <div className="form__row">
               <Field name="password" icon="lock" label="Palavra-passe" hint="Entre 6 e 24 caracteres." type="password" autoComplete="new-password" />

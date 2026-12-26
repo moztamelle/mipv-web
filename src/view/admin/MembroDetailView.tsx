@@ -10,7 +10,7 @@ import PageHeader from '@/components/PageHeader';
 import PhotoPicker from '@/components/PhotoPicker';
 import { useAsync } from '@/hooks/use-async';
 import { useReferenceData } from '@/hooks/use-reference-data';
-import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SEXO_LABEL, type Pessoa, type Servico, type Sexo } from '@/model/user';
+import { ESTADO_CIVIL_LABEL, NIVEL_ACADEMICO_LABEL, OCUPACAO_LABEL, SEXO_LABEL, type Pessoa, type Servico, type Sexo, batizadoTexto } from '@/model/user';
 import { SERVICO_ESTADO } from '@/model/user';
 import { ageText, formatDateTime, formatDay, todayInput } from '@/utils/format';
 import { tutelado } from '@/utils/schemas';
@@ -113,7 +113,7 @@ export default function MembroDetailView() {
           <div><dt>Nascimento</dt><dd>{p.data_nascimento ? `${formatDay(p.data_nascimento)} (${ageText(p.data_nascimento)})` : emFalta}</dd></div>
           <div><dt>Morada</dt><dd>{p.morada ?? '—'}</dd></div>
           <div><dt>Estado civil</dt><dd>{p.estado_civil ? ESTADO_CIVIL_LABEL[p.estado_civil] : '—'}</dd></div>
-          <div><dt>Batismo</dt><dd>{p.data_batismo ? formatDay(p.data_batismo) : '—'}</dd></div>
+          <div><dt>Batizado(a)</dt><dd>{batizadoTexto(p.batizado) ?? '—'}</dd></div>
           {p.tipo === 'MEMBRO' && (
             <>
               <div><dt>Nível académico</dt><dd>{p.nivel_academico ? NIVEL_ACADEMICO_LABEL[p.nivel_academico] : '—'}</dd></div>
