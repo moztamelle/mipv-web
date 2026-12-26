@@ -66,13 +66,15 @@ export default function MembrosView() {
           <option value="">Todas as filiais</option>
           {filiais.map((f) => <option key={f.id} value={f.id}>{f.nome}</option>)}
         </select>
-        <select name="departamento_id" defaultValue={params.get('departamento_id') ?? ''} aria-label="Departamento, ministério ou órgão">
+        {/* Contas pendentes: só a pesquisa e a filial */}
+        {pendentes && <input type="hidden" name="conta" value="pendente" />}
+        {!pendentes && <select name="departamento_id" defaultValue={params.get('departamento_id') ?? ''} aria-label="Departamento, ministério ou órgão">
           <option value="">Departamento, ministério ou órgão</option>
           <OpcoesEstrutura lista={departamentos} />
-        </select>
+        </select>}
         <button type="submit" className="btn btn--primary">Filtrar</button>
-        {activos > 0 && <Link to="/membros" className="filters__clear">Limpar filtros</Link>}
-        <details className="filters__more" open={MAIS.some((k) => params.get(k))}>
+        {activos > (pendentes ? 1 : 0) && <Link to={pendentes ? '/membros?conta=pendente' : '/membros'} className="filters__clear">Limpar filtros</Link>}
+        {!pendentes && <details className="filters__more" open={MAIS.some((k) => params.get(k))}>
           <summary>Mais filtros</summary>
           <div className="filters__grid">
             <select name="serve" defaultValue={params.get('serve') ?? ''} aria-label="Serve">
@@ -94,7 +96,7 @@ export default function MembrosView() {
               <option value="">Activos</option><option value="INATIVO">Inactivos</option>
             </select>
           </div>
-        </details>
+        </details>}
       </form>
       {list.loading ? <Loading /> : list.error ? <ErrorState message={list.errorText} onRetry={list.reload} /> : list.data?.data.length ? (
         <>
@@ -122,9 +124,9 @@ export default function MembrosView() {
           <Pagination page={page} totalPages={list.data.pagination.totalPages} onChange={(p) => { const n = new URLSearchParams(params); n.set('page', String(p)); setParams(n); }} />
         </>
       ) : (
-        <Empty icon="users" title="Nenhum membro encontrado." />
+        <Empty icon="users" title={pendentes ? "Nenhuma conta pendente." : "Nenhum membro encontrado."} />
       )}
-      <p className="muted"><Link to="/membros?conta=sem">Membros sem conta</Link> não recebem notificações: avise-os pessoalmente.</p>
+      {!pendentes && <p className="muted"><Link to="/membros?conta=sem">Membros sem conta</Link> não recebem notificações: avise-os pessoalmente.</p>}
     </>
   );
 }
